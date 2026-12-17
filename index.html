@@ -230,7 +230,7 @@ var firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 
-// نظام المؤثرات الصوتية (يستخدم المقاطع المستخرجة من الفيديو مع بديل مدمج تلقائي)
+// نظام المؤثرات الصوتية الحقيقية (MP3 بدون صوت أتاري)
 var soundOn = localStorage.getItem('royalSound') !== 'off';
 var audioCtx = null;
 var sfxFiles = {
@@ -241,9 +241,11 @@ var sfxFiles = {
   tree_expand: 'tree_expand.mp3',
   big_win: 'big_win.mp3'
 };
-var sfxBank = {};
-var bgLoop = null;
-var bgPlaying = false;
+var sfxBuffers = {};
+var sfxLoading = {};
+var bgSource = null;
+var bgGain = null;
+var bgActive = false;
 
 function initAudio(){
   if(!audioCtx){
@@ -253,55 +255,86 @@ function initAudio(){
   if(audioCtx && audioCtx.state === 'suspended'){
     audioCtx.resume();
   }
-  if(!bgLoop){
-    Object.keys(sfxFiles).forEach(function(k){
-      var a = new Audio(sfxFiles[k]);
-      a.preload = 'auto';
-      if(k === 'spin_bed'){
-        a.loop = true;
-        a.volume = 0.28;
-        bgLoop = a;
-      } else {
-        a.volume = 0.85;
-      }
-      sfxBank[k] = a;
-    });
-  }
+  preloadAllSfx();
 }
 
-function playClip(name, fallbackName, vol){
+function loadSfxBuffer(name){
+  if(sfxBuffers[name] || sfxLoading[name] || !audioCtx) return;
+  sfxLoading[name] = true;
+  fetch(sfxFiles[name])
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then(function(buf){
+      return audioCtx.decodeAudioData(buf);
+    })
+    .then(function(decoded){
+      sfxBuffers[name] = decoded;
+      sfxLoading[name] = false;
+      var treeView = document.getElementById('v-tree');
+      if(name === 'spin_bed' && soundOn && treeView && treeView.classList.contains('active') && !bgActive){
+        startBgMusic();
+      }
+    })
+    .catch(function(){
+      sfxLoading[name] = false;
+    });
+}
+
+function preloadAllSfx(){
+  Object.keys(sfxFiles).forEach(loadSfxBuffer);
+}
+
+function playBuffer(name, vol){
   if(!soundOn) return;
   initAudio();
-  var a = sfxBank[name];
-  if(a){
+  if(!audioCtx) return;
+  var buf = sfxBuffers[name];
+  if(!buf){
+    loadSfxBuffer(name);
     try {
-      var inst = a.cloneNode(true);
-      inst.volume = vol || a.volume || 0.85;
-      var p = inst.play();
-      if(p && p.catch){
-        p.catch(function(){ if(fallbackName) synthSfx(fallbackName); });
-      }
-      return;
+      var a = new Audio(sfxFiles[name]);
+      a.volume = vol || 0.85;
+      a.play().catch(function(){});
     } catch(e){}
+    return;
   }
-  if(fallbackName) synthSfx(fallbackName);
+  var srcNode = audioCtx.createBufferSource();
+  var gainNode = audioCtx.createGain();
+  srcNode.buffer = buf;
+  gainNode.gain.value = vol || 0.85;
+  srcNode.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+  srcNode.start(0);
 }
 
 function startBgMusic(){
   if(!soundOn) return;
   initAudio();
-  if(bgLoop && !bgPlaying){
-    bgPlaying = true;
-    var p = bgLoop.play();
-    if(p && p.catch) p.catch(function(){ bgPlaying = false; });
+  if(!audioCtx || bgActive) return;
+  var buf = sfxBuffers['spin_bed'];
+  if(!buf){
+    loadSfxBuffer('spin_bed');
+    return;
   }
+  bgSource = audioCtx.createBufferSource();
+  bgGain = audioCtx.createGain();
+  bgSource.buffer = buf;
+  bgSource.loop = true;
+  bgGain.gain.value = 0.25;
+  bgSource.connect(bgGain);
+  bgGain.connect(audioCtx.destination);
+  bgSource.start(0);
+  bgActive = true;
 }
 
 function stopBgMusic(){
-  if(bgLoop){
-    try { bgLoop.pause(); } catch(e){}
-    bgPlaying = false;
+  if(bgSource){
+    try { bgSource.stop(); } catch(e){}
+    bgSource = null;
   }
+  bgActive = false;
 }
 
 function toggleSound(){
@@ -311,7 +344,6 @@ function toggleSound(){
   if(btn) btn.innerText = soundOn ? '🔊' : '🔇';
   if(soundOn){
     initAudio();
-    sfx('click');
     var treeView = document.getElementById('v-tree');
     if(treeView && treeView.classList.contains('active')) startBgMusic();
   } else {
@@ -319,65 +351,17 @@ function toggleSound(){
   }
 }
 
-function tone(freq, dur, type, vol, delay){
-  if(!soundOn || !audioCtx) return;
-  var t = audioCtx.currentTime + (delay || 0);
-  var osc = audioCtx.createOscillator();
-  var gain = audioCtx.createGain();
-  osc.type = type || 'sine';
-  osc.frequency.setValueAtTime(freq, t);
-  gain.gain.setValueAtTime(vol || 0.12, t);
-  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(t);
-  osc.stop(t + dur);
-}
-
-function synthSfx(name){
-  if(!soundOn || !audioCtx) return;
-  if(name === 'click'){
-    tone(520, 0.06, 'sine', 0.08, 0);
-  } else if(name === 'spin'){
-    tone(300, 0.06, 'triangle', 0.07, 0);
-    tone(420, 0.06, 'triangle', 0.06, 0.05);
-  } else if(name === 'gem'){
-    tone(880, 0.12, 'sine', 0.12, 0);
-    tone(1320, 0.18, 'sine', 0.10, 0.07);
-  } else if(name === 'zap'){
-    tone(700, 0.09, 'sawtooth', 0.08, 0);
-    tone(1100, 0.14, 'sawtooth', 0.07, 0.06);
-    tone(1480, 0.22, 'triangle', 0.09, 0.12);
-  } else if(name === 'bonus'){
-    tone(523, 0.14, 'triangle', 0.12, 0);
-    tone(659, 0.14, 'triangle', 0.12, 0.10);
-    tone(784, 0.16, 'triangle', 0.12, 0.20);
-    tone(1047, 0.30, 'triangle', 0.14, 0.30);
-  } else if(name === 'win'){
-    tone(523, 0.12, 'sine', 0.11, 0);
-    tone(659, 0.14, 'sine', 0.11, 0.09);
-    tone(784, 0.24, 'sine', 0.12, 0.18);
-  } else if(name === 'bigwin'){
-    tone(523, 0.12, 'triangle', 0.13, 0);
-    tone(659, 0.12, 'triangle', 0.13, 0.08);
-    tone(784, 0.12, 'triangle', 0.13, 0.16);
-    tone(1047, 0.16, 'triangle', 0.14, 0.24);
-    tone(1319, 0.35, 'triangle', 0.14, 0.34);
-  } else if(name === 'loss'){
-    tone(220, 0.16, 'sawtooth', 0.08, 0);
-    tone(155, 0.26, 'sawtooth', 0.07, 0.12);
-  }
-}
-
 function sfx(name){
   if(!soundOn) return;
   initAudio();
-  if(name === 'reel_stop') return playClip('reel_stop', 'spin', 0.75);
-  if(name === 'dollar')    return playClip('dollar', 'gem', 0.90);
-  if(name === 'tree_land') return playClip('tree_land', 'bonus', 0.95);
-  if(name === 'tree_expand') return playClip('tree_expand', 'bonus', 0.90);
-  if(name === 'bigwin')    return playClip('big_win', 'bigwin', 0.95);
-  synthSfx(name);
+  if(name === 'reel_stop')   return playBuffer('reel_stop', 0.85);
+  if(name === 'dollar')      return playBuffer('dollar', 0.95);
+  if(name === 'tree_land')   return playBuffer('tree_land', 1.0);
+  if(name === 'tree_expand') return playBuffer('tree_expand', 0.95);
+  if(name === 'bigwin')      return playBuffer('big_win', 1.0);
+  if(name === 'win')         return playBuffer('dollar', 0.8);
+  if(name === 'bonus')       return playBuffer('tree_land', 0.9);
+  if(name === 'spin')        return playBuffer('reel_stop', 0.55);
 }
 
 document.addEventListener('DOMContentLoaded', function(){
