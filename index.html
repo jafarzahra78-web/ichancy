@@ -407,6 +407,21 @@ for(var i=0;i<15;i++){
   var d = document.createElement('div'); d.className='s-cell'; d.id='tc'+i;
   d.innerHTML = tSyms[1 + (i%7)].i; tGrid.appendChild(d);
 }
+function pickTreeSymbol(){
+  var roll = Math.random();
+  if(roll < 0.04) return 1;      // 7 نادر جداً
+  if(roll < 0.24) return 2 + Math.floor(Math.random()*2); // عنب / جرس
+  return 4 + Math.floor(Math.random()*4);                 // فواكه شائعة
+}
+
+function pickWildMult(){
+  var roll = Math.random();
+  if(roll < 0.75) return 2;      // x2 الأكثر شيوعاً
+  if(roll < 0.93) return 3;      // x3 نادر
+  if(roll < 0.98) return 5;      // x5 نادر جداً
+  return 10;                     // x10 فائق الندرة
+}
+
 function spinTree(bonusMode){
   var mode = bonusMode || 0;
   var cost = mode === 1 ? bet * 75 : (mode === 2 ? bet * 175 : bet);
@@ -415,25 +430,31 @@ function spinTree(bonusMode){
   var btn = document.getElementById('tBtn'), st = document.getElementById('tStat');
   btn.disabled = true; st.innerText = '🌳 جاري تدوير البكرات...'; st.style.color = '#fbbf24';
   var cells = document.querySelectorAll('#tGrid .s-cell');
-  for(var c=0;c<cells.length;c++){ cells[c].classList.remove('win'); cells[c].style.background = '#151026'; }
+  for(var c=0;c<cells.length;c++){ cells[c].classList.remove('win'); cells[c].style.background = ''; }
   var forceWin = mode > 0 ? true : algoWin();
   var board = new Array(15);
   for(var i=0;i<15;i++){
-    var r = 1 + Math.floor(Math.random()*8);
-    if(r===8 && Math.random()>0.3) r = 4;
+    var r = pickTreeSymbol();
+    if(Math.random() < 0.06) r = 8; // دولار نادر
     board[i] = tSyms[r];
   }
   if(Math.random() < 0.15) board[0] = tSyms[9];
   if(Math.random() < 0.15) board[2] = tSyms[9];
   if(Math.random() < 0.15) board[4] = tSyms[9];
-  if(mode === 1){ board[1 + Math.floor(Math.random()*3)] = tSyms[0]; }
-  else if(mode === 2){ board[1] = tSyms[0]; board[3] = tSyms[0]; }
-  else if(forceWin){
+
+  // شجرة واحدة فقط في العمود بدون تكرار فوق بعض
+  if(mode === 1){
+    var wCol = 1 + Math.floor(Math.random()*3);
+    board[5 + wCol] = tSyms[0];
+  } else if(mode === 2){
+    board[6] = tSyms[0];
+    board[8] = tSyms[0];
+  } else if(forceWin){
     var ln = tLines[Math.floor(Math.random()*tLines.length)];
-    var sym = tSyms[1 + Math.floor(Math.random()*7)];
-    var cnt = Math.random() > 0.75 ? 4 : 3;
+    var sym = tSyms[pickTreeSymbol()];
+    var cnt = (sym.name === '7') ? 3 : (Math.random() > 0.75 ? 4 : 3);
     for(var j=0;j<cnt;j++) board[ln[j]] = sym;
-    if(Math.random() > 0.6) board[ln[1]] = tSyms[0];
+    if(Math.random() > 0.75) board[ln[1]] = tSyms[0];
   } else {
     board[0]=tSyms[4]; board[1]=tSyms[2]; board[2]=tSyms[5];
     board[5]=tSyms[3]; board[6]=tSyms[6]; board[7]=tSyms[7];
@@ -445,7 +466,7 @@ function spinTree(bonusMode){
       for(var row=0;row<3;row++){
         var idx = row*5 + col;
         var el = document.getElementById('tc'+idx);
-        el.innerHTML = step < (col+1)*3 ? tSyms[1 + Math.floor(Math.random()*7)].i : board[idx].i;
+        el.innerHTML = step < (col+1)*3 ? tSyms[pickTreeSymbol()].i : board[idx].i;
       }
     }
     if(step >= 16){ clearInterval(anim); btn.disabled = false; evaluateTree(board); }
@@ -455,17 +476,21 @@ function spinTree(bonusMode){
 function evaluateTree(board){
   var st = document.getElementById('tStat');
   var colMults = new Array(1,1,1,1,1);
-  var wildChoices = new Array(2,3,5,10);
   for(var col=0;col<5;col++){
-    if(board[col].name==='WILD' || board[col+5].name==='WILD' || board[col+10].name==='WILD'){
-      var m = wildChoices[Math.floor(Math.random()*wildChoices.length)];
-      colMults[col] = m;
-      for(var r=0;r<3;r++){
-        var idx = r*5 + col; board[idx] = tSyms[0];
-        var el = document.getElementById('tc'+idx);
-        el.innerHTML = '<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + tSyms[0].i + '<span style="position:absolute;bottom:2px;right:4px;font-size:12px;color:#fbbf24;font-weight:900;text-shadow:0 0 4px #000;">x'+m+'</span></div>';
-        el.style.background = 'linear-gradient(180deg, rgba(251,191,36,0.4), rgba(16,185,129,0.25))';
+    var wildRow = -1;
+    for(var r=0;r<3;r++){
+      if(board[r*5 + col].name === 'WILD'){
+        if(wildRow === -1) wildRow = r;
+        else board[r*5 + col] = tSyms[4 + Math.floor(Math.random()*4)]; // منع تكرار شجرتين فوق بعض
       }
+    }
+    if(wildRow !== -1){
+      var m = pickWildMult();
+      colMults[col] = m;
+      var wIdx = wildRow*5 + col;
+      var wEl = document.getElementById('tc'+wIdx);
+      wEl.innerHTML = '<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + tSyms[0].i + '<span style="position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1;background:rgba(0,0,0,0.75);padding:2px 5px;border-radius:6px;color:#fbbf24;font-weight:900;border:1px solid #fbbf24;">x'+m+'</span></div>';
+      wEl.style.background = 'linear-gradient(180deg, rgba(251,191,36,0.35), rgba(16,185,129,0.2))';
     }
   }
   var totalWin = 0, winLines = 0, dollars = 0, stars = 0;
