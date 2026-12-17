@@ -436,8 +436,11 @@ function updateBonusPrices(){
   if(p3) p3.innerText = (bet * 350) + ' 🪙';
 }
 
+function round2(n){ return Math.round(n * 100) / 100; }
+
 function upd(saveToDb){
-  document.getElementById('bal').innerText = pts;
+  pts = round2(pts);
+  document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'').replace(/(\.[0-9])0$/,'$1');
   var els = document.querySelectorAll('.bTxt');
   for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
   updateBonusPrices();
@@ -720,7 +723,7 @@ function spinTree(bonusMode, isFreeSpin){
       clearInterval(anim);
       var roundWin = evaluateTree(board, isFreeSpin, mode);
       if(isFreeSpin){
-        gtBonusTotalWin += roundWin;
+        gtBonusTotalWin = round2(gtBonusTotalWin + roundWin);
         setTimeout(runNextBonusSpin, 950);
       } else {
         btn.disabled = false;
@@ -750,14 +753,23 @@ function evaluateTree(board, isFreeSpin, mode){
       wEl.style.background = 'linear-gradient(180deg, rgba(251,191,36,0.35), rgba(16,185,129,0.2))';
     }
   }
-  var totalWin = 0, winLines = 0, dollars = 0, stars = 0;
-  // Scatter symbols pay anywhere
+  var totalWin = 0, winLines = 0, scatterWins = 0;
+  var dollarIdxs = [], starIdxs = [];
+  // Scatter symbols pay anywhere (DOLLAR any reel, STAR reels 1/3/5)
   for(var i=0;i<15;i++){
-    if(board[i].name==='DOLLAR') dollars++;
-    if(board[i].name==='STAR' && (i%5===0 || i%5===2 || i%5===4)) stars++;
+    if(board[i].name==='DOLLAR') dollarIdxs.push(i);
+    if(board[i].name==='STAR' && (i%5===0 || i%5===2 || i%5===4)) starIdxs.push(i);
   }
-  if(dollars >= 3) totalWin += Math.floor(bet * tSyms[8].pay[Math.min(4, dollars-1)]);
-  if(stars >= 3) totalWin += Math.floor(bet * 10);
+  if(dollarIdxs.length >= 3){
+    scatterWins++;
+    totalWin = round2(totalWin + bet * tSyms[8].pay[Math.min(4, dollarIdxs.length-1)]);
+    for(var di=0; di<dollarIdxs.length; di++) document.getElementById('tc'+dollarIdxs[di]).classList.add('win');
+  }
+  if(starIdxs.length >= 3){
+    scatterWins++;
+    totalWin = round2(totalWin + bet * 10);
+    for(var si=0; si<starIdxs.length; si++) document.getElementById('tc'+starIdxs[si]).classList.add('win');
+  }
 
   // Paylines strictly LEFT -> RIGHT (k = 0 -> 4)
   for(var l=0;l<tLines.length;l++){
@@ -774,24 +786,30 @@ function evaluateTree(board, isFreeSpin, mode){
       }
     }
     if(!target) continue;
-    var match = 0, lineWildMult = 1;
+    var match = 0, wildSum = 0;
     for(var k=0;k<5;k++){
       var cellSym = board[line[k]];
       if(cellSym.name === target.name || cellSym.name === 'WILD'){
         match++;
-        if(cellSym.name === 'WILD') lineWildMult *= colMults[line[k]%5];
+        if(cellSym.name === 'WILD') wildSum += colMults[line[k]%5];
       } else break;
     }
+    var lineWildMult = wildSum > 0 ? wildSum : 1;
     var basePay = target.pay[match-1];
     if(basePay > 0){
-      winLines++; totalWin += Math.floor(bet * basePay * lineWildMult);
+      winLines++;
+      totalWin = round2(totalWin + bet * basePay * lineWildMult);
       for(var m=0;m<match;m++) document.getElementById('tc'+line[m]).classList.add('win');
     }
   }
   if(totalWin > 0){
-    pts += totalWin; upd();
+    pts = round2(pts + totalWin); upd();
     sfx(totalWin >= bet * 5 ? 'bigwin' : 'win');
-    st.innerText = (isFreeSpin ? '🎁 ' : '🎉 ') + 'فوز بـ ' + winLines + ' خطوط! ربحت ' + totalWin + ' نقطة';
+    var winDesc = '';
+    if(winLines > 0 && scatterWins > 0) winDesc = 'فوز بـ ' + winLines + ' خطوط + Scatter!';
+    else if(scatterWins > 0) winDesc = 'فوز Scatter!';
+    else winDesc = 'فوز بـ ' + winLines + ' خطوط!';
+    st.innerText = (isFreeSpin ? '🎁 ' : '🎉 ') + winDesc + ' ربحت ' + totalWin + ' نقطة';
     st.style.color = '#10b981';
   } else {
     sfx('loss');
