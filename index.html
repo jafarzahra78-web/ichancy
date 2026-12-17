@@ -48,6 +48,32 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 .status{min-height:24px;font-weight:800;font-size:15px;margin-top:8px}
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-5px,5px)}75%{transform:translate(5px,-5px)}}
 .shake{animation:shake .3s}
+  /* تنسيقات واجهة GOLDEN TREE الملكية */
+.gt-box { background: linear-gradient(180deg, #3b0b6e 0%, #1e053a 100%); border: 2px solid #fbbf24; border-radius: 22px; padding: 16px 12px; box-shadow: 0 0 30px rgba(168, 85, 247, 0.35); text-align: center; }
+.gt-title-wrap { margin-bottom: 12px; }
+.gt-title { display: inline-block; font-size: 22px; font-weight: 900; color: #fde047; border: 2px solid #fbbf24; border-radius: 10px; padding: 3px 16px; background: rgba(24, 4, 46, 0.7); text-shadow: 0 2px 6px rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); letter-spacing: 1px; }
+.gt-max { font-size: 22px; font-weight: 900; color: #facc15; text-shadow: 0 2px 4px #000; margin-top: 2px; letter-spacing: 0.5px; }
+.gt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #190530; padding: 8px; border-radius: 14px; border: 2px solid #eab308; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); margin-bottom: 10px; }
+.gt-grid .s-cell { background: linear-gradient(180deg, #2d0c54 0%, #1d0738 100%); border: 1.5px solid #ca8a04; border-radius: 8px; height: 58px; overflow: hidden; }
+.gt-grid .s-cell.win { border-color: #fef08a; box-shadow: 0 0 15px #fbbf24; transform: scale(1.05); }
+.gt-stat { background: rgba(15, 3, 28, 0.6); border-radius: 10px; padding: 6px; font-size: 14px; font-weight: 800; color: #fde047; margin-bottom: 12px; min-height: 30px; }
+.gt-chips { display: flex; justify-content: space-between; gap: 5px; margin-bottom: 16px; }
+.gt-chip { flex: 1; background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 7px 2px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+.gt-chip.active, .gt-chip:active { border-color: #fbbf24; background: rgba(251, 191, 36, 0.25); color: #fde047; box-shadow: 0 0 8px rgba(251, 191, 36, 0.4); }
+.gt-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 10px; }
+.gt-buy-btn { background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%); border: 2px solid #fbbf24; border-radius: 14px; color: #fff; padding: 8px 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); text-align: center; min-width: 78px; }
+.gt-buy-btn b { display: block; font-size: 14px; color: #fde047; }
+.gt-buy-btn span { font-size: 10px; color: #e9d5ff; }
+.gt-spin-btn { width: 82px; height: 82px; border-radius: 50%; background: radial-gradient(circle, #3b0764 40%, #1e053a 100%); border: 3px solid #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), inset 0 0 10px rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.15s; }
+.gt-spin-btn:active { transform: scale(0.93); }
+.gt-spin-btn:disabled { opacity: 0.5; }
+.gt-spin-icon { font-size: 32px; color: #fff; text-shadow: 0 0 10px #fbbf24; }
+.gt-side-btns { display: flex; gap: 6px; }
+.gt-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fff; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.gt-circle-btn:active { border-color: #fbbf24; color: #fbbf24; }
+.gt-bonus-menu { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(251, 191, 36, 0.3); }
+.gt-bonus-menu.show { display: grid; }
+
 </style>
 </head>
 <body>
