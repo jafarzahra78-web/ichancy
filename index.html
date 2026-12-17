@@ -123,28 +123,53 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       <button class="play-main" id="cBtn" style="background:var(--win);color:#000" onclick="runCrash()">إقلاع 🚀</button>
     </div>
   </div>
-  <div id="v-tree" class="view">
+   <div id="v-tree" class="view">
     <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
-    <div class="game-box" style="background:radial-gradient(circle at top,#3b0764,#11071f);border-color:#fbbf24">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span style="background:#fbbf24;color:#000;padding:2px 8px;border-radius:6px;font-weight:900;font-size:11px">10 LINES</span>
-        <h3 style="color:#fbbf24;margin:0">🌳 GOLDEN TREE</h3>
-        <span style="color:#a855f7;font-weight:900;font-size:12px">MAX x20,000</span>
+    <div class="gt-box">
+      <div class="gt-title-wrap">
+        <div class="gt-title">GOLDEN TREE</div>
+        <div class="gt-max">x20,000</div>
       </div>
-      <div class="slot-5x3" id="tGrid" style="background:#19082b;border-color:#f59e0b"></div>
-      <div class="status" id="tStat" style="color:#fbbf24">اضغط تدوير أو اشترِ علاوة Wild</div>
-      <div class="bet-bar">
-        <button onclick="setBet(-1)">-</button>
-        <div>الرهان: <span class="bTxt">3</span> 🪙</div>
-        <button onclick="setBet(1)">+</button>
+
+      <div class="gt-grid" id="tGrid"></div>
+
+      <div class="gt-stat" id="tStat">اضغط تدوير أو اشترِ مكافأة</div>
+
+      <div class="gt-chips">
+        <button class="gt-chip" onclick="quickBet(3, this)">3 🪙</button>
+        <button class="gt-chip" onclick="quickBet(10, this)">10 🪙</button>
+        <button class="gt-chip" onclick="quickBet(25, this)">25 🪙</button>
+        <button class="gt-chip" onclick="quickBet(50, this)">50 🪙</button>
+        <button class="gt-chip" onclick="quickBet(100, this)">100 🪙</button>
       </div>
-      <button class="play-main" id="tBtn" style="background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;margin-bottom:8px" onclick="spinTree(0)">تدوير 🎰</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button class="btn-gold" style="font-size:12px;padding:8px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(1)">شراء 1 Wild (75x)</button>
-        <button class="btn-gold" style="font-size:12px;padding:8px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(2)">شراء 2 Wild (175x)</button>
+
+      <div class="gt-controls">
+        <button class="gt-buy-btn" onclick="document.getElementById('gtBonusMenu').classList.toggle('show')">
+          <b>شراء</b>
+          <span>مكافأة</span>
+        </button>
+
+        <button class="gt-spin-btn" id="tBtn" onclick="spinTree(0)">
+          <span class="gt-spin-icon">↻</span>
+        </button>
+
+        <div class="gt-side-btns">
+          <button class="gt-circle-btn" onclick="setBet(-1)">-</button>
+          <button class="gt-circle-btn" onclick="setBet(1)">+</button>
+        </div>
+      </div>
+
+      <div style="font-size:13px; color:#e9d5ff; font-weight:700;">
+        الرهان الحالي: <span class="bTxt" style="color:#fbbf24; font-size:15px;">3</span> 🪙
+      </div>
+
+      <div class="gt-bonus-menu" id="gtBonusMenu">
+        <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(1); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 1 Wild (75x)</button>
+        <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(2); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 2 Wild (175x)</button>
       </div>
     </div>
   </div>
+
   <div id="v-mine" class="view">
     <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
     <div class="game-box">
