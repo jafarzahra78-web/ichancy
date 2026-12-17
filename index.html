@@ -253,6 +253,14 @@ function runCrash(){
     btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
   }
 }
+function quickBet(val, el) {
+  bet = val;
+  var txts = document.querySelectorAll('.bTxt');
+  for(var i=0; i<txts.length; i++) txts[i].innerText = bet;
+  var chips = document.querySelectorAll('.gt-chip');
+  for(var i=0; i<chips.length; i++) chips[i].classList.remove('active');
+  if(el) el.classList.add('active');
+}
 
 // ⚠️ تأكد من تغيير أسماء الصور العشرة هنا لتطابق الأسماء الموجودة في مستودعك بالضبط:
 var imgTree   = 'wild.pg.jpg';
