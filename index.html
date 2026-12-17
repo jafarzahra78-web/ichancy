@@ -48,7 +48,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 .status{min-height:24px;font-weight:800;font-size:15px;margin-top:8px}
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-5px,5px)}75%{transform:translate(5px,-5px)}}
 .shake{animation:shake .3s}
-  /* تنسيقات واجهة GOLDEN TREE الملكية */
+/* تنسيقات واجهة GOLDEN TREE الملكية */
 .gt-box { background: linear-gradient(180deg, #3b0b6e 0%, #1e053a 100%); border: 2px solid #fbbf24; border-radius: 22px; padding: 16px 12px; box-shadow: 0 0 30px rgba(168, 85, 247, 0.35); text-align: center; }
 .gt-title-wrap { margin-bottom: 12px; }
 .gt-title { display: inline-block; font-size: 22px; font-weight: 900; color: #fde047; border: 2px solid #fbbf24; border-radius: 10px; padding: 3px 16px; background: rgba(24, 4, 46, 0.7); text-shadow: 0 2px 6px rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); letter-spacing: 1px; }
@@ -73,11 +73,10 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 .gt-circle-btn:active { border-color: #fbbf24; color: #fbbf24; }
 .gt-bonus-menu { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(251, 191, 36, 0.3); }
 .gt-bonus-menu.show { display: grid; }
-
 </style>
 </head>
 <body>
-  <!-- شاشة تسجيل الدخول فقط -->
+<!-- شاشة تسجيل الدخول فقط -->
 <div id="authModal" style="position:fixed;inset:0;background:rgba(9,6,18,0.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
   <div style="background:#151026;border:2px solid #fbbf24;border-radius:20px;padding:26px;width:100%;max-width:350px;text-align:center;box-shadow:0 0 30px rgba(251,191,36,0.2);">
     <h2 style="color:#fbbf24;margin-bottom:6px;font-size:22px;">👑 ROYAL PLAY</h2>
@@ -92,7 +91,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 <div class="top-bar">
   <div class="logo">👑 ROYAL PLAY</div>
   <div class="wallet">
-    <span>🪙 <b id="bal">1000</b></span>
+    <span>🪙 <b id="bal">0</b></span>
   </div>
 </div>
 <div class="container">
@@ -100,7 +99,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
     <div class="banner">
       <div><h2>مكافأة الترحيب</h2><p>احصل على نقاط مجانية للعب</p></div>
     </div>
-        <div class="grid">
+    <div class="grid">
       <div class="g-card" onclick="openV('v-crash')">
         <div class="g-art art-crash">🚀</div>
         <div class="g-info"><h3>طيارة المضاعفات</h3><span class="g-tag">حتى 50x</span></div>
@@ -210,7 +209,29 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+var firebaseConfig = {
+  apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
+  authDomain: "royal-play-9482.firebaseapp.com",
+  databaseURL: "https://royal-play-9482-default-rtdb.firebaseio.com",
+  projectId: "royal-play-9482",
+  storageBucket: "royal-play-9482.firebasestorage.app",
+  messagingSenderId: "823276077828",
+  appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
+  measurementId: "G-BHVZJKJ9HH"
+};
+
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+
+var liveGameCfg = { baseWinRate: 60, betPenalty: 2, volatility: 10 };
+db.ref('gameConfig').on('value', function(snapshot) {
+  var val = snapshot.val();
+  if (val) liveGameCfg = val;
+});
+
 var currentUser = localStorage.getItem('royalActiveUser') || null;
 var pts = 0;
 var betSteps = new Array(3, 6, 10, 15, 30, 60, 100, 150, 200, 300, 500, 600, 800, 900, 1000, 1500, 2000);
@@ -221,30 +242,40 @@ function formatBet(val){ return val >= 1000 ? (val / 1000) + 'K' : val; }
 
 function syncUser(){
   if(!currentUser) return;
-  var users = JSON.parse(localStorage.getItem('royalUsers')) || [];
-  var found = users.find(function(u){ return u.username === currentUser; });
-  if(found){
-    pts = found.points;
-    document.getElementById('authModal').style.display = 'none';
-    document.querySelector('.logo').innerHTML = '👑 ' + currentUser + ' <button onclick="logoutUser()" style="background:#ef4444;color:#fff;border:none;padding:3px 8px;border-radius:8px;font-size:11px;margin-right:6px;cursor:pointer;">خروج</button>';
-    upd(false);
-  } else {
-    logoutUser();
-  }
+  db.ref('royalUsers/' + currentUser).once('value').then(function(snapshot){
+    var found = snapshot.val();
+    if(found){
+      pts = Number(found.points) || 0;
+      document.getElementById('authModal').style.display = 'none';
+      document.querySelector('.logo').innerHTML = '👑 ' + currentUser + ' <button onclick="logoutUser()" style="background:#ef4444;color:#fff;border:none;padding:3px 8px;border-radius:8px;font-size:11px;margin-right:6px;cursor:pointer;">خروج</button>';
+      upd(false);
+    } else {
+      logoutUser();
+    }
+  }).catch(function(err){
+    console.error(err);
+    alert('تعذر الاتصال بقاعدة البيانات، حاول مرة أخرى.');
+  });
 }
 
 function handleLogin(){
   var u = document.getElementById('loginUser').value.trim();
   var p = document.getElementById('loginPass').value.trim();
   if(!u || !p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
-  var users = JSON.parse(localStorage.getItem('royalUsers')) || [];
+  if(/[.#$\[\]\/'"\\]/.test(u)) return alert('اسم المستخدم غير صالح.');
 
-  var userObj = users.find(function(x){ return x.username === u && x.password === p; });
-  if(!userObj) return alert('بيانات الدخول غير صحيحة! تأكد من اسم المستخدم وكلمة المرور.');
-  
-  currentUser = u;
-  localStorage.setItem('royalActiveUser', u);
-  syncUser();
+  db.ref('royalUsers/' + u).once('value').then(function(snapshot){
+    var userObj = snapshot.val();
+    if(!userObj || String(userObj.password) !== p){
+      return alert('بيانات الدخول غير صحيحة! تأكد من اسم المستخدم وكلمة المرور.');
+    }
+    currentUser = u;
+    localStorage.setItem('royalActiveUser', u);
+    syncUser();
+  }).catch(function(err){
+    console.error(err);
+    alert('خطأ في الاتصال بالخادم.');
+  });
 }
 
 function logoutUser(){
@@ -258,17 +289,11 @@ function upd(saveToDb){
   var els = document.querySelectorAll('.bTxt');
   for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
   if(saveToDb !== false && currentUser){
-    var users = JSON.parse(localStorage.getItem('royalUsers')) || [];
-    var idx = users.findIndex(function(u){ return u.username === currentUser; });
-    if(idx !== -1){
-      users[idx].points = pts;
-      localStorage.setItem('royalUsers', JSON.stringify(users));
-    }
+    db.ref('royalUsers/' + currentUser + '/points').set(pts);
   }
 }
-syncUser();
 
-  syncUser();
+syncUser();
 upd(false);
 
 function freePts(){ pts += 500; upd(); }
@@ -278,7 +303,7 @@ function setBet(dir){
   var nextIdx = betIdx + step;
   if(nextIdx >= 0 && nextIdx < betSteps.length){
     if(betSteps[nextIdx] <= Math.max(3, pts) || step < 0){
-      betIdx = nextIdx; bet = betSteps[betIdx]; upd();
+      betIdx = nextIdx; bet = betSteps[betIdx]; upd(false);
     }
   }
 }
@@ -290,8 +315,7 @@ function openV(id){
 }
 
 function algoWin(){
-  var cfg = JSON.parse(localStorage.getItem('gameConfig')) || {baseWinRate:60,betPenalty:2,volatility:10};
-  var ch = cfg.baseWinRate - ((bet/100)*cfg.betPenalty) + ((Math.random()*2-1)*cfg.volatility);
+  var ch = liveGameCfg.baseWinRate - ((bet/100)*liveGameCfg.betPenalty) + ((Math.random()*2-1)*liveGameCfg.volatility);
   return (Math.random()*100) <= Math.max(10, Math.min(88, ch));
 }
 
@@ -334,6 +358,7 @@ function runCrash(){
     btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
   }
 }
+
 function quickBet(val, el) {
   bet = val;
   var txts = document.querySelectorAll('.bTxt');
@@ -347,7 +372,7 @@ function quickBet(val, el) {
 var imgTree   = 'wild.pg.jpg';
 var imgSeven  = '7.png.jpg';
 var imgGrape  = 'grape.png.jpg';
-var imgBell   = 'bell.png.jpg'; // ارفع صورة الجرس بهذا الاسم أو غيّره لاسمها بعد الرفع
+var imgBell   = 'bell.png.jpg';
 var imgCherry = 'cherry.png.jpg';
 var imgOrange = 'orange.pg.jpg';
 var imgLemon  = 'lemon.pg.jpg';
@@ -479,7 +504,6 @@ function evaluateTree(board){
     st.innerText = 'حظ أوفر في الدورة القادمة'; st.style.color = '#ef4444';
   }
 }
-
 
 var mActive=false, mMult=1, mGrid=document.getElementById('mGrid');
 mGrid.innerHTML='';
