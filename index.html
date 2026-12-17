@@ -90,13 +90,12 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       <div><h2>مكافأة الترحيب</h2><p>احصل على نقاط مجانية للعب</p></div>
       <button class="btn-gold" onclick="freePts()">+500 🪙</button>
     </div>
-    <div class="grid">
+        <div class="grid">
       <div class="g-card" onclick="openV('v-crash')">
         <div class="g-art art-crash">🚀</div>
         <div class="g-info"><h3>طيارة المضاعفات</h3><span class="g-tag">حتى 50x</span></div>
       </div>
-          <div class="g-card" onclick="openV('v-tree')">
-              <div class="g-card" onclick="openV('v-tree')">
+      <div class="g-card" onclick="openV('v-tree')">
         <div class="g-art art-tree" style="height:110px; padding:10px; display:flex; align-items:center; justify-content:center;">
           <img src="wild.pg.jpg" style="max-width:85%; max-height:85%; object-fit:contain; border-radius:10px;">
         </div>
@@ -105,10 +104,6 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
           <span class="g-tag">x20000</span>
         </div>
       </div>
-
-
-
-
       <div class="g-card" onclick="openV('v-mine')">
         <div class="g-art art-mine">💣</div>
         <div class="g-info"><h3>مدفع الجواهر</h3><span class="g-tag">تحدي 5×5</span></div>
@@ -119,6 +114,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       </div>
     </div>
   </div>
+
   <div id="v-crash" class="view">
     <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
     <div class="game-box">
@@ -133,18 +129,16 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       <button class="play-main" id="cBtn" style="background:var(--win);color:#000" onclick="runCrash()">إقلاع 🚀</button>
     </div>
   </div>
-   <div id="v-tree" class="view">
+
+  <div id="v-tree" class="view">
     <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
     <div class="gt-box">
       <div class="gt-title-wrap">
         <div class="gt-title">GOLDEN TREE</div>
         <div class="gt-max">x20,000</div>
       </div>
-
       <div class="gt-grid" id="tGrid"></div>
-
       <div class="gt-stat" id="tStat">اضغط تدوير أو اشترِ مكافأة</div>
-
       <div class="gt-chips">
         <button class="gt-chip" onclick="quickBet(3, this)">3 🪙</button>
         <button class="gt-chip" onclick="quickBet(10, this)">10 🪙</button>
@@ -152,27 +146,22 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
         <button class="gt-chip" onclick="quickBet(50, this)">50 🪙</button>
         <button class="gt-chip" onclick="quickBet(100, this)">100 🪙</button>
       </div>
-
       <div class="gt-controls">
         <button class="gt-buy-btn" onclick="document.getElementById('gtBonusMenu').classList.toggle('show')">
           <b>شراء</b>
           <span>مكافأة</span>
         </button>
-
         <button class="gt-spin-btn" id="tBtn" onclick="spinTree(0)">
           <span class="gt-spin-icon">↻</span>
         </button>
-
         <div class="gt-side-btns">
           <button class="gt-circle-btn" onclick="setBet(-1)">-</button>
           <button class="gt-circle-btn" onclick="setBet(1)">+</button>
         </div>
       </div>
-
       <div style="font-size:13px; color:#e9d5ff; font-weight:700;">
         الرهان الحالي: <span class="bTxt" style="color:#fbbf24; font-size:15px;">3</span> 🪙
       </div>
-
       <div class="gt-bonus-menu" id="gtBonusMenu">
         <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(1); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 1 Wild (75x)</button>
         <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(2); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 2 Wild (175x)</button>
@@ -194,6 +183,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       <button class="play-main" id="mBtn" style="background:var(--neon);color:#fff" onclick="startMine()">ابدأ الجولة 💣</button>
     </div>
   </div>
+
   <div id="v-zeus" class="view">
     <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
     <div class="game-box" id="zBox">
@@ -209,6 +199,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
     </div>
   </div>
 </div>
+
 <script>
 var pts = parseInt(localStorage.getItem('userPoints')) || 1000;
 var betSteps = new Array(3, 6, 10, 15, 30, 60, 100, 150, 200, 300, 500, 600, 800, 900, 1000, 1500, 2000);
