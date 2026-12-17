@@ -29,8 +29,13 @@ input:focus{border-color:var(--gold)}
 .user-pass{font-size:11px;color:#94a3b8;margin-right:6px}
 .user-bal{color:var(--gold);font-weight:900;font-size:16px;background:rgba(251,191,36,.12);padding:4px 10px;border-radius:10px}
 .user-actions{display:flex;gap:6px;flex-wrap:wrap}
-.user-actions input{width:95px;padding:7px 10px;font-size:13px}
+.user-actions input{width:85px;padding:7px 10px;font-size:13px}
 .user-actions button{padding:7px 10px;font-size:12px;border-radius:9px}
+.log-box{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed #2d244d;font-size:12px;max-height:160px;overflow-y:auto}
+.log-box.show{display:block}
+.log-row{display:flex;justify-content:space-between;padding:5px 8px;background:#151026;border-radius:8px;margin-bottom:5px;border-right:3px solid var(--gold)}
+.log-row.add{border-right-color:var(--win)}
+.log-row.sub{border-right-color:var(--loss)}
 .range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
 .range-row input[type=range]{width:55%;padding:0}
 #lockScreen{position:fixed;inset:0;background:#090612;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -38,18 +43,6 @@ input:focus{border-color:var(--gold)}
 </style>
 </head>
 <body>
-  <!-- شاشة تسجيل الدخول فقط -->
-<div id="authModal" style="position:fixed;inset:0;background:rgba(9,6,18,0.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#151026;border:2px solid #fbbf24;border-radius:20px;padding:26px;width:100%;max-width:350px;text-align:center;box-shadow:0 0 30px rgba(251,191,36,0.2);">
-    <h2 style="color:#fbbf24;margin-bottom:6px;font-size:22px;">👑 ROYAL PLAY</h2>
-    <p style="font-size:13px;color:#cbd5e1;margin-bottom:18px;">أدخل بيانات حسابك للوصول إلى الألعاب</p>
-    <input type="text" id="loginUser" placeholder="اسم المستخدم" style="width:100%;background:#090612;border:1px solid #2d244d;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px;">
-    <input type="password" id="loginPass" placeholder="كلمة المرور" style="width:100%;background:#090612;border:1px solid #2d244d;color:#fff;padding:12px;border-radius:12px;margin-bottom:18px;font-size:14px;">
-    <button onclick="handleLogin()" style="width:100%;background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;">تسجيل الدخول</button>
-    <p style="font-size:11px;color:#94a3b8;margin-top:14px;">الحصول على الحسابات يتم حصراً عبر الإدارة</p>
-  </div>
-</div>
-
 
 <div id="lockScreen">
   <div class="lock-box">
@@ -66,23 +59,22 @@ input:focus{border-color:var(--gold)}
     <a href="index.html" class="btn-back">العودة للموقع 🔙</a>
   </div>
 
-  <!-- إنشاء حساب جديد -->
   <div class="card">
     <h2>➕ إنشاء حساب لاعب جديد</h2>
     <div class="input-group">
       <input type="text" id="newUser" placeholder="اسم المستخدم">
       <input type="text" id="newPass" placeholder="كلمة المرور">
+      <input type="number" id="newPts" placeholder="الرصيد الافتتاحي (مثال: 1000)" value="1000">
     </div>
+    <button class="btn btn-gold" onclick="createUser()">إنشاء الحساب</button>
   </div>
 
-  <!-- قائمة الحسابات وإدارة الرصيد -->
   <div class="card">
-    <h2>👥 الحسابات المسجلة وإدارة الأرصدة</h2>
+    <h2>👥 الحسابات وسجل النقاط</h2>
     <input type="text" id="searchBox" placeholder="🔍 ابحث عن اسم مستخدم..." oninput="renderUsers()" style="width:100%;margin-bottom:12px">
     <div id="usersList"></div>
   </div>
 
-  <!-- إعدادات نسبة الفوز -->
   <div class="card">
     <h2>⚙️ إعدادات خوارزمية الألعاب</h2>
     <div class="range-row">
@@ -92,9 +84,8 @@ input:focus{border-color:var(--gold)}
     <button class="btn btn-neon" style="width:100%" onclick="saveConfig()">حفظ إعدادات اللعب</button>
   </div>
 </div>
-
 <script>
-var ADMIN_PIN = "1234"; // غيّر الرمز السري هنا
+var ADMIN_PIN = "1234";
 
 function checkPin() {
   if (document.getElementById('pinInput').value === ADMIN_PIN) {
@@ -102,6 +93,11 @@ function checkPin() {
   } else {
     alert('الرمز السري غير صحيح!');
   }
+}
+
+function getNow() {
+  var d = new Date();
+  return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
 }
 
 function getUsers() {
@@ -122,7 +118,8 @@ function createUser() {
   var users = getUsers();
   if (users.some(function(x) { return x.username === u; })) return alert('اسم المستخدم موجود مسبقاً!');
 
-  users.push({ username: u, password: p, points: pts });
+  var initLog = pts > 0 ? [{ type: 'add', text: 'رصيد افتتاحي: +' + pts + ' 🪙', time: getNow() }] : [];
+  users.push({ username: u, password: p, points: pts, logs: initLog });
   saveUsers(users);
   document.getElementById('newUser').value = '';
   document.getElementById('newPass').value = '';
@@ -131,13 +128,29 @@ function createUser() {
 
 function updateBalance(idx, type) {
   var users = getUsers();
+  if (!users[idx].logs) users[idx].logs = [];
   var amtInput = document.getElementById('amt_' + idx);
   var amt = parseInt(amtInput.value) || 0;
 
-  if (type === 'add') users[idx].points += amt;
-  else if (type === 'sub') users[idx].points = Math.max(0, users[idx].points - amt);
-  else if (type === 'zero') users[idx].points = 0;
+  if (type === 'add') {
+    users[idx].points += amt;
+    users[idx].logs.unshift({ type: 'add', text: 'إضافة: +' + amt + ' 🪙 (الرصيد: ' + users[idx].points + ')', time: getNow() });
+  } else if (type === 'sub') {
+    users[idx].points = Math.max(0, users[idx].points - amt);
+    users[idx].logs.unshift({ type: 'sub', text: 'خصم: -' + amt + ' 🪙 (الرصيد: ' + users[idx].points + ')', time: getNow() });
+  } else if (type === 'zero') {
+    users[idx].points = 0;
+    users[idx].logs.unshift({ type: 'sub', text: 'تصفير الرصيد (0 🪙)', time: getNow() });
+  }
 
+  saveUsers(users);
+  document.getElementById('log_' + idx).classList.add('show');
+}
+
+function clearUserLog(idx) {
+  if (!confirm('مسح سجل النقاط لهذا اللاعب؟')) return;
+  var users = getUsers();
+  users[idx].logs = [];
   saveUsers(users);
 }
 
@@ -161,6 +174,16 @@ function renderUsers() {
 
   users.forEach(function(u, idx) {
     if (q && u.username.toLowerCase().indexOf(q) === -1) return;
+    var logsHtml = '';
+    if (u.logs && u.logs.length > 0) {
+      u.logs.forEach(function(l) {
+        logsHtml += '<div class="log-row ' + l.type + '"><span>' + l.text + '</span><span style="color:#94a3b8;font-size:10px">' + l.time + '</span></div>';
+      });
+      logsHtml += '<button class="btn" style="background:#1e293b;color:#cbd5e1;font-size:11px;padding:4px 8px;margin-top:4px;width:100%" onclick="clearUserLog(' + idx + ')">مسح السجل 🗑️</button>';
+    } else {
+      logsHtml = '<p style="color:#94a3b8;text-align:center;padding:6px">لا توجد حركات مسجلة لهذا الحساب.</p>';
+    }
+
     var div = document.createElement('div');
     div.className = 'user-item';
     div.innerHTML =
@@ -173,8 +196,10 @@ function renderUsers() {
         '<button class="btn btn-win" onclick="updateBalance(' + idx + ',\'add\')">+ إضافة</button>' +
         '<button class="btn btn-loss" onclick="updateBalance(' + idx + ',\'sub\')">- خصم</button>' +
         '<button class="btn" style="background:#334155;color:#fff" onclick="updateBalance(' + idx + ',\'zero\')">تصفير</button>' +
+        '<button class="btn btn-neon" onclick="document.getElementById(\'log_' + idx + '\').classList.toggle(\'show\')">📜 السجل</button>' +
         '<button class="btn btn-loss" onclick="deleteUser(' + idx + ')">حذف</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="log-box" id="log_' + idx + '">' + logsHtml + '</div>';
     list.appendChild(div);
   });
 }
@@ -187,7 +212,6 @@ function saveConfig() {
   alert('تم حفظ نسبة الفوز بنجاح (' + rate + '%)');
 }
 
-// تحميل الإعدادات والحسابات عند الفتح
 var savedCfg = JSON.parse(localStorage.getItem('gameConfig'));
 if (savedCfg && savedCfg.baseWinRate) {
   document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
