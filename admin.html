@@ -84,8 +84,27 @@ input:focus{border-color:var(--gold)}
     <button class="btn btn-neon" style="width:100%" onclick="saveConfig()">حفظ إعدادات اللعب</button>
   </div>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+var firebaseConfig = {
+  apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
+  authDomain: "royal-play-9482.firebaseapp.com",
+  databaseURL: "https://royal-play-9482-default-rtdb.firebaseio.com",
+  projectId: "royal-play-9482",
+  storageBucket: "royal-play-9482.firebasestorage.app",
+  messagingSenderId: "823276077828",
+  appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
+  measurementId: "G-BHVZJKJ9HH"
+};
+
+firebase.initializeApp(firebaseConfig);
+var db = firebase.database();
+
 var ADMIN_PIN = "1234";
+var usersCache = {};
+var openLogs = {};
 
 function checkPin() {
   if (document.getElementById('pinInput').value === ADMIN_PIN) {
@@ -100,86 +119,92 @@ function getNow() {
   return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
 }
 
-function getUsers() {
-  return JSON.parse(localStorage.getItem('royalUsers')) || [];
-}
-
-function saveUsers(users) {
-  localStorage.setItem('royalUsers', JSON.stringify(users));
-  renderUsers();
-}
-
 function createUser() {
   var u = document.getElementById('newUser').value.trim();
   var p = document.getElementById('newPass').value.trim();
   var pts = parseInt(document.getElementById('newPts').value) || 0;
 
   if (!u || !p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
-  var users = getUsers();
-  if (users.some(function(x) { return x.username === u; })) return alert('اسم المستخدم موجود مسبقاً!');
+  if (/[.#$\[\]\/'"\\]/.test(u)) return alert('اسم المستخدم لا يجب أن يحتوي على رموز مثل . # $ [ ] /');
+  if (usersCache[u]) return alert('اسم المستخدم موجود مسبقاً!');
 
   var initLog = pts > 0 ? [{ type: 'add', text: 'رصيد افتتاحي: +' + pts + ' 🪙', time: getNow() }] : [];
-  users.push({ username: u, password: p, points: pts, logs: initLog });
-  saveUsers(users);
-  document.getElementById('newUser').value = '';
-  document.getElementById('newPass').value = '';
-  alert('تم إنشاء الحساب بنجاح!');
+  db.ref('royalUsers/' + u).set({
+    username: u,
+    password: p,
+    points: pts,
+    logs: initLog
+  }).then(function() {
+    document.getElementById('newUser').value = '';
+    document.getElementById('newPass').value = '';
+    alert('تم إنشاء الحساب بنجاح!');
+  }).catch(function(err) {
+    console.error(err);
+    alert('تعذر إنشاء الحساب، تأكد من اتصال Firebase.');
+  });
 }
 
-function updateBalance(idx, type) {
-  var users = getUsers();
-  if (!users[idx].logs) users[idx].logs = [];
-  var amtInput = document.getElementById('amt_' + idx);
+function updateBalance(username, type) {
+  var u = usersCache[username];
+  if (!u) return;
+  var logs = Array.isArray(u.logs) ? u.logs.slice() : [];
+  var amtInput = document.getElementById('amt_' + username);
   var amt = parseInt(amtInput.value) || 0;
+  var newPts = Number(u.points) || 0;
 
   if (type === 'add') {
-    users[idx].points += amt;
-    users[idx].logs.unshift({ type: 'add', text: 'إضافة: +' + amt + ' 🪙 (الرصيد: ' + users[idx].points + ')', time: getNow() });
+    newPts += amt;
+    logs.unshift({ type: 'add', text: 'إضافة: +' + amt + ' 🪙 (الرصيد: ' + newPts + ')', time: getNow() });
   } else if (type === 'sub') {
-    users[idx].points = Math.max(0, users[idx].points - amt);
-    users[idx].logs.unshift({ type: 'sub', text: 'خصم: -' + amt + ' 🪙 (الرصيد: ' + users[idx].points + ')', time: getNow() });
+    newPts = Math.max(0, newPts - amt);
+    logs.unshift({ type: 'sub', text: 'خصم: -' + amt + ' 🪙 (الرصيد: ' + newPts + ')', time: getNow() });
   } else if (type === 'zero') {
-    users[idx].points = 0;
-    users[idx].logs.unshift({ type: 'sub', text: 'تصفير الرصيد (0 🪙)', time: getNow() });
+    newPts = 0;
+    logs.unshift({ type: 'sub', text: 'تصفير الرصيد (0 🪙)', time: getNow() });
   }
 
-  saveUsers(users);
-  document.getElementById('log_' + idx).classList.add('show');
+  openLogs[username] = true;
+  db.ref('royalUsers/' + username).update({ points: newPts, logs: logs });
 }
 
-function clearUserLog(idx) {
+function toggleLog(username) {
+  openLogs[username] = !openLogs[username];
+  var el = document.getElementById('log_' + username);
+  if (el) el.classList.toggle('show', !!openLogs[username]);
+}
+
+function clearUserLog(username) {
   if (!confirm('مسح سجل النقاط لهذا اللاعب؟')) return;
-  var users = getUsers();
-  users[idx].logs = [];
-  saveUsers(users);
+  db.ref('royalUsers/' + username + '/logs').set([]);
 }
 
-function deleteUser(idx) {
+function deleteUser(username) {
   if (!confirm('هل أنت متأكد من حذف هذا الحساب؟')) return;
-  var users = getUsers();
-  users.splice(idx, 1);
-  saveUsers(users);
+  delete openLogs[username];
+  db.ref('royalUsers/' + username).remove();
 }
 
 function renderUsers() {
-  var users = getUsers();
+  var keys = Object.keys(usersCache);
   var q = document.getElementById('searchBox').value.toLowerCase();
   var list = document.getElementById('usersList');
   list.innerHTML = '';
 
-  if (users.length === 0) {
+  if (keys.length === 0) {
     list.innerHTML = '<p style="text-align:center;color:#94a3b8;font-size:13px">لا توجد حسابات مسجلة بعد.</p>';
     return;
   }
 
-  users.forEach(function(u, idx) {
-    if (q && u.username.toLowerCase().indexOf(q) === -1) return;
+  keys.forEach(function(username) {
+    var u = usersCache[username];
+    if (q && username.toLowerCase().indexOf(q) === -1) return;
+
     var logsHtml = '';
-    if (u.logs && u.logs.length > 0) {
+    if (Array.isArray(u.logs) && u.logs.length > 0) {
       u.logs.forEach(function(l) {
         logsHtml += '<div class="log-row ' + l.type + '"><span>' + l.text + '</span><span style="color:#94a3b8;font-size:10px">' + l.time + '</span></div>';
       });
-      logsHtml += '<button class="btn" style="background:#1e293b;color:#cbd5e1;font-size:11px;padding:4px 8px;margin-top:4px;width:100%" onclick="clearUserLog(' + idx + ')">مسح السجل 🗑️</button>';
+      logsHtml += '<button class="btn" style="background:#1e293b;color:#cbd5e1;font-size:11px;padding:4px 8px;margin-top:4px;width:100%" onclick="clearUserLog(\'' + username + '\')">مسح السجل 🗑️</button>';
     } else {
       logsHtml = '<p style="color:#94a3b8;text-align:center;padding:6px">لا توجد حركات مسجلة لهذا الحساب.</p>';
     }
@@ -188,36 +213,41 @@ function renderUsers() {
     div.className = 'user-item';
     div.innerHTML =
       '<div class="user-top">' +
-        '<div><span class="user-name">👤 ' + u.username + '</span><span class="user-pass">(كلمة المرور: ' + u.password + ')</span></div>' +
-        '<div class="user-bal">' + u.points + ' 🪙</div>' +
+        '<div><span class="user-name">👤 ' + username + '</span><span class="user-pass">(كلمة المرور: ' + u.password + ')</span></div>' +
+        '<div class="user-bal">' + (Number(u.points) || 0) + ' 🪙</div>' +
       '</div>' +
       '<div class="user-actions">' +
-        '<input type="number" id="amt_' + idx + '" placeholder="المبلغ" value="500">' +
-        '<button class="btn btn-win" onclick="updateBalance(' + idx + ',\'add\')">+ إضافة</button>' +
-        '<button class="btn btn-loss" onclick="updateBalance(' + idx + ',\'sub\')">- خصم</button>' +
-        '<button class="btn" style="background:#334155;color:#fff" onclick="updateBalance(' + idx + ',\'zero\')">تصفير</button>' +
-        '<button class="btn btn-neon" onclick="document.getElementById(\'log_' + idx + '\').classList.toggle(\'show\')">📜 السجل</button>' +
-        '<button class="btn btn-loss" onclick="deleteUser(' + idx + ')">حذف</button>' +
+        '<input type="number" id="amt_' + username + '" placeholder="المبلغ" value="500">' +
+        '<button class="btn btn-win" onclick="updateBalance(\'' + username + '\',\'add\')">+ إضافة</button>' +
+        '<button class="btn btn-loss" onclick="updateBalance(\'' + username + '\',\'sub\')">- خصم</button>' +
+        '<button class="btn" style="background:#334155;color:#fff" onclick="updateBalance(\'' + username + '\',\'zero\')">تصفير</button>' +
+        '<button class="btn btn-neon" onclick="toggleLog(\'' + username + '\')">📜 السجل</button>' +
+        '<button class="btn btn-loss" onclick="deleteUser(\'' + username + '\')">حذف</button>' +
       '</div>' +
-      '<div class="log-box" id="log_' + idx + '">' + logsHtml + '</div>';
+      '<div class="log-box' + (openLogs[username] ? ' show' : '') + '" id="log_' + username + '">' + logsHtml + '</div>';
     list.appendChild(div);
   });
 }
 
 function saveConfig() {
   var rate = parseInt(document.getElementById('baseWinRate').value) || 60;
-  var cfg = JSON.parse(localStorage.getItem('gameConfig')) || { baseWinRate: 60, betPenalty: 2, volatility: 10 };
-  cfg.baseWinRate = rate;
-  localStorage.setItem('gameConfig', JSON.stringify(cfg));
-  alert('تم حفظ نسبة الفوز بنجاح (' + rate + '%)');
+  db.ref('gameConfig').update({ baseWinRate: rate, betPenalty: 2, volatility: 10 }).then(function() {
+    alert('تم حفظ نسبة الفوز بنجاح (' + rate + '%)');
+  });
 }
 
-var savedCfg = JSON.parse(localStorage.getItem('gameConfig'));
-if (savedCfg && savedCfg.baseWinRate) {
-  document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
-  document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
-}
-renderUsers();
+db.ref('royalUsers').on('value', function(snapshot) {
+  usersCache = snapshot.val() || {};
+  renderUsers();
+});
+
+db.ref('gameConfig').once('value').then(function(snapshot) {
+  var savedCfg = snapshot.val();
+  if (savedCfg && savedCfg.baseWinRate) {
+    document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
+    document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+  }
+});
 </script>
 </body>
 </html>
