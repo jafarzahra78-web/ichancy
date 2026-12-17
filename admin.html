@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ROYAL PLAY - لوحة الإدارة</title>
+<style>
+:root{--bg:#090612;--card:#151026;--gold:#fbbf24;--neon:#a855f7;--win:#10b981;--loss:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(circle at top,#1e1338,#090612);color:#fff;min-height:100vh;padding:15px}
+.container{max-width:550px;margin:auto}
+.header{background:rgba(21,16,38,.95);padding:14px 18px;border-radius:16px;border:1px solid rgba(251,191,36,.35);display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.header h1{font-size:18px;color:var(--gold);font-weight:900}
+.btn-back{background:rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid rgba(251,191,36,.2);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
+.input-group{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+input{background:#090612;border:1px solid #2d244d;color:#fff;padding:11px 14px;border-radius:12px;font-size:14px;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{border:none;padding:11px 16px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;width:100%}
+.btn-win{background:var(--win);color:#000}
+.btn-loss{background:var(--loss);color:#fff}
+.btn-neon{background:var(--neon);color:#fff}
+.user-item{background:#0d091a;border:1px solid #2d244d;border-radius:14px;padding:12px;margin-bottom:10px}
+.user-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.user-name{font-weight:900;font-size:15px;color:#fff}
+.user-pass{font-size:11px;color:#94a3b8;margin-right:6px}
+.user-bal{color:var(--gold);font-weight:900;font-size:16px;background:rgba(251,191,36,.12);padding:4px 10px;border-radius:10px}
+.user-actions{display:flex;gap:6px;flex-wrap:wrap}
+.user-actions input{width:95px;padding:7px 10px;font-size:13px}
+.user-actions button{padding:7px 10px;font-size:12px;border-radius:9px}
+.range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
+.range-row input[type=range]{width:55%;padding:0}
+#lockScreen{position:fixed;inset:0;background:#090612;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center}
+</style>
+</head>
+<body>
 
+<div id="lockScreen">
+  <div class="lock-box">
+    <h2 style="color:var(--gold);margin-bottom:8px">🔒 دخول الإدارة</h2>
+    <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px">أدخل الرمز السري للوصول إلى لوحة التحكم</p>
+    <input type="password" id="pinInput" placeholder="الرمز السري (الافتراضي: 1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px">
+    <button class="btn btn-gold" onclick="checkPin()">دخول</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <h1>👑 لوحة تحكم ROYAL PLAY</h1>
+    <a href="index.html" class="btn-back">العودة للموقع 🔙</a>
+  </div>
+
+  <!-- إنشاء حساب جديد -->
+  <div class="card">
+    <h2>➕ إنشاء حساب لاعب جديد</h2>
+    <div class="input-group">
+      <input type="text" id="newUser" placeholder="اسم المستخدم">
+      <input type="text" id="newPass" placeholder="كلمة المرور">
+      <input type="number" id="newPts" placeholder="الرصيد الافتتاحي (مثال: 1000)" value="1000">
+    </div>
+    <button class="btn btn-gold" onclick="createUser()">إنشاء الحساب</button>
+  </div>
+
+  <!-- قائمة الحسابات وإدارة الرصيد -->
+  <div class="card">
+    <h2>👥 الحسابات المسجلة وإدارة الأرصدة</h2>
+    <input type="text" id="searchBox" placeholder="🔍 ابحث عن اسم مستخدم..." oninput="renderUsers()" style="width:100%;margin-bottom:12px">
+    <div id="usersList"></div>
+  </div>
+
+  <!-- إعدادات نسبة الفوز -->
+  <div class="card">
+    <h2>⚙️ إعدادات خوارزمية الألعاب</h2>
+    <div class="range-row">
+      <span>نسبة الفوز الأساسية: <b id="winVal" style="color:var(--gold)">60%</b></span>
+      <input type="range" id="baseWinRate" min="10" max="90" value="60" oninput="document.getElementById('winVal').innerText=this.value+'%'">
+    </div>
+    <button class="btn btn-neon" style="width:100%" onclick="saveConfig()">حفظ إعدادات اللعب</button>
+  </div>
+</div>
+
+<script>
+var ADMIN_PIN = "1234"; // غيّر الرمز السري هنا
+
+function checkPin() {
+  if (document.getElementById('pinInput').value === ADMIN_PIN) {
+    document.getElementById('lockScreen').style.display = 'none';
+  } else {
+    alert('الرمز السري غير صحيح!');
+  }
+}
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem('royalUsers')) || [];
+}
+
+function saveUsers(users) {
+  localStorage.setItem('royalUsers', JSON.stringify(users));
+  renderUsers();
+}
+
+function createUser() {
+  var u = document.getElementById('newUser').value.trim();
+  var p = document.getElementById('newPass').value.trim();
+  var pts = parseInt(document.getElementById('newPts').value) || 0;
+
+  if (!u || !p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
+  var users = getUsers();
+  if (users.some(function(x) { return x.username === u; })) return alert('اسم المستخدم موجود مسبقاً!');
+
+  users.push({ username: u, password: p, points: pts });
+  saveUsers(users);
+  document.getElementById('newUser').value = '';
+  document.getElementById('newPass').value = '';
+  alert('تم إنشاء الحساب بنجاح!');
+}
+
+function updateBalance(idx, type) {
+  var users = getUsers();
+  var amtInput = document.getElementById('amt_' + idx);
+  var amt = parseInt(amtInput.value) || 0;
+
+  if (type === 'add') users[idx].points += amt;
+  else if (type === 'sub') users[idx].points = Math.max(0, users[idx].points - amt);
+  else if (type === 'zero') users[idx].points = 0;
+
+  saveUsers(users);
+}
+
+function deleteUser(idx) {
+  if (!confirm('هل أنت متأكد من حذف هذا الحساب؟')) return;
+  var users = getUsers();
+  users.splice(idx, 1);
+  saveUsers(users);
+}
+
+function renderUsers() {
+  var users = getUsers();
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var list = document.getElementById('usersList');
+  list.innerHTML = '';
+
+  if (users.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#94a3b8;font-size:13px">لا توجد حسابات مسجلة بعد.</p>';
+    return;
+  }
+
+  users.forEach(function(u, idx) {
+    if (q && u.username.toLowerCase().indexOf(q) === -1) return;
+    var div = document.createElement('div');
+    div.className = 'user-item';
+    div.innerHTML =
+      '<div class="user-top">' +
+        '<div><span class="user-name">👤 ' + u.username + '</span><span class="user-pass">(كلمة المرور: ' + u.password + ')</span></div>' +
+        '<div class="user-bal">' + u.points + ' 🪙</div>' +
+      '</div>' +
+      '<div class="user-actions">' +
+        '<input type="number" id="amt_' + idx + '" placeholder="المبلغ" value="500">' +
+        '<button class="btn btn-win" onclick="updateBalance(' + idx + ',\'add\')">+ إضافة</button>' +
+        '<button class="btn btn-loss" onclick="updateBalance(' + idx + ',\'sub\')">- خصم</button>' +
+        '<button class="btn" style="background:#334155;color:#fff" onclick="updateBalance(' + idx + ',\'zero\')">تصفير</button>' +
+        '<button class="btn btn-loss" onclick="deleteUser(' + idx + ')">حذف</button>' +
+      '</div>';
+    list.appendChild(div);
+  });
+}
+
+function saveConfig() {
+  var rate = parseInt(document.getElementById('baseWinRate').value) || 60;
+  var cfg = JSON.parse(localStorage.getItem('gameConfig')) || { baseWinRate: 60, betPenalty: 2, volatility: 10 };
+  cfg.baseWinRate = rate;
+  localStorage.setItem('gameConfig', JSON.stringify(cfg));
+  alert('تم حفظ نسبة الفوز بنجاح (' + rate + '%)');
+}
+
+// تحميل الإعدادات والحسابات عند الفتح
+var savedCfg = JSON.parse(localStorage.getItem('gameConfig'));
+if (savedCfg && savedCfg.baseWinRate) {
+  document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
+  document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+}
+renderUsers();
+</script>
+</body>
+</html>
