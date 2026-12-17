@@ -53,7 +53,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 .gt-title-wrap { margin-bottom: 12px; }
 .gt-title { display: inline-block; font-size: 22px; font-weight: 900; color: #fde047; border: 2px solid #fbbf24; border-radius: 10px; padding: 3px 16px; background: rgba(24, 4, 46, 0.7); text-shadow: 0 2px 6px rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); letter-spacing: 1px; }
 .gt-max { font-size: 22px; font-weight: 900; color: #facc15; text-shadow: 0 2px 4px #000; margin-top: 2px; letter-spacing: 0.5px; }
-.gt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #190530; padding: 8px; border-radius: 14px; border: 2px solid #eab308; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); margin-bottom: 10px; }
+.gt-grid { direction: ltr; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #190530; padding: 8px; border-radius: 14px; border: 2px solid #eab308; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); margin-bottom: 10px; }
 .gt-grid .s-cell { background: linear-gradient(180deg, #2d0c54 0%, #1d0738 100%); border: 1.5px solid #ca8a04; border-radius: 8px; height: 58px; overflow: hidden; }
 .gt-grid .s-cell.win { border-color: #fef08a; box-shadow: 0 0 15px #fbbf24; transform: scale(1.05); }
 .gt-stat { background: rgba(15, 3, 28, 0.6); border-radius: 10px; padding: 6px; font-size: 14px; font-weight: 800; color: #fde047; margin-bottom: 12px; min-height: 30px; }
@@ -172,8 +172,8 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
         الرهان الحالي: <span class="bTxt" style="color:#fbbf24; font-size:15px;">3</span> 🪙
       </div>
       <div class="gt-bonus-menu" id="gtBonusMenu">
-        <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(1); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 1 Wild (75x)</button>
-        <button class="btn-gold" style="font-size:12px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24" onclick="spinTree(2); document.getElementById('gtBonusMenu').classList.remove('show')">شراء 2 Wild (175x)</button>
+        <button class="btn-gold" style="font-size:11px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.4" onclick="buyTreeBonus(1); document.getElementById('gtBonusMenu').classList.remove('show')"><b>1 Wild (75x)</b><br><span style="color:#e9d5ff;font-size:10px">Wild مضمون بكل سبين حر</span></button>
+        <button class="btn-gold" style="font-size:11px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.4" onclick="buyTreeBonus(2); document.getElementById('gtBonusMenu').classList.remove('show')"><b>2 Wild (175x)</b><br><span style="color:#e9d5ff;font-size:10px">2 Wild مضمون بكل سبين حر</span></button>
       </div>
     </div>
   </div>
@@ -422,44 +422,100 @@ function pickWildMult(){
   return 10;                     // x10 فائق الندرة
 }
 
-function spinTree(bonusMode){
-  var mode = bonusMode || 0;
-  var cost = mode === 1 ? bet * 75 : (mode === 2 ? bet * 175 : bet);
+var gtBonusRunning = false;
+var gtFreeSpinsLeft = 0;
+var gtBonusMode = 0;
+var gtBonusTotalWin = 0;
+var gtBonusTotalSpins = 5;
+
+function buyTreeBonus(mode){
+  if(gtBonusRunning) return;
+  var cost = mode === 1 ? bet * 75 : bet * 175;
   if(pts < cost) return alert('رصيدك غير كافٍ! تحتاج إلى ' + cost + ' نقطة');
   pts -= cost; upd();
+  gtBonusRunning = true;
+  gtBonusMode = mode;
+  gtFreeSpinsLeft = gtBonusTotalSpins;
+  gtBonusTotalWin = 0;
+  runNextBonusSpin();
+}
+
+function runNextBonusSpin(){
+  var st = document.getElementById('tStat');
+  if(gtFreeSpinsLeft <= 0){
+    gtBonusRunning = false;
+    gtBonusMode = 0;
+    document.getElementById('tBtn').disabled = false;
+    st.innerText = '🏆 انتهت السبينات الحرة! إجمالي الربح: ' + gtBonusTotalWin + ' 🪙';
+    st.style.color = gtBonusTotalWin > 0 ? '#10b981' : '#fbbf24';
+    return;
+  }
+  var spinNum = gtBonusTotalSpins - gtFreeSpinsLeft + 1;
+  gtFreeSpinsLeft--;
+  st.innerText = '🎁 سبين حر ' + spinNum + '/' + gtBonusTotalSpins + ' — جاري التدوير...';
+  st.style.color = '#fde047';
+  spinTree(gtBonusMode, true);
+}
+
+function spinTree(bonusMode, isFreeSpin){
+  var mode = bonusMode || 0;
+  if(!isFreeSpin){
+    if(gtBonusRunning) return;
+    if(pts < bet) return alert('رصيدك غير كافٍ! تحتاج إلى ' + bet + ' نقطة');
+    pts -= bet; upd();
+  }
   var btn = document.getElementById('tBtn'), st = document.getElementById('tStat');
-  btn.disabled = true; st.innerText = '🌳 جاري تدوير البكرات...'; st.style.color = '#fbbf24';
+  btn.disabled = true;
+  if(!isFreeSpin){
+    st.innerText = '🌳 جاري تدوير البكرات...';
+    st.style.color = '#fbbf24';
+  }
   var cells = document.querySelectorAll('#tGrid .s-cell');
   for(var c=0;c<cells.length;c++){ cells[c].classList.remove('win'); cells[c].style.background = ''; }
-  var forceWin = mode > 0 ? true : algoWin();
+  var forceWin = isFreeSpin ? (Math.random() < 0.72) : algoWin();
   var board = new Array(15);
   for(var i=0;i<15;i++){
     var r = pickTreeSymbol();
-    if(Math.random() < 0.06) r = 8; // دولار نادر
+    if(Math.random() < 0.06) r = 8; // دولار (Scatter) نادر
     board[i] = tSyms[r];
   }
   if(Math.random() < 0.15) board[0] = tSyms[9];
   if(Math.random() < 0.15) board[2] = tSyms[9];
   if(Math.random() < 0.15) board[4] = tSyms[9];
 
-  // شجرة واحدة فقط في العمود بدون تكرار فوق بعض
-  if(mode === 1){
-    var wCol = 1 + Math.floor(Math.random()*3);
-    board[5 + wCol] = tSyms[0];
-  } else if(mode === 2){
-    board[6] = tSyms[0];
-    board[8] = tSyms[0];
-  } else if(forceWin){
+  // تثبيت خطوط الربح من اليسار لليمين فقط (أول عمود index 0)
+  if(forceWin){
     var ln = tLines[Math.floor(Math.random()*tLines.length)];
     var sym = tSyms[pickTreeSymbol()];
     var cnt = (sym.name === '7') ? 3 : (Math.random() > 0.75 ? 4 : 3);
     for(var j=0;j<cnt;j++) board[ln[j]] = sym;
-    if(Math.random() > 0.75) board[ln[1]] = tSyms[0];
   } else {
     board[0]=tSyms[4]; board[1]=tSyms[2]; board[2]=tSyms[5];
     board[5]=tSyms[3]; board[6]=tSyms[6]; board[7]=tSyms[7];
     board[10]=tSyms[5]; board[11]=tSyms[4]; board[12]=tSyms[2];
   }
+
+  // خوارزمية البونص: شجرة واحدة كحد أقصى بكل عمود
+  var wildCols = [];
+  if(isFreeSpin){
+    var availableCols = [0,1,2,3,4];
+    var guaranteed = (mode === 2) ? 2 : 1;
+    for(var g=0; g<guaranteed; g++){
+      var pickIdx = Math.floor(Math.random()*availableCols.length);
+      var colPicked = availableCols.splice(pickIdx, 1)[0];
+      wildCols.push(colPicked);
+    }
+    // فرصة إضافية لظهور رمز Wild في السبينات الحرة
+    if(availableCols.length > 0 && Math.random() < 0.25){
+      var extraIdx = Math.floor(Math.random()*availableCols.length);
+      wildCols.push(availableCols.splice(extraIdx, 1)[0]);
+    }
+    for(var w=0; w<wildCols.length; w++){
+      var wRow = Math.floor(Math.random()*3);
+      board[wRow*5 + wildCols[w]] = tSyms[0];
+    }
+  }
+
   var step = 0, anim = setInterval(function(){
     step++;
     for(var col=0;col<5;col++){
@@ -469,11 +525,20 @@ function spinTree(bonusMode){
         el.innerHTML = step < (col+1)*3 ? tSyms[pickTreeSymbol()].i : board[idx].i;
       }
     }
-    if(step >= 16){ clearInterval(anim); btn.disabled = false; evaluateTree(board); }
+    if(step >= 16){
+      clearInterval(anim);
+      var roundWin = evaluateTree(board, isFreeSpin);
+      if(isFreeSpin){
+        gtBonusTotalWin += roundWin;
+        setTimeout(runNextBonusSpin, 950);
+      } else {
+        btn.disabled = false;
+      }
+    }
   },65);
 }
 
-function evaluateTree(board){
+function evaluateTree(board, isFreeSpin){
   var st = document.getElementById('tStat');
   var colMults = new Array(1,1,1,1,1);
   for(var col=0;col<5;col++){
@@ -494,17 +559,26 @@ function evaluateTree(board){
     }
   }
   var totalWin = 0, winLines = 0, dollars = 0, stars = 0;
+  // Scatter symbols pay anywhere
   for(var i=0;i<15;i++){
     if(board[i].name==='DOLLAR') dollars++;
     if(board[i].name==='STAR' && (i%5===0 || i%5===2 || i%5===4)) stars++;
   }
   if(dollars >= 3) totalWin += Math.floor(bet * tSyms[8].pay[Math.min(4, dollars-1)]);
   if(stars >= 3) totalWin += Math.floor(bet * 10);
+
+  // Paylines strictly LEFT -> RIGHT (k = 0 -> 4)
   for(var l=0;l<tLines.length;l++){
-    var line = tLines[l], target = null;
-    for(var k=0;k<5;k++){
-      if(board[line[k]].name !== 'WILD' && board[line[k]].name !== 'DOLLAR' && board[line[k]].name !== 'STAR'){
-        target = board[line[k]]; break;
+    var line = tLines[l];
+    var firstSym = board[line[0]];
+    if(firstSym.name === 'DOLLAR' || firstSym.name === 'STAR') continue;
+    var target = (firstSym.name === 'WILD') ? null : firstSym;
+    if(!target){
+      for(var k=1;k<5;k++){
+        var s = board[line[k]];
+        if(s.name !== 'WILD' && s.name !== 'DOLLAR' && s.name !== 'STAR'){
+          target = s; break;
+        }
       }
     }
     if(!target) continue;
@@ -524,10 +598,13 @@ function evaluateTree(board){
   }
   if(totalWin > 0){
     pts += totalWin; upd();
-    st.innerText = '🎉 فوز بـ ' + winLines + ' خطوط! ربحت ' + totalWin + ' نقطة'; st.style.color = '#10b981';
+    st.innerText = (isFreeSpin ? '🎁 ' : '🎉 ') + 'فوز بـ ' + winLines + ' خطوط! ربحت ' + totalWin + ' نقطة';
+    st.style.color = '#10b981';
   } else {
-    st.innerText = 'حظ أوفر في الدورة القادمة'; st.style.color = '#ef4444';
+    st.innerText = isFreeSpin ? 'لا يوجد فوز بهذا السبين الحر' : 'حظ أوفر في الدورة القادمة';
+    st.style.color = '#ef4444';
   }
+  return totalWin;
 }
 
 var mActive=false, mMult=1, mGrid=document.getElementById('mGrid');
