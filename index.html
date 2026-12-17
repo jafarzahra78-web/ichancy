@@ -268,12 +268,8 @@ function upd(saveToDb){
 }
 syncUser();
 
-  document.getElementById('bal').innerText = pts;
-  var els = document.querySelectorAll('.bTxt');
-  for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
-  localStorage.setItem('userPoints', pts);
-}
-upd();
+  syncUser();
+upd(false);
 
 function freePts(){ pts += 500; upd(); }
 
