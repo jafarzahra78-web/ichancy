@@ -90,8 +90,11 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 
 <div class="top-bar">
   <div class="logo">👑 ROYAL PLAY</div>
-  <div class="wallet">
-    <span>🪙 <b id="bal">0</b></span>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button id="sndBtn" onclick="toggleSound()" style="background:#090612;border:1px solid #fbbf24;color:#fbbf24;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;" title="تشغيل/كتم الصوت">🔊</button>
+    <div class="wallet">
+      <span>🪙 <b id="bal">0</b></span>
+    </div>
   </div>
 </div>
 <div class="container">
@@ -227,6 +230,161 @@ var firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 
+// نظام المؤثرات الصوتية (يستخدم المقاطع المستخرجة من الفيديو مع بديل مدمج تلقائي)
+var soundOn = localStorage.getItem('royalSound') !== 'off';
+var audioCtx = null;
+var sfxFiles = {
+  reel_stop: 'reel_stop.mp3',
+  dollar: 'dollar.mp3',
+  spin_bed: 'spin_bed.mp3',
+  tree_land: 'tree_land.mp3',
+  tree_expand: 'tree_expand.mp3',
+  big_win: 'big_win.mp3'
+};
+var sfxBank = {};
+var bgLoop = null;
+var bgPlaying = false;
+
+function initAudio(){
+  if(!audioCtx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state === 'suspended'){
+    audioCtx.resume();
+  }
+  if(!bgLoop){
+    Object.keys(sfxFiles).forEach(function(k){
+      var a = new Audio(sfxFiles[k]);
+      a.preload = 'auto';
+      if(k === 'spin_bed'){
+        a.loop = true;
+        a.volume = 0.28;
+        bgLoop = a;
+      } else {
+        a.volume = 0.85;
+      }
+      sfxBank[k] = a;
+    });
+  }
+}
+
+function playClip(name, fallbackName, vol){
+  if(!soundOn) return;
+  initAudio();
+  var a = sfxBank[name];
+  if(a){
+    try {
+      var inst = a.cloneNode(true);
+      inst.volume = vol || a.volume || 0.85;
+      var p = inst.play();
+      if(p && p.catch){
+        p.catch(function(){ if(fallbackName) synthSfx(fallbackName); });
+      }
+      return;
+    } catch(e){}
+  }
+  if(fallbackName) synthSfx(fallbackName);
+}
+
+function startBgMusic(){
+  if(!soundOn) return;
+  initAudio();
+  if(bgLoop && !bgPlaying){
+    bgPlaying = true;
+    var p = bgLoop.play();
+    if(p && p.catch) p.catch(function(){ bgPlaying = false; });
+  }
+}
+
+function stopBgMusic(){
+  if(bgLoop){
+    try { bgLoop.pause(); } catch(e){}
+    bgPlaying = false;
+  }
+}
+
+function toggleSound(){
+  soundOn = !soundOn;
+  localStorage.setItem('royalSound', soundOn ? 'on' : 'off');
+  var btn = document.getElementById('sndBtn');
+  if(btn) btn.innerText = soundOn ? '🔊' : '🔇';
+  if(soundOn){
+    initAudio();
+    sfx('click');
+    var treeView = document.getElementById('v-tree');
+    if(treeView && treeView.classList.contains('active')) startBgMusic();
+  } else {
+    stopBgMusic();
+  }
+}
+
+function tone(freq, dur, type, vol, delay){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay || 0);
+  var osc = audioCtx.createOscillator();
+  var gain = audioCtx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(vol || 0.12, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(t);
+  osc.stop(t + dur);
+}
+
+function synthSfx(name){
+  if(!soundOn || !audioCtx) return;
+  if(name === 'click'){
+    tone(520, 0.06, 'sine', 0.08, 0);
+  } else if(name === 'spin'){
+    tone(300, 0.06, 'triangle', 0.07, 0);
+    tone(420, 0.06, 'triangle', 0.06, 0.05);
+  } else if(name === 'gem'){
+    tone(880, 0.12, 'sine', 0.12, 0);
+    tone(1320, 0.18, 'sine', 0.10, 0.07);
+  } else if(name === 'zap'){
+    tone(700, 0.09, 'sawtooth', 0.08, 0);
+    tone(1100, 0.14, 'sawtooth', 0.07, 0.06);
+    tone(1480, 0.22, 'triangle', 0.09, 0.12);
+  } else if(name === 'bonus'){
+    tone(523, 0.14, 'triangle', 0.12, 0);
+    tone(659, 0.14, 'triangle', 0.12, 0.10);
+    tone(784, 0.16, 'triangle', 0.12, 0.20);
+    tone(1047, 0.30, 'triangle', 0.14, 0.30);
+  } else if(name === 'win'){
+    tone(523, 0.12, 'sine', 0.11, 0);
+    tone(659, 0.14, 'sine', 0.11, 0.09);
+    tone(784, 0.24, 'sine', 0.12, 0.18);
+  } else if(name === 'bigwin'){
+    tone(523, 0.12, 'triangle', 0.13, 0);
+    tone(659, 0.12, 'triangle', 0.13, 0.08);
+    tone(784, 0.12, 'triangle', 0.13, 0.16);
+    tone(1047, 0.16, 'triangle', 0.14, 0.24);
+    tone(1319, 0.35, 'triangle', 0.14, 0.34);
+  } else if(name === 'loss'){
+    tone(220, 0.16, 'sawtooth', 0.08, 0);
+    tone(155, 0.26, 'sawtooth', 0.07, 0.12);
+  }
+}
+
+function sfx(name){
+  if(!soundOn) return;
+  initAudio();
+  if(name === 'reel_stop') return playClip('reel_stop', 'spin', 0.75);
+  if(name === 'dollar')    return playClip('dollar', 'gem', 0.90);
+  if(name === 'tree_land') return playClip('tree_land', 'bonus', 0.95);
+  if(name === 'tree_expand') return playClip('tree_expand', 'bonus', 0.90);
+  if(name === 'bigwin')    return playClip('big_win', 'bigwin', 0.95);
+  synthSfx(name);
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var sb = document.getElementById('sndBtn');
+  if(sb) sb.innerText = soundOn ? '🔊' : '🔇';
+});
+
 var liveGameCfg = { baseWinRate: 60, betPenalty: 2, volatility: 10 };
 db.ref('gameConfig').on('value', function(snapshot) {
   var val = snapshot.val();
@@ -314,7 +472,7 @@ function setBet(dir){
   var nextIdx = betIdx + step;
   if(nextIdx >= 0 && nextIdx < betSteps.length){
     if(betSteps[nextIdx] <= Math.max(3, pts) || step < 0){
-      betIdx = nextIdx; bet = betSteps[betIdx]; upd(false);
+      betIdx = nextIdx; bet = betSteps[betIdx]; sfx('click'); upd(false);
     }
   }
 }
@@ -322,7 +480,8 @@ function setBet(dir){
 function openV(id){
   var vs = document.querySelectorAll('.view');
   for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
-  document.getElementById(id).classList.add('active');
+  document.getElementById(id).classList.add('active'); sfx('click');
+  if(id === 'v-tree') startBgMusic(); else stopBgMusic();
 }
 
 function algoWin(){
@@ -350,7 +509,7 @@ function runCrash(){
   var btn=document.getElementById('cBtn'), st=document.getElementById('cStat');
   if(!cRun){
     if(pts<bet) return alert('الرصيد غير كافٍ');
-    pts-=bet; upd(); cRun=true; cMult=1;
+    pts-=bet; upd(); sfx('bonus'); cRun=true; cMult=1;
     cTarget = algoWin() ? (1.4 + Math.random()*4.5) : (1.02 + Math.random()*0.35);
     btn.innerText='سحب الأرباح 💰'; btn.style.background='var(--gold)';
     st.innerText='الطيارة ترتفع...'; st.style.color='#38bdf8';
@@ -358,14 +517,14 @@ function runCrash(){
       cMult += 0.04 + (cMult*0.01);
       if(cMult>=cTarget){
         clearInterval(cInt); cRun=false; drawC(cTarget,true);
-        st.innerText='انفجرت الطيارة عند '+cTarget.toFixed(2)+'x'; st.style.color='var(--loss)';
+        sfx('loss'); st.innerText='انفجرت الطيارة عند '+cTarget.toFixed(2)+'x'; st.style.color='var(--loss)';
         btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
       } else drawC(cMult,false);
     },70);
   } else {
     clearInterval(cInt); cRun=false;
     var win=Math.floor(bet*cMult); pts+=win; upd();
-    st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='var(--win)';
+    sfx('win'); st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='var(--win)';
     btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
   }
 }
@@ -375,6 +534,7 @@ function quickBet(val, el) {
   var txts = document.querySelectorAll('.bTxt');
   for(var i=0; i<txts.length; i++) txts[i].innerText = bet;
   updateBonusPrices();
+  sfx('click');
   var chips = document.querySelectorAll('.gt-chip');
   for(var i=0; i<chips.length; i++) chips[i].classList.remove('active');
   if(el) el.classList.add('active');
@@ -478,6 +638,7 @@ function buyTreeBonus(mode){
   gtBonusMode = mode;
   gtFreeSpinsLeft = gtBonusTotalSpins;
   gtBonusTotalWin = 0;
+  sfx('bonus');
   runNextBonusSpin();
 }
 
@@ -487,6 +648,7 @@ function runNextBonusSpin(){
     gtBonusRunning = false;
     gtBonusMode = 0;
     document.getElementById('tBtn').disabled = false;
+    if(gtBonusTotalWin > 0) sfx('bigwin');
     st.innerText = '🏆 انتهت السبينات الحرة! إجمالي الربح: ' + gtBonusTotalWin + ' 🪙';
     st.style.color = gtBonusTotalWin > 0 ? '#10b981' : '#fbbf24';
     return;
@@ -507,6 +669,7 @@ function spinTree(bonusMode, isFreeSpin){
   }
   var btn = document.getElementById('tBtn'), st = document.getElementById('tStat');
   btn.disabled = true;
+  sfx('spin');
   if(!isFreeSpin){
     st.innerText = '🌳 جاري تدوير البكرات...';
     st.style.color = '#fbbf24';
@@ -555,10 +718,18 @@ function spinTree(bonusMode, isFreeSpin){
   var step = 0, anim = setInterval(function(){
     step++;
     for(var col=0;col<5;col++){
+      var colHasWild = false, colHasDollar = false;
       for(var row=0;row<3;row++){
         var idx = row*5 + col;
         var el = document.getElementById('tc'+idx);
         el.innerHTML = step < (col+1)*3 ? tSyms[pickTreeSymbol()].i : board[idx].i;
+        if(board[idx].name === 'WILD') colHasWild = true;
+        if(board[idx].name === 'DOLLAR') colHasDollar = true;
+      }
+      if(step === (col+1)*3){
+        if(colHasWild) sfx('tree_land');
+        else if(colHasDollar) sfx('dollar');
+        else sfx('reel_stop');
       }
     }
     if(step >= 16){
@@ -586,6 +757,7 @@ function evaluateTree(board, isFreeSpin, mode){
       }
     }
     if(wildRow !== -1){
+      sfx('tree_expand');
       var m = pickWildMult(isFreeSpin ? mode : 0);
       colMults[col] = m;
       var wIdx = wildRow*5 + col;
@@ -634,9 +806,11 @@ function evaluateTree(board, isFreeSpin, mode){
   }
   if(totalWin > 0){
     pts += totalWin; upd();
+    sfx(totalWin >= bet * 5 ? 'bigwin' : 'win');
     st.innerText = (isFreeSpin ? '🎁 ' : '🎉 ') + 'فوز بـ ' + winLines + ' خطوط! ربحت ' + totalWin + ' نقطة';
     st.style.color = '#10b981';
   } else {
+    sfx('loss');
     st.innerText = isFreeSpin ? 'لا يوجد فوز بهذا السبين الحر' : 'حظ أوفر في الدورة القادمة';
     st.style.color = '#ef4444';
   }
@@ -652,7 +826,7 @@ function startMine(){
   var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
   if(!mActive){
     if(pts<bet) return alert('الرصيد غير كافٍ');
-    pts-=bet; upd(); mActive=true; mMult=1;
+    pts-=bet; upd(); sfx('click'); mActive=true; mMult=1;
     btn.innerText='سحب ('+formatBet(bet)+' 🪙)'; btn.style.background='var(--win)'; btn.style.color='#000';
     st.innerText='اختر مربعاً لكشف الجوهرة'; st.style.color='#fff';
     mGrid.innerHTML='';
@@ -662,7 +836,7 @@ function startMine(){
     }
   } else {
     mActive=false; var win=Math.floor(bet*mMult); pts+=win; upd();
-    st.innerText='💰 سحبت '+win+' نقطة بنجاح!'; st.style.color='var(--win)';
+    sfx('win'); st.innerText='💰 سحبت '+win+' نقطة بنجاح!'; st.style.color='var(--win)';
     btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
   }
 }
@@ -671,11 +845,11 @@ function clickMine(el){
   el.dataset.open=1;
   var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
   if(algoWin()){
-    el.innerText='💎'; el.classList.add('gem'); mMult += 0.35;
+    sfx('gem'); el.innerText='💎'; el.classList.add('gem'); mMult += 0.35;
     btn.innerText='سحب ('+Math.floor(bet*mMult)+' 🪙)';
     st.innerText='جوهرة! المضاعف الحالي '+mMult.toFixed(2)+'x'; st.style.color='var(--win)';
   } else {
-    el.innerText='💥'; el.classList.add('bomb'); mActive=false;
+    sfx('loss'); el.innerText='💥'; el.classList.add('bomb'); mActive=false;
     st.innerText='💣 انفجرت القنبلة! خسرت الرهان'; st.style.color='var(--loss)';
     btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
   }
@@ -691,7 +865,7 @@ function spinZeus(){
   if(pts<bet) return alert('الرصيد غير كافٍ');
   pts-=bet; upd();
   var btn=document.getElementById('zBtn'), st=document.getElementById('zStat'), box=document.getElementById('zBox');
-  btn.disabled=true; st.innerText='زيوس يجمع الطاقة...';
+  btn.disabled=true; sfx('spin'); st.innerText='زيوس يجمع الطاقة...';
   var cells=document.querySelectorAll('#zGrid .s-cell');
   for(var c=0;c<cells.length;c++) cells[c].classList.remove('win');
   var k=0, anim=setInterval(function(){
@@ -705,9 +879,9 @@ function spinZeus(){
         var mults=new Array(2,3,5);
         var mult = mults[Math.floor(Math.random()*3)];
         var win = bet * mult; pts += win; upd();
-        st.innerText='⚡ صاعقة زيوس ('+mult+'x)! ربحت '+win+' نقطة'; st.style.color='#38bdf8';
+        sfx('zap'); st.innerText='⚡ صاعقة زيوس ('+mult+'x)! ربحت '+win+' نقطة'; st.style.color='#38bdf8';
       } else {
-        st.innerText='لم تكتمل الصواعق، حاول مجدداً'; st.style.color='var(--loss)';
+        sfx('loss'); st.innerText='لم تكتمل الصواعق، حاول مجدداً'; st.style.color='var(--loss)';
       }
     }
   },70);
