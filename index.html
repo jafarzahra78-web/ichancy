@@ -71,7 +71,7 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
 .gt-side-btns { display: flex; gap: 6px; }
 .gt-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fff; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .gt-circle-btn:active { border-color: #fbbf24; color: #fbbf24; }
-.gt-bonus-menu { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(251, 191, 36, 0.3); }
+.gt-bonus-menu { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(251, 191, 36, 0.3); }
 .gt-bonus-menu.show { display: grid; }
 </style>
 </head>
@@ -172,8 +172,9 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
         الرهان الحالي: <span class="bTxt" style="color:#fbbf24; font-size:15px;">3</span> 🪙
       </div>
       <div class="gt-bonus-menu" id="gtBonusMenu">
-        <button class="btn-gold" style="font-size:11px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.4" onclick="buyTreeBonus(1); document.getElementById('gtBonusMenu').classList.remove('show')"><b>1 Wild (75x)</b><br><span style="color:#e9d5ff;font-size:10px">Wild مضمون بكل سبين حر</span></button>
-        <button class="btn-gold" style="font-size:11px;padding:10px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.4" onclick="buyTreeBonus(2); document.getElementById('gtBonusMenu').classList.remove('show')"><b>2 Wild (175x)</b><br><span style="color:#e9d5ff;font-size:10px">2 Wild مضمون بكل سبين حر</span></button>
+        <button class="btn-gold" style="font-size:11px;padding:8px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.35" onclick="buyTreeBonus(1)"><b>1 شجرة</b><br><span style="color:#fff;font-size:11px" id="bp1">150 🪙</span><br><span style="color:#e9d5ff;font-size:9px">50x • فرص x عالية</span></button>
+        <button class="btn-gold" style="font-size:11px;padding:8px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.35" onclick="buyTreeBonus(2)"><b>2 شجرتين</b><br><span style="color:#fff;font-size:11px" id="bp2">450 🪙</span><br><span style="color:#e9d5ff;font-size:9px">150x • فرص x أقل</span></button>
+        <button class="btn-gold" style="font-size:11px;padding:8px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.35" onclick="buyTreeBonus(3)"><b>3 شجرات</b><br><span style="color:#fff;font-size:11px" id="bp3">1050 🪙</span><br><span style="color:#e9d5ff;font-size:9px">350x • فرص x الأقل</span></button>
       </div>
     </div>
   </div>
@@ -284,10 +285,20 @@ function logoutUser(){
   document.getElementById('authModal').style.display = 'flex';
 }
 
+function updateBonusPrices(){
+  var p1 = document.getElementById('bp1');
+  var p2 = document.getElementById('bp2');
+  var p3 = document.getElementById('bp3');
+  if(p1) p1.innerText = (bet * 50) + ' 🪙';
+  if(p2) p2.innerText = (bet * 150) + ' 🪙';
+  if(p3) p3.innerText = (bet * 350) + ' 🪙';
+}
+
 function upd(saveToDb){
   document.getElementById('bal').innerText = pts;
   var els = document.querySelectorAll('.bTxt');
   for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
+  updateBonusPrices();
   if(saveToDb !== false && currentUser){
     db.ref('royalUsers/' + currentUser + '/points').set(pts);
   }
@@ -363,6 +374,7 @@ function quickBet(val, el) {
   bet = val;
   var txts = document.querySelectorAll('.bTxt');
   for(var i=0; i<txts.length; i++) txts[i].innerText = bet;
+  updateBonusPrices();
   var chips = document.querySelectorAll('.gt-chip');
   for(var i=0; i<chips.length; i++) chips[i].classList.remove('active');
   if(el) el.classList.add('active');
@@ -414,12 +426,32 @@ function pickTreeSymbol(){
   return 4 + Math.floor(Math.random()*4);                 // فواكه شائعة
 }
 
-function pickWildMult(){
+function pickWildMult(mode){
   var roll = Math.random();
-  if(roll < 0.75) return 2;      // x2 الأكثر شيوعاً
-  if(roll < 0.93) return 3;      // x3 نادر
-  if(roll < 0.98) return 5;      // x5 نادر جداً
-  return 10;                     // x10 فائق الندرة
+  if(mode === 1){
+    // بونص 1 شجرة: فرص الـ x العالي أعلى
+    if(roll < 0.45) return 2;
+    if(roll < 0.80) return 3;
+    if(roll < 0.95) return 5;
+    return 10;
+  } else if(mode === 2){
+    // بونص شجرتين: فرص الـ x العالي أقل
+    if(roll < 0.75) return 2;
+    if(roll < 0.93) return 3;
+    if(roll < 0.98) return 5;
+    return 10;
+  } else if(mode === 3){
+    // بونص 3 شجرات: فرص الـ x العالي الأقل
+    if(roll < 0.88) return 2;
+    if(roll < 0.97) return 3;
+    if(roll < 0.995) return 5;
+    return 10;
+  }
+  // اللعب العادي
+  if(roll < 0.75) return 2;
+  if(roll < 0.93) return 3;
+  if(roll < 0.98) return 5;
+  return 10;
 }
 
 var gtBonusRunning = false;
@@ -428,10 +460,19 @@ var gtBonusMode = 0;
 var gtBonusTotalWin = 0;
 var gtBonusTotalSpins = 5;
 
+function getBonusCost(mode){
+  if(mode === 1) return bet * 50;   // رهان 3 = 150
+  if(mode === 2) return bet * 150;  // رهان 3 = 450
+  return bet * 350;                 // رهان 3 = 1050
+}
+
 function buyTreeBonus(mode){
   if(gtBonusRunning) return;
-  var cost = mode === 1 ? bet * 75 : bet * 175;
-  if(pts < cost) return alert('رصيدك غير كافٍ! تحتاج إلى ' + cost + ' نقطة');
+  var cost = getBonusCost(mode);
+  var label = mode === 1 ? 'شجرة واحدة (1 Wild)' : (mode === 2 ? 'شجرتين (2 Wild)' : '3 شجرات (3 Wild)');
+  if(pts < cost) return alert('رصيدك غير كافٍ! تحتاج إلى ' + cost + ' نقطة لشراء ' + label);
+  if(!confirm('تأكيد شراء علاوة ' + label + '\nالسعر: ' + cost + ' 🪙\nعدد الجولات: ' + gtBonusTotalSpins + ' سبينات حرة\nهل تريد المتابعة؟')) return;
+  document.getElementById('gtBonusMenu').classList.remove('show');
   pts -= cost; upd();
   gtBonusRunning = true;
   gtBonusMode = mode;
@@ -495,20 +536,15 @@ function spinTree(bonusMode, isFreeSpin){
     board[10]=tSyms[5]; board[11]=tSyms[4]; board[12]=tSyms[2];
   }
 
-  // خوارزمية البونص: شجرة واحدة كحد أقصى بكل عمود
+  // خوارزمية البونص: عدد شجرات مطابق تماماً لنوع البونص (1 أو 2 أو 3 فقط) وبعمود منفصل لكل شجرة
   var wildCols = [];
   if(isFreeSpin){
     var availableCols = [0,1,2,3,4];
-    var guaranteed = (mode === 2) ? 2 : 1;
+    var guaranteed = mode === 3 ? 3 : (mode === 2 ? 2 : 1);
     for(var g=0; g<guaranteed; g++){
       var pickIdx = Math.floor(Math.random()*availableCols.length);
       var colPicked = availableCols.splice(pickIdx, 1)[0];
       wildCols.push(colPicked);
-    }
-    // فرصة إضافية لظهور رمز Wild في السبينات الحرة
-    if(availableCols.length > 0 && Math.random() < 0.25){
-      var extraIdx = Math.floor(Math.random()*availableCols.length);
-      wildCols.push(availableCols.splice(extraIdx, 1)[0]);
     }
     for(var w=0; w<wildCols.length; w++){
       var wRow = Math.floor(Math.random()*3);
@@ -527,7 +563,7 @@ function spinTree(bonusMode, isFreeSpin){
     }
     if(step >= 16){
       clearInterval(anim);
-      var roundWin = evaluateTree(board, isFreeSpin);
+      var roundWin = evaluateTree(board, isFreeSpin, mode);
       if(isFreeSpin){
         gtBonusTotalWin += roundWin;
         setTimeout(runNextBonusSpin, 950);
@@ -538,7 +574,7 @@ function spinTree(bonusMode, isFreeSpin){
   },65);
 }
 
-function evaluateTree(board, isFreeSpin){
+function evaluateTree(board, isFreeSpin, mode){
   var st = document.getElementById('tStat');
   var colMults = new Array(1,1,1,1,1);
   for(var col=0;col<5;col++){
@@ -550,7 +586,7 @@ function evaluateTree(board, isFreeSpin){
       }
     }
     if(wildRow !== -1){
-      var m = pickWildMult();
+      var m = pickWildMult(isFreeSpin ? mode : 0);
       colMults[col] = m;
       var wIdx = wildRow*5 + col;
       var wEl = document.getElementById('tc'+wIdx);
