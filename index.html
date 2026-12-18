@@ -383,15 +383,52 @@ var bet = betSteps[betIdx];
 
 function formatBet(val){ return val >= 1000 ? (val / 1000) + 'K' : val; }
 
+var userPointsRef = null;
+var userExistsRef = null;
+
+function detachUserListeners(){
+  if(userPointsRef){ userPointsRef.off(); userPointsRef = null; }
+  if(userExistsRef){ userExistsRef.off(); userExistsRef = null; }
+}
+
 function syncUser(){
   if(!currentUser) return;
-  db.ref('royalUsers/' + currentUser).once('value').then(function(snapshot){
+  detachUserListeners();
+  userExistsRef = db.ref('royalUsers/' + currentUser);
+  userPointsRef = db.ref('royalUsers/' + currentUser + '/points');
+
+  userExistsRef.once('value').then(function(snapshot){
     var found = snapshot.val();
     if(found){
-      pts = Number(found.points) || 0;
+      pts = round2(Number(found.points) || 0);
       document.getElementById('authModal').style.display = 'none';
       document.querySelector('.logo').innerHTML = '👑 ' + currentUser + ' <button onclick="logoutUser()" style="background:#ef4444;color:#fff;border:none;padding:3px 8px;border-radius:8px;font-size:11px;margin-right:6px;cursor:pointer;">خروج</button>';
       upd(false);
+
+      // مزامنة فورية للرصيد (أي سحب أو إضافة من الإدارة يظهر فوراً بدون تحديث الصفحة)
+      userPointsRef.on('value', function(pSnap){
+        var serverPts = round2(Number(pSnap.val()) || 0);
+        pts = serverPts;
+        upd(false);
+        if(pts < bet && !gtBonusRunning){
+          // إبقاء الرهان صالحاً بعد السحب
+          var validIdx = 0;
+          for(var i=0;i<betSteps.length;i++){
+            if(betSteps[i] <= Math.max(3, pts)) validIdx = i;
+          }
+          betIdx = validIdx;
+          bet = betSteps[betIdx];
+          upd(false);
+        }
+      });
+
+      // إذا الإدارة حذفت الحساب، يتم تسجيل الخروج فوراً
+      userExistsRef.on('value', function(uSnap){
+        if(!uSnap.exists()){
+          alert('تم إيقاف أو حذف هذا الحساب من قبل الإدارة.');
+          logoutUser();
+        }
+      });
     } else {
       logoutUser();
     }
@@ -422,6 +459,8 @@ function handleLogin(){
 }
 
 function logoutUser(){
+  detachUserListeners();
+  stopBgMusic();
   localStorage.removeItem('royalActiveUser');
   currentUser = null;
   document.getElementById('authModal').style.display = 'flex';
@@ -438,15 +477,24 @@ function updateBonusPrices(){
 
 function round2(n){ return Math.round(n * 100) / 100; }
 
+var lastRenderedPts = 0;
+
 function upd(saveToDb){
   pts = round2(pts);
   document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'').replace(/(\.[0-9])0$/,'$1');
   var els = document.querySelectorAll('.bTxt');
   for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
   updateBonusPrices();
-  if(saveToDb !== false && currentUser){
-    db.ref('royalUsers/' + currentUser + '/points').set(pts);
+  if(saveToDb !== false && currentUser && userPointsRef){
+    var delta = round2(pts - lastRenderedPts);
+    if(delta !== 0){
+      userPointsRef.transaction(function(curr){
+        var curVal = round2(Number(curr) || 0);
+        return round2(Math.max(0, curVal + delta));
+      });
+    }
   }
+  lastRenderedPts = pts;
 }
 
 syncUser();
