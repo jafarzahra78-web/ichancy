@@ -1944,10 +1944,39 @@ function quickBet(val, el){
   if(el) el.classList.add('active');
   upd(false);
 }
-function algoWin(){
-  var ch = liveGameCfg.baseWinRate - ((bet/100)*liveGameCfg.betPenalty) + ((Math.random()*2-1)*liveGameCfg.volatility);
-  return (Math.random()*100) <= Math.max(10, Math.min(88, ch));
+var playerSpinCounter = 0;
+var pendingRescueBonus = 0;
+
+function shouldPlayerWin(bet) {
+  var currentBal = (typeof userPoints !== 'undefined') ? Number(userPoints) : (Number(localStorage.getItem('points')) || 0);
+  var balanceAfterBet = currentBal - bet;
+
+  // 1. ميزة تعويض الرصيد المنخفض (Rescue)
+  if (liveGameCfg.rescueEnabled && balanceAfterBet <= Number(liveGameCfg.rescueTriggerBalance)) {
+    var target = Number(liveGameCfg.rescueTargetBalance) || 500;
+    pendingRescueBonus = Math.max(0, target - balanceAfterBet);
+    playerSpinCounter = 0;
+    return true;
+  }
+
+  pendingRescueBonus = 0;
+
+  // 2. ميزة الربح الحصري عند السبين رقم N (خسارة من 1 إلى N-1)
+  if (liveGameCfg.guaranteedWinEnabled) {
+    playerSpinCounter++;
+    var targetSpin = Math.max(1, Number(liveGameCfg.guaranteedWinEvery) || 5);
+    if (playerSpinCounter >= targetSpin) {
+      playerSpinCounter = 0;
+      return true;
+    }
+    return false;
+  }
+
+  // 3. النسبة العشوائية العادية
+  var ch = (liveGameCfg.baseWinRate || 60) - ((bet / 100) * (liveGameCfg.betPenalty || 2)) + ((Math.random() * 2 - 1) * (liveGameCfg.volatility || 10));
+  return (Math.random() * 100) <= Math.max(10, Math.min(88, ch));
 }
+
 
 // ========== GAME 1: CRASH ==========
 var cRun=false, cInt, cMult=1, cTarget=1;
