@@ -15,7 +15,7 @@ body{background:radial-gradient(circle at top,#1e1338,#090612);color:#fff;min-he
 .card{background:var(--card);border:1px solid rgba(251,191,36,.2);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .card h2{font-size:16px;color:var(--gold);margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:8px}
 .input-group{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-input{background:#090612;border:1px solid #2d244d;color:#fff;padding:11px 14px;border-radius:12px;font-size:14px;outline:none}
+input[type=text],input[type=number],input[type=password]{background:#090612;border:1px solid #2d244d;color:#fff;padding:11px 14px;border-radius:12px;font-size:14px;outline:none}
 input:focus{border-color:var(--gold)}
 .btn{border:none;padding:11px 16px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
 .btn:active{transform:scale(.97)}
@@ -36,8 +36,20 @@ input:focus{border-color:var(--gold)}
 .log-row{display:flex;justify-content:space-between;padding:5px 8px;background:#151026;border-radius:8px;margin-bottom:5px;border-right:3px solid var(--gold)}
 .log-row.add{border-right-color:var(--win)}
 .log-row.sub{border-right-color:var(--loss)}
-.range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
-.range-row input[type=range]{width:55%;padding:0}
+.setting-box{background:#0d091a;border:1px solid #2d244d;border-radius:14px;padding:12px;margin-bottom:12px}
+.range-row{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.range-row input[type=range]{width:48%;accent-color:var(--gold)}
+.spin-control{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.spin-control input[type=number]{width:95px;text-align:center;font-weight:900;color:var(--gold);font-size:15px;padding:8px}
+.rescue-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rescue-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#cbd5e1}
+.rescue-field input{width:100%;text-align:center;font-weight:900;color:var(--win);font-size:15px;padding:8px}
+.preset-btn{background:#1e1636;border:1px solid #3b2d63;color:#e2e8f0;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.preset-btn:hover{border-color:var(--gold);color:var(--gold)}
+.switch-label{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:700}
+.switch-label input{width:18px;height:18px;accent-color:var(--win);cursor:pointer}
+.badge-strict{display:inline-block;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:4px 8px;border-radius:8px;font-size:11px;margin-top:8px;line-height:1.4}
+.badge-rescue{display:inline-block;background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);padding:4px 8px;border-radius:8px;font-size:11px;margin-top:8px;line-height:1.4}
 #lockScreen{position:fixed;inset:0;background:#090612;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
 .lock-box{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center}
 </style>
@@ -48,7 +60,7 @@ input:focus{border-color:var(--gold)}
   <div class="lock-box">
     <h2 style="color:var(--gold);margin-bottom:8px">🔒 دخول الإدارة</h2>
     <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px">أدخل الرمز السري للوصول إلى لوحة التحكم</p>
-    <input type="password" id="pinInput" placeholder="الرمز السري (الافتراضي: 1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px">
+    <input type="password" id="pinInput" placeholder="الرمز السري (الافتراضي: 1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPin()">
     <button class="btn btn-gold" onclick="checkPin()">دخول</button>
   </div>
 </div>
@@ -57,6 +69,64 @@ input:focus{border-color:var(--gold)}
   <div class="header">
     <h1>👑 لوحة تحكم ROYAL PLAY</h1>
     <a href="index.html" class="btn-back">العودة للموقع 🔙</a>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ إعدادات خوارزمية الألعاب</h2>
+
+    <div class="setting-box">
+      <label class="switch-label">
+        <span>🎯 الربح الحصري عند السبين المحدد:</span>
+        <input type="checkbox" id="spinModeToggle" checked onchange="toggleSpinInputs()">
+      </label>
+
+      <div id="spinSettingsArea">
+        <div class="spin-control">
+          <span style="font-size:13px">يربح اللاعب عند السبين رقم:</span>
+          <input type="number" id="guaranteedSpin" min="1" max="100" value="5" oninput="updateSpinPreview()">
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button type="button" class="preset-btn" onclick="setSpinPreset(3)">السبين 3</button>
+          <button type="button" class="preset-btn" onclick="setSpinPreset(5)">السبين 5</button>
+          <button type="button" class="preset-btn" onclick="setSpinPreset(10)">السبين 10</button>
+        </div>
+        <div class="badge-strict" id="spinPreviewText">
+          السبينات من <b>1 إلى 4</b> = خسارة مؤكدة ❌ | السبين رقم <b>5</b> = ربح مؤكد ✅
+        </div>
+      </div>
+    </div>
+
+    <div class="setting-box">
+      <label class="switch-label">
+        <span>🛡️ تعويض الرصيد المنخفض تلقائياً:</span>
+        <input type="checkbox" id="rescueToggle" checked onchange="toggleRescueInputs()">
+      </label>
+
+      <div id="rescueSettingsArea">
+        <div class="rescue-grid">
+          <div class="rescue-field">
+            <span>إذا وصل رصيد اللاعب إلى (أو أقل):</span>
+            <input type="number" id="rescueTrigger" min="0" value="100" oninput="updateRescuePreview()">
+          </div>
+          <div class="rescue-field">
+            <span>يربح سبين يُعيد رصيده إلى:</span>
+            <input type="number" id="rescueTarget" min="1" value="500" oninput="updateRescuePreview()">
+          </div>
+        </div>
+        <div class="badge-rescue" id="rescuePreviewText">
+          عند هبوط الرصيد إلى <b>100 🪙</b> أو أقل، يفوز اللاعب في السبين التالي ليعود رصيده إلى <b>500 🪙</b>.
+        </div>
+      </div>
+    </div>
+
+    <div class="setting-box" id="randomRateBox">
+      <div class="range-row">
+        <span>نسبة الفوز العشوائية (عند إيقاف السبينات): <b id="winVal" style="color:var(--gold)">60%</b></span>
+        <input type="range" id="baseWinRate" min="10" max="90" value="60" oninput="document.getElementById('winVal').innerText=this.value+'%'">
+      </div>
+    </div>
+
+    <button class="btn btn-neon" style="width:100%" onclick="saveConfig()">💾 حفظ جميع الإعدادات</button>
   </div>
 
   <div class="card">
@@ -74,24 +144,14 @@ input:focus{border-color:var(--gold)}
     <input type="text" id="searchBox" placeholder="🔍 ابحث عن اسم مستخدم..." oninput="renderUsers()" style="width:100%;margin-bottom:12px">
     <div id="usersList"></div>
   </div>
-
-  <div class="card">
-    <h2>⚙️ إعدادات خوارزمية الألعاب</h2>
-    <div class="range-row">
-      <span>نسبة الفوز الأساسية: <b id="winVal" style="color:var(--gold)">60%</b></span>
-      <input type="range" id="baseWinRate" min="10" max="90" value="60" oninput="document.getElementById('winVal').innerText=this.value+'%'">
-    </div>
-    <button class="btn btn-neon" style="width:100%" onclick="saveConfig()">حفظ إعدادات اللعب</button>
-  </div>
 </div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 <script>
 var firebaseConfig = {
   apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
-  authDomain: "royal-play-9482.firebaseapp.com",
-  databaseURL: "https://royal-play-9482-default-rtdb.firebaseio.com",
+  authDomain: "https://firebaseapp.com",
+  databaseURL: "https://firebaseio.com",
   projectId: "royal-play-9482",
   storageBucket: "royal-play-9482.firebasestorage.app",
   messagingSenderId: "823276077828",
@@ -114,6 +174,44 @@ function checkPin() {
   }
 }
 
+function setSpinPreset(num) {
+  document.getElementById('guaranteedSpin').value = num;
+  updateSpinPreview();
+}
+
+function updateSpinPreview() {
+  var val = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 1);
+  var el = document.getElementById('spinPreviewText');
+  if (val === 1) {
+    el.innerHTML = 'كل سبين = ربح مؤكد ✅';
+  } else {
+    el.innerHTML = 'السبينات من <b>1 إلى ' + (val - 1) + '</b> = خسارة مؤكدة ❌ | السبين رقم <b>' + val + '</b> = ربح مؤكد ✅';
+  }
+}
+
+function toggleSpinInputs() {
+  var enabled = document.getElementById('spinModeToggle').checked;
+  var area = document.getElementById('spinSettingsArea');
+  var rateBox = document.getElementById('randomRateBox');
+  area.style.opacity = enabled ? '1' : '0.4';
+  area.style.pointerEvents = enabled ? 'auto' : 'none';
+  rateBox.style.opacity = enabled ? '0.45' : '1';
+}
+
+function updateRescuePreview() {
+  var trig = Math.max(0, parseInt(document.getElementById('rescueTrigger').value) || 0);
+  var targ = Math.max(1, parseInt(document.getElementById('rescueTarget').value) || 0);
+  document.getElementById('rescuePreviewText').innerHTML =
+    'عند هبوط الرصيد إلى <b>' + trig + ' 🪙</b> أو أقل، يفوز اللاعب في السبين التالي ليعود رصيده إلى <b>' + targ + ' 🪙</b>.';
+}
+
+function toggleRescueInputs() {
+  var enabled = document.getElementById('rescueToggle').checked;
+  var area = document.getElementById('rescueSettingsArea');
+  area.style.opacity = enabled ? '1' : '0.4';
+  area.style.pointerEvents = enabled ? 'auto' : 'none';
+}
+
 function getNow() {
   var d = new Date();
   return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
@@ -133,6 +231,7 @@ function createUser() {
     username: u,
     password: p,
     points: pts,
+    spinCount: 0,
     logs: initLog
   }).then(function() {
     document.getElementById('newUser').value = '';
@@ -231,8 +330,29 @@ function renderUsers() {
 
 function saveConfig() {
   var rate = parseInt(document.getElementById('baseWinRate').value) || 60;
-  db.ref('gameConfig').update({ baseWinRate: rate, betPenalty: 2, volatility: 10 }).then(function() {
-    alert('تم حفظ نسبة الفوز بنجاح (' + rate + '%)');
+  var spinEnabled = document.getElementById('spinModeToggle').checked;
+  var spinEvery = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 5);
+  var rescueEnabled = document.getElementById('rescueToggle').checked;
+  var rescueTrigger = Math.max(0, parseInt(document.getElementById('rescueTrigger').value) || 0);
+  var rescueTarget = Math.max(1, parseInt(document.getElementById('rescueTarget').value) || 500);
+
+  if (rescueEnabled && rescueTarget <= rescueTrigger) {
+    return alert('يجب أن يكون الرصيد المستهدف (' + rescueTarget + ') أكبر من رصيد التفعيل (' + rescueTrigger + ')!');
+  }
+
+  db.ref('gameConfig').update({
+    baseWinRate: rate,
+    guaranteedWinEnabled: spinEnabled,
+    guaranteedWinEvery: spinEvery,
+    strictSpinCycle: true,
+    rescueEnabled: rescueEnabled,
+    rescueTriggerBalance: rescueTrigger,
+    rescueTargetBalance: rescueTarget,
+    betPenalty: 2,
+    volatility: 10,
+    updatedAt: Date.now()
+  }).then(function() {
+    alert('✅ تم حفظ جميع إعدادات الألعاب بنجاح!');
   });
 }
 
@@ -243,9 +363,30 @@ db.ref('royalUsers').on('value', function(snapshot) {
 
 db.ref('gameConfig').once('value').then(function(snapshot) {
   var savedCfg = snapshot.val();
-  if (savedCfg && savedCfg.baseWinRate) {
-    document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
-    document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+  if (savedCfg) {
+    if (savedCfg.baseWinRate) {
+      document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
+      document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+    }
+    if (typeof savedCfg.guaranteedWinEnabled === 'boolean') {
+      document.getElementById('spinModeToggle').checked = savedCfg.guaranteedWinEnabled;
+    }
+    if (savedCfg.guaranteedWinEvery) {
+      document.getElementById('guaranteedSpin').value = savedCfg.guaranteedWinEvery;
+    }
+    if (typeof savedCfg.rescueEnabled === 'boolean') {
+      document.getElementById('rescueToggle').checked = savedCfg.rescueEnabled;
+    }
+    if (savedCfg.rescueTriggerBalance !== undefined) {
+      document.getElementById('rescueTrigger').value = savedCfg.rescueTriggerBalance;
+    }
+    if (savedCfg.rescueTargetBalance !== undefined) {
+      document.getElementById('rescueTarget').value = savedCfg.rescueTargetBalance;
+    }
+    toggleSpinInputs();
+    updateSpinPreview();
+    toggleRescueInputs();
+    updateRescuePreview();
   }
 });
 </script>
