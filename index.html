@@ -3,132 +3,786 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ROYAL PLAY</title>
+<title>Royal Play</title>
 <style>
-:root{--bg:#090612;--card:#151026;--gold:#fbbf24;--neon:#a855f7;--win:#10b981;--loss:#ef4444}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(circle at top,#1e1338,#090612);color:#fff;min-height:100vh;padding-bottom:30px}
-.top-bar{background:rgba(21,16,38,.95);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(251,191,36,.3);position:sticky;top:0;z-index:99}
-.logo{font-weight:900;font-size:20px;color:#fbbf24;letter-spacing:1px}
-.wallet{background:#090612;border:1px solid var(--gold);padding:6px 14px;border-radius:20px;display:flex;align-items:center;gap:8px;box-shadow:0 0 15px rgba(251,191,36,.2)}
-.wallet span{color:var(--gold);font-weight:800;font-size:16px}
-.add-pts{background:var(--gold);color:#000;border:none;width:24px;height:24px;border-radius:50%;font-weight:900;cursor:pointer}
-.container{padding:15px;max-width:500px;margin:auto}
-.banner{background:linear-gradient(135deg,#4c1d95,#1e1b4b);border:1px solid var(--neon);border-radius:16px;padding:18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 25px rgba(168,85,247,.25)}
-.banner h2{font-size:18px;color:var(--gold);margin-bottom:4px}
-.banner p{font-size:12px;color:#cbd5e1}
-.btn-gold{background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;border:none;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.g-card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:.2s}
-.g-card:active{transform:scale(.96)}
-.g-art{height:110px;display:flex;align-items:center;justify-content:center;font-size:52px}
-.art-crash{background:linear-gradient(135deg,#0f172a,#0284c7)}
-.art-tree{background:linear-gradient(135deg,#2e1065,#b45309)}
-.art-mine{background:linear-gradient(135deg,#064e3b,#047857)}
-.art-zeus{background:linear-gradient(135deg,#1e1b4b,#3b82f6)}
-.g-info{padding:12px;text-align:center;background:#110c1f}
-.g-info h3{font-size:15px;margin-bottom:6px}
-.g-tag{font-size:11px;color:var(--gold);background:rgba(251,191,36,.1);padding:3px 8px;border-radius:8px}
+:root{
+  --bg:#061224;
+  --bg-deep:#040d1a;
+  --nav:#091a31;
+  --surface:#0e213c;
+  --surface-2:#142b4c;
+  --surface-active:#19355d;
+  --line:rgba(120,170,220,.14);
+  --cyan:#5cb6e5;
+  --cyan-bright:#38bdf8;
+  --cyan-soft:#75bee3;
+  --gold:#facc15;
+  --gold-deep:#eab308;
+  --green:#22c55e;
+  --coral:#f26b73;
+  --text:#f8fafc;
+  --muted:#9fb2c9;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg-deep);color:var(--text);min-height:100vh}
+body{padding-bottom:78px;overflow-x:hidden}
+button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+.app{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  background:linear-gradient(180deg,#08172b 0%,#061224 45%,#051020 100%);
+  position:relative;
+  box-shadow:0 0 50px rgba(0,0,0,.6);
+}
+
+/* ========== TOP HEADER ========== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:58px;
+  background:rgba(7,20,38,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(92,182,229,.12);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 12px;
+  gap:8px;
+}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.menu-btn{
+  width:34px;height:34px;
+  border:none;background:transparent;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  padding:4px;cursor:pointer;flex-shrink:0;
+}
+.menu-btn span{
+  display:block;height:3px;border-radius:3px;
+  background:var(--cyan);
+}
+.brand{
+  display:flex;align-items:center;gap:6px;
+  cursor:pointer;direction:ltr;white-space:nowrap;
+}
+.brand-mark{
+  width:28px;height:28px;flex-shrink:0;
+  display:grid;place-items:center;
+}
+.brand-text{
+  font-size:21px;font-weight:900;letter-spacing:-.4px;
+  color:#fff;line-height:1;
+}
+.brand-text b{color:var(--cyan-bright);font-weight:900}
+
+.topbar-left{
+  display:flex;align-items:center;gap:7px;flex-shrink:0;
+}
+.btn-auth-login{
+  background:transparent;
+  border:1.5px solid #c7d9ea;
+  color:#fff;
+  font-size:12.5px;font-weight:700;
+  padding:7px 12px;border-radius:6px;
+  cursor:pointer;white-space:nowrap;
+  transition:.18s;
+}
+.btn-auth-login:active{background:rgba(255,255,255,.08)}
+.btn-auth-reg{
+  background:var(--cyan-soft);
+  border:1.5px solid var(--cyan-soft);
+  color:#08172b;
+  font-size:13px;font-weight:800;
+  padding:7px 18px;border-radius:6px;
+  cursor:pointer;white-space:nowrap;
+  transition:.18s;
+}
+.btn-auth-reg:active{filter:brightness(.92)}
+
+.user-controls{
+  display:none;align-items:center;gap:6px;
+}
+.user-controls.show{display:flex}
+.guest-controls.hide{display:none}
+.wallet-pill{
+  background:#0a1c36;
+  border:1px solid rgba(250,204,21,.45);
+  border-radius:20px;
+  padding:5px 10px;
+  display:flex;align-items:center;gap:5px;
+  font-size:13px;font-weight:800;color:var(--gold);
+}
+.icon-circle{
+  width:32px;height:32px;border-radius:50%;
+  background:#0e213c;border:1px solid rgba(92,182,229,.3);
+  color:var(--cyan);font-size:14px;
+  display:grid;place-items:center;cursor:pointer;
+}
+.btn-logout{
+  background:rgba(239,68,68,.18);
+  border:1px solid rgba(239,68,68,.45);
+  color:#fca5a5;
+  font-size:11px;font-weight:800;
+  padding:5px 8px;border-radius:6px;cursor:pointer;
+}
+
+/* ========== HERO BANNER ========== */
+.hero{
+  position:relative;
+  height:186px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 18% 58%, rgba(186,255,41,.38) 0%, rgba(16,185,129,.18) 28%, transparent 56%),
+    radial-gradient(circle at 46% 36%, rgba(56,189,248,.22) 0%, transparent 50%),
+    linear-gradient(125deg, #071929 0%, #091d36 52%, #040d1b 100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 18px 16px 12px;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.hero-copy{
+  position:relative;z-index:2;
+  max-width:54%;
+  text-align:right;
+}
+.hero-copy h1{
+  font-size:29px;font-weight:900;line-height:1.12;
+  color:#fff;margin-bottom:8px;
+  text-shadow:0 3px 16px rgba(0,0,0,.6);
+}
+.hero-copy h1 span{display:block;color:#2fb4f2}
+.hero-copy p{
+  font-size:14.5px;font-weight:700;color:#e2e8f0;
+  line-height:1.4;
+}
+.hero-copy p b{color:var(--gold);font-weight:800}
+
+.hero-art{
+  position:relative;z-index:1;
+  width:48%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-stack{
+  position:relative;
+  width:190px;height:142px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:0;
+}
+.hoodie-layer{
+  height:42px;
+  border-radius:14px 20px 10px 14px;
+  transform:rotate(-5deg);
+  box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hoodie-top{
+  height:58px;
+  background:linear-gradient(135deg,#0f2d4f 0%,#08192e 65%,#132a47 100%);
+  border:1px solid rgba(125,211,252,.18);
+  z-index:3;
+  flex-direction:column;
+}
+.hoodie-top::before{
+  content:"ROYAL PLAY";
+  font-size:12px;font-weight:900;letter-spacing:1.2px;
+  color:#dce8f5;
+  text-shadow:0 1px 6px rgba(0,0,0,.8);
+}
+.hoodie-top::after{
+  content:"POWER OF CHANCE";
+  font-size:8.5px;font-weight:800;letter-spacing:.9px;
+  color:#38bdf8;margin-top:2px;
+}
+.hoodie-mid{
+  background:linear-gradient(135deg,#12355a,#0b213b);
+  margin-top:-10px;z-index:2;
+  border:1px solid rgba(92,182,229,.12);
+}
+.hoodie-bot{
+  background:linear-gradient(135deg,#0a2038,#0ea5e9 75%,#091a31 100%);
+  margin-top:-8px;z-index:1;
+}
+.hero-orb{
+  position:absolute;
+  left:-6px;bottom:0;z-index:4;
+  width:52px;height:52px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 28%,#fef08a 0%,#22c55e 30%,#ec4899 64%,#2563eb 100%);
+  box-shadow:0 0 22px rgba(250,204,21,.55), 0 8px 18px rgba(0,0,0,.55);
+  display:grid;place-items:center;
+  font-size:11px;font-weight:900;color:#fff;
+  transform:rotate(-16deg);
+  border:2px solid rgba(255,255,255,.35);
+}
+.hero-glow-dot{
+  position:absolute;left:10px;top:14px;
+  width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(190,242,100,.42),transparent 70%);
+  filter:blur(8px);pointer-events:none;
+}
+
+/* ========== CATEGORY ICON STRIP ========== */
+.cat-strip{
+  background:#0c1d34;
+  padding:10px 10px 0;
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-bottom:1px solid var(--line);
+}
+.cat-strip::-webkit-scrollbar{display:none}
+.cat-item{
+  flex:1 0 112px;
+  padding:10px 8px 12px;
+  border:none;
+  background:transparent;
+  color:#cbd5e1;
+  border-radius:10px 10px 0 0;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;
+  position:relative;
+  transition:.18s;
+}
+.cat-item.active{
+  background:linear-gradient(180deg,#1a3356 0%,#142946 100%);
+  color:#fff;
+}
+.cat-item.active::after{
+  content:"";
+  position:absolute;bottom:0;left:22%;right:22%;
+  height:3px;border-radius:3px 3px 0 0;
+  background:var(--cyan-bright);
+}
+.cat-ico{
+  height:28px;display:grid;place-items:center;
+  font-size:20px;
+}
+.cat-ico .badge-new{
+  background:linear-gradient(135deg,#fde047,#f59e0b);
+  color:#7c2d12;font-size:9px;font-weight:900;
+  padding:4px 6px;border-radius:50%;
+  box-shadow:0 0 0 2px #f43f5e, 0 0 10px rgba(251,191,36,.35);
+}
+.cat-ico .badge-777{
+  background:#f1f5f9;color:#dc2626;
+  font-size:12px;font-weight:900;letter-spacing:1px;
+  padding:3px 6px;border-radius:5px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+}
+.cat-label{
+  font-size:12.5px;font-weight:700;white-space:nowrap;
+}
+
+/* ========== SEARCH & PROVIDERS ========== */
+.search-wrap{
+  padding:14px 12px 10px;
+  background:var(--bg);
+}
+.search-box{
+  background:#12253f;
+  border:1px solid rgba(120,170,220,.14);
+  border-radius:8px;
+  height:44px;
+  padding:0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.search-box input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:#fff;font-size:14px;font-weight:600;
+}
+.search-box input::placeholder{color:#8da3bd}
+.search-ico{color:#7da1c4;font-size:17px;line-height:1}
+
+.providers-bar{
+  background:#0c1c31;
+  border-top:1px solid rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  padding:11px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;
+}
+.providers-bar span{
+  font-size:14.5px;font-weight:700;color:#f1f5f9;
+}
+.prov-arrow{
+  width:28px;height:28px;border-radius:6px;
+  background:#183052;color:var(--cyan);
+  display:grid;place-items:center;font-size:18px;font-weight:800;
+}
+
+/* ========== SUB TABS ========== */
+.subtabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 10px;
+  padding:14px 16px 12px;
+  text-align:center;
+}
+.subtab{
+  border:1.5px solid transparent;
+  background:transparent;
+  color:#f1f5f9;
+  font-size:16px;font-weight:800;
+  padding:8px 12px;border-radius:999px;
+  cursor:pointer;transition:.18s;
+  justify-self:center;min-width:128px;
+}
+.subtab.active{
+  border-color:#2b7de9;
+  background:rgba(43,125,233,.12);
+  color:var(--cyan-bright);
+}
+
+/* ========== GAME GRID ========== */
+.grid-section{padding:4px 10px 16px}
+.games-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.game-card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  height:142px;
+  background:#10223d;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+  transition:transform .16s;
+}
+.game-card:active{transform:scale(.965)}
+.card-bg{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px;text-align:center;
+}
+.card-bg img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.9;
+}
+.card-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,10,20,.28) 0%,rgba(4,10,20,.12) 45%,rgba(4,10,20,.82) 100%);
+}
+.badge-live{
+  position:absolute;top:8px;right:8px;z-index:3;
+  background:rgba(5,12,24,.72);
+  backdrop-filter:blur(4px);
+  border-radius:999px;
+  padding:3px 8px;
+  font-size:11px;font-weight:800;color:#fff;
+  display:flex;align-items:center;gap:5px;
+  direction:ltr;
+}
+.badge-live::after{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--green);box-shadow:0 0 6px var(--green);
+}
+.badge-excl{
+  position:absolute;top:8px;left:8px;z-index:3;
+  background:var(--coral);color:#fff;
+  font-size:11px;font-weight:800;
+  padding:3px 10px;border-radius:999px;
+}
+.badge-prov{
+  position:absolute;top:8px;left:8px;z-index:3;
+  font-size:11px;font-weight:900;color:#fff;
+  text-shadow:0 1px 4px #000;
+  direction:ltr;text-align:left;line-height:.95;
+}
+.badge-prov small{display:block;font-size:6.5px;letter-spacing:1.4px;opacity:.85}
+.badge-mult{
+  position:absolute;top:24px;right:8px;z-index:2;
+  color:var(--gold);font-size:12px;font-weight:900;
+  text-shadow:0 2px 6px #000;direction:ltr;
+}
+.card-title-wrap{
+  position:absolute;left:0;right:0;bottom:8px;z-index:3;
+  padding:0 8px;text-align:center;
+}
+.card-title{
+  font-size:15px;font-weight:900;letter-spacing:.3px;
+  color:#fef08a;
+  text-shadow:0 2px 6px rgba(0,0,0,.95);
+  line-height:1.15;
+}
+.card-sub{
+  display:inline-block;margin-top:3px;
+  background:rgba(15,23,42,.82);
+  border:1px solid rgba(250,204,21,.45);
+  color:#fff;font-size:9.5px;font-weight:800;
+  padding:1px 7px;border-radius:6px;
+}
+
+/* Specific Card Art Themes */
+.art-tree{
+  background:
+    radial-gradient(circle at 50% 42%,rgba(250,204,21,.55),rgba(126,34,206,.65) 48%,#1a0633 100%);
+}
+.art-tree-banner{
+  position:absolute;left:6px;right:6px;bottom:6px;z-index:3;
+  background:linear-gradient(180deg,#5b21b6,#2e1065);
+  border:1.5px solid #facc15;border-radius:7px;
+  padding:2px 4px;text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.6);
+}
+.art-tree-banner span{
+  display:block;font-size:8px;font-weight:900;color:#e9d5ff;letter-spacing:.5px;margin-top:-12px;margin-bottom:1px;
+  text-shadow:0 1px 4px #000;
+}
+.art-tree-banner b{
+  font-size:12.5px;font-weight:900;color:#fde047;letter-spacing:.4px;
+}
+
+.art-crash{
+  background:
+    radial-gradient(circle at 60% 35%,rgba(56,189,248,.45),transparent 52%),
+    linear-gradient(135deg,#0c2c4d 0%,#0f172a 55%,#0284c7 100%);
+}
+.art-hunt{
+  background:
+    radial-gradient(circle at 50% 30%,rgba(245,158,11,.55),transparent 50%),
+    linear-gradient(180deg,#b45309 0%,#78350f 55%,#271506 100%);
+}
+.art-mine{
+  background:
+    radial-gradient(circle at 50% 45%,rgba(52,211,153,.48),transparent 55%),
+    linear-gradient(135deg,#064e3b 0%,#0f172a 65%,#047857 100%);
+}
+.art-zeus{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(96,165,250,.55),transparent 52%),
+    linear-gradient(135deg,#172554 0%,#0f172a 60%,#1d4ed8 100%);
+}
+.art-diamond{
+  background:
+    radial-gradient(circle at 50% 40%,rgba(125,211,252,.6),rgba(37,99,235,.4) 45%,#0b1a35 100%);
+}
+.art-emoji{
+  font-size:46px;line-height:1;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));
+  margin-bottom:14px;position:relative;z-index:2;
+}
+.empty-state{
+  grid-column:1/-1;text-align:center;
+  padding:34px 16px;color:var(--muted);font-size:14px;font-weight:700;
+}
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:66px;
+  background:rgba(13,34,62,.98);
+  border-top:1px solid rgba(120,170,220,.16);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  z-index:110;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.bnav-item{
+  border:none;background:transparent;
+  color:#8da3bd;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:10.5px;font-weight:700;
+  cursor:pointer;position:relative;
+}
+.bnav-item.active{color:var(--cyan-bright)}
+.bnav-ico{position:relative;font-size:20px;line-height:1}
+.bnav-badge{
+  position:absolute;top:-6px;left:-12px;
+  min-width:19px;height:17px;border-radius:999px;
+  background:#5c8db8;color:#041122;
+  font-size:9.5px;font-weight:900;
+  display:grid;place-items:center;padding:0 4px;
+  border:1.5px solid #0d223e;
+}
+
+/* ========== VIEWS & GAMES ========== */
 .view{display:none}.view.active{display:block}
-.nav-back{background:rgba(255,255,255,.1);color:#fff;border:none;padding:8px 14px;border-radius:10px;margin-bottom:12px;font-weight:700;cursor:pointer}
-.game-box{background:var(--card);border:1px solid rgba(251,191,36,.25);border-radius:20px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.bet-bar{display:flex;justify-content:space-between;align-items:center;background:#090612;padding:8px;border-radius:14px;margin:14px 0;border:1px solid #2d244d}
-.bet-bar button{background:#2d244d;color:#fff;border:none;width:42px;height:42px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer}
-.bet-bar div{font-size:18px;font-weight:900;color:var(--gold)}
-.play-main{width:100%;padding:15px;border-radius:14px;border:none;font-size:18px;font-weight:900;cursor:pointer}
+.game-shell{padding:12px}
+.nav-back{
+  background:#12253f;color:#fff;border:1px solid rgba(92,182,229,.25);
+  padding:8px 14px;border-radius:10px;margin-bottom:12px;
+  font-weight:800;font-size:13px;cursor:pointer;
+}
+.game-box{
+  background:#0e213c;border:1px solid rgba(92,182,229,.24);
+  border-radius:18px;padding:16px;text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.game-box h3{font-size:18px;margin-bottom:8px;color:var(--gold)}
+.bet-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  background:#071324;padding:8px;border-radius:12px;margin:12px 0;
+  border:1px solid rgba(92,182,229,.2);
+}
+.bet-bar button{
+  background:#173256;color:#fff;border:none;
+  width:40px;height:40px;border-radius:10px;font-size:20px;font-weight:900;cursor:pointer;
+}
+.bet-bar div{font-size:16px;font-weight:800;color:var(--gold)}
+.play-main{
+  width:100%;padding:14px;border-radius:12px;border:none;
+  font-size:17px;font-weight:900;cursor:pointer;
+}
 .play-main:disabled{opacity:.5}
-canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px solid #2d244d;margin:10px 0}
-.slot-5x3{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#07050e;padding:10px;border-radius:14px;border:2px solid var(--gold);margin:12px 0}
-.s-cell{background:#151026;height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid rgba(255,255,255,.05);transition:.2s}
-.s-cell.win{border-color:var(--gold);background:rgba(251,191,36,.25);transform:scale(1.08);box-shadow:0 0 12px var(--gold)}
-.m-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
-.m-tile{aspect-ratio:1;background:linear-gradient(145deg,#231a42,#151026);border:1px solid #3b2d6b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
-.m-tile.gem{background:rgba(16,185,129,.2);border-color:var(--win)}
-.m-tile.bomb{background:rgba(239,68,68,.3);border-color:var(--loss)}
-.status{min-height:24px;font-weight:800;font-size:15px;margin-top:8px}
-@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-5px,5px)}75%{transform:translate(5px,-5px)}}
-.shake{animation:shake .3s}
-/* تنسيقات واجهة GOLDEN TREE الملكية */
-.gt-box { background: linear-gradient(180deg, #3b0b6e 0%, #1e053a 100%); border: 2px solid #fbbf24; border-radius: 22px; padding: 16px 12px; box-shadow: 0 0 30px rgba(168, 85, 247, 0.35); text-align: center; }
-.gt-title-wrap { margin-bottom: 12px; }
-.gt-title { display: inline-block; font-size: 22px; font-weight: 900; color: #fde047; border: 2px solid #fbbf24; border-radius: 10px; padding: 3px 16px; background: rgba(24, 4, 46, 0.7); text-shadow: 0 2px 6px rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); letter-spacing: 1px; }
-.gt-max { font-size: 22px; font-weight: 900; color: #facc15; text-shadow: 0 2px 4px #000; margin-top: 2px; letter-spacing: 0.5px; }
-.gt-grid { direction: ltr; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #190530; padding: 8px; border-radius: 14px; border: 2px solid #eab308; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); margin-bottom: 10px; }
-.gt-grid .s-cell { background: linear-gradient(180deg, #2d0c54 0%, #1d0738 100%); border: 1.5px solid #ca8a04; border-radius: 8px; height: 58px; overflow: hidden; }
-.gt-grid .s-cell.win { border-color: #fef08a; box-shadow: 0 0 15px #fbbf24; transform: scale(1.05); }
-.gt-stat { background: rgba(15, 3, 28, 0.6); border-radius: 10px; padding: 6px; font-size: 14px; font-weight: 800; color: #fde047; margin-bottom: 12px; min-height: 30px; }
-.gt-chips { display: flex; justify-content: space-between; gap: 5px; margin-bottom: 16px; }
-.gt-chip { flex: 1; background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 7px 2px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; }
-.gt-chip.active, .gt-chip:active { border-color: #fbbf24; background: rgba(251, 191, 36, 0.25); color: #fde047; box-shadow: 0 0 8px rgba(251, 191, 36, 0.4); }
-.gt-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 10px; }
-.gt-buy-btn { background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%); border: 2px solid #fbbf24; border-radius: 14px; color: #fff; padding: 8px 12px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); text-align: center; min-width: 78px; }
-.gt-buy-btn b { display: block; font-size: 14px; color: #fde047; }
-.gt-buy-btn span { font-size: 10px; color: #e9d5ff; }
-.gt-spin-btn { width: 82px; height: 82px; border-radius: 50%; background: radial-gradient(circle, #3b0764 40%, #1e053a 100%); border: 3px solid #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), inset 0 0 10px rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.15s; }
-.gt-spin-btn:active { transform: scale(0.93); }
-.gt-spin-btn:disabled { opacity: 0.5; }
-.gt-spin-icon { font-size: 32px; color: #fff; text-shadow: 0 0 10px #fbbf24; }
-.gt-side-btns { display: flex; gap: 6px; }
-.gt-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #fff; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.gt-circle-btn:active { border-color: #fbbf24; color: #fbbf24; }
-.gt-bonus-menu { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(251, 191, 36, 0.3); }
-.gt-bonus-menu.show { display: grid; }
+canvas#cCanvas{
+  width:100%;height:200px;background:#050f1e;border-radius:12px;
+  border:1px solid rgba(92,182,229,.2);margin:8px 0;
+}
+.status{min-height:24px;font-weight:800;font-size:14px;margin-top:8px}
+.slot-5x3{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+  background:#050f1e;padding:10px;border-radius:12px;
+  border:2px solid var(--gold);margin:10px 0;direction:ltr;
+}
+.s-cell{
+  background:#112540;height:52px;border-radius:8px;
+  display:grid;place-items:center;font-size:24px;
+  border:1px solid rgba(255,255,255,.06);transition:.18s;
+}
+.s-cell.win{border-color:var(--gold);background:rgba(250,204,21,.22);transform:scale(1.06);box-shadow:0 0 12px var(--gold)}
+.m-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.m-tile{
+  aspect-ratio:1;background:linear-gradient(145deg,#19355d,#0d2038);
+  border:1px solid rgba(92,182,229,.28);border-radius:10px;
+  display:grid;place-items:center;font-size:23px;cursor:pointer;
+}
+.m-tile.gem{background:rgba(16,185,129,.22);border-color:var(--green)}
+.m-tile.bomb{background:rgba(239,68,68,.3);border-color:#ef4444}
+
+/* Golden Tree Royal Skin */
+.gt-box{
+  background:linear-gradient(180deg,#3b0b6e 0%,#1e053a 100%);
+  border:2px solid #facc15;border-radius:20px;padding:16px 12px;
+  box-shadow:0 0 28px rgba(168,85,247,.32);text-align:center;
+}
+.gt-title{
+  display:inline-block;font-size:21px;font-weight:900;color:#fde047;
+  border:2px solid #facc15;border-radius:10px;padding:3px 16px;
+  background:rgba(24,4,46,.72);letter-spacing:1px;
+}
+.gt-max{font-size:21px;font-weight:900;color:#facc15;margin:4px 0 10px}
+.gt-grid{
+  direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+  background:#190530;padding:8px;border-radius:14px;border:2px solid #eab308;
+  margin-bottom:10px;
+}
+.gt-grid .s-cell{
+  background:linear-gradient(180deg,#2d0c54 0%,#1d0738 100%);
+  border:1.5px solid #ca8a04;height:56px;
+}
+.gt-stat{
+  background:rgba(15,3,28,.65);border-radius:10px;padding:7px;
+  font-size:13.5px;font-weight:800;color:#fde047;margin-bottom:10px;min-height:32px;
+}
+.gt-chips{display:flex;gap:5px;margin-bottom:14px}
+.gt-chip{
+  flex:1;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);
+  color:#fff;padding:7px 2px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;
+}
+.gt-chip.active{border-color:#facc15;background:rgba(250,204,21,.22);color:#fde047}
+.gt-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 10px}
+.gt-buy-btn{
+  background:linear-gradient(180deg,#7e22ce,#4c1d95);border:2px solid #facc15;
+  border-radius:14px;color:#fff;padding:8px 12px;cursor:pointer;min-width:78px;
+}
+.gt-buy-btn b{display:block;font-size:14px;color:#fde047}
+.gt-buy-btn span{font-size:10px;color:#e9d5ff}
+.gt-spin-btn{
+  width:78px;height:78px;border-radius:50%;
+  background:radial-gradient(circle,#3b0764 40%,#1e053a 100%);
+  border:3px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,.6);
+  display:grid;place-items:center;cursor:pointer;color:#fff;font-size:32px;
+}
+.gt-side-btns{display:flex;gap:6px}
+.gt-circle-btn{
+  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);
+  border:1.5px solid rgba(255,255,255,.3);color:#fff;font-weight:900;cursor:pointer;
+}
+.gt-bonus-menu{
+  display:none;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin-top:10px;padding-top:10px;border-top:1px solid rgba(250,204,21,.3);
+}
+.gt-bonus-menu.show{display:grid}
+.gt-bonus-menu button{
+  background:#4c1d95;color:#fde047;border:1px solid #facc15;border-radius:10px;
+  padding:8px 4px;font-size:12px;cursor:pointer;line-height:1.4;
+}
+
+/* ========== MODALS & DRAWER ========== */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(3,10,20,.82);
+  backdrop-filter:blur(4px);
+  z-index:200;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.show{display:flex}
+.modal-card{
+  background:#0d2038;border:1.5px solid rgba(92,182,229,.45);
+  border-radius:18px;padding:24px 20px;width:100%;max-width:350px;text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative;
+}
+.modal-close{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.08);
+  border:none;color:#cbd5e1;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;
+}
+.modal-card h2{color:var(--cyan-bright);margin-bottom:6px;font-size:21px}
+.modal-card p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.modal-input{
+  width:100%;background:#071324;border:1px solid rgba(120,170,220,.25);
+  color:#fff;padding:12px;border-radius:10px;margin-bottom:10px;font-size:14px;outline:none;
+}
+.modal-input:focus{border-color:var(--cyan-bright)}
+.modal-submit{
+  width:100%;background:linear-gradient(90deg,#5cb6e5,#2b7de9);
+  color:#fff;border:none;padding:12px;border-radius:10px;
+  font-weight:900;font-size:15px;cursor:pointer;
+}
+
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:210;display:none;
+}
+.drawer-backdrop.show{display:block}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:265px;
+  background:#0a1c33;border-left:1px solid rgba(92,182,229,.22);
+  z-index:220;padding:18px 14px;transform:translateX(100%);transition:.22s;
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px;
+}
+.drawer-link{
+  display:flex;align-items:center;gap:10px;width:100%;
+  background:transparent;border:none;color:#e2e8f0;
+  padding:12px 10px;border-radius:10px;font-size:14px;font-weight:700;
+  cursor:pointer;text-align:right;
+}
+.drawer-link:hover{background:#122947}
+.toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%);
+  background:#142d4f;border:1px solid var(--cyan);color:#fff;
+  padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;
+  z-index:300;display:none;box-shadow:0 8px 20px rgba(0,0,0,.45);
+}
+.toast.show{display:block}
 </style>
 </head>
 <body>
-<!-- شاشة تسجيل الدخول فقط -->
-<div id="authModal" style="position:fixed;inset:0;background:rgba(9,6,18,0.97);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#151026;border:2px solid #fbbf24;border-radius:20px;padding:26px;width:100%;max-width:350px;text-align:center;box-shadow:0 0 30px rgba(251,191,36,0.2);">
-    <h2 style="color:#fbbf24;margin-bottom:6px;font-size:22px;">👑 ROYAL PLAY</h2>
-    <p style="font-size:13px;color:#cbd5e1;margin-bottom:18px;">أدخل بيانات حسابك للوصول إلى الألعاب</p>
-    <input type="text" id="loginUser" placeholder="اسم المستخدم" style="width:100%;background:#090612;border:1px solid #2d244d;color:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px;">
-    <input type="password" id="loginPass" placeholder="كلمة المرور" style="width:100%;background:#090612;border:1px solid #2d244d;color:#fff;padding:12px;border-radius:12px;margin-bottom:18px;font-size:14px;">
-    <button onclick="handleLogin()" style="width:100%;background:linear-gradient(45deg,#fbbf24,#d97706);color:#000;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;">تسجيل الدخول</button>
-    <p style="font-size:11px;color:#94a3b8;margin-top:14px;">الحصول على الحسابات يتم حصراً عبر الإدارة</p>
-  </div>
-</div>
+<div class="app">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-right">
+      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="brand" onclick="openV('v-home')">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M18.5 3L7 18h7l-1.5 11L25 14h-7l.5-11z" fill="url(#lg)"/>
+            <defs>
+              <linearGradient id="lg" x1="7" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e0f2fe"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Royal<b>Play</b></span>
+      </div>
+    </div>
 
-<div class="top-bar">
-  <div class="logo">👑 ROYAL PLAY</div>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <button id="sndBtn" onclick="toggleSound()" style="background:#090612;border:1px solid #fbbf24;color:#fbbf24;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;" title="تشغيل/كتم الصوت">🔊</button>
-    <div class="wallet">
-      <span>🪙 <b id="bal">0</b></span>
-    </div>
-  </div>
-</div>
-<div class="container">
-  <div id="v-home" class="view active">
-    <div class="banner">
-      <div><h2>مكافأة الترحيب</h2><p>احصل على نقاط مجانية للعب</p></div>
-    </div>
-    <div class="grid">
-      <div class="g-card" onclick="openV('v-crash')">
-        <div class="g-art art-crash">🚀</div>
-        <div class="g-info"><h3>طيارة المضاعفات</h3><span class="g-tag">حتى 50x</span></div>
+    <div class="topbar-left">
+      <div class="guest-controls" id="guestControls">
+        <button class="btn-auth-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
+        <button class="btn-auth-reg" onclick="openAuthModal('register')">سجّل</button>
       </div>
-      <div class="g-card" onclick="openV('v-tree')">
-        <div class="g-art art-tree" style="height:110px; padding:10px; display:flex; align-items:center; justify-content:center;">
-          <img src="wild.pg.jpg" style="max-width:85%; max-height:85%; object-fit:contain; border-radius:10px;">
-        </div>
-        <div class="g-info">
-          <h3>Golden Tree</h3>
-          <span class="g-tag">x20000</span>
-        </div>
-      </div>
-      <div class="g-card" onclick="openV('v-mine')">
-        <div class="g-art art-mine">💣</div>
-        <div class="g-info"><h3>مدفع الجواهر</h3><span class="g-tag">تحدي 5×5</span></div>
-      </div>
-      <div class="g-card" onclick="openV('v-zeus')">
-        <div class="g-art art-zeus">⚡</div>
-        <div class="g-info"><h3>صاعقة زيوس</h3><span class="g-tag">مضاعف البرق</span></div>
+      <div class="user-controls" id="userControls">
+        <button class="icon-circle" id="sndBtn" onclick="toggleSound()" title="الصوت">🔊</button>
+        <div class="wallet-pill">🪙 <span id="bal">0</span></div>
+        <button class="btn-logout" onclick="logoutUser()">خروج</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div id="v-crash" class="view">
-    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+  <!-- HOME VIEW -->
+  <main id="v-home" class="view active">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>احصل على<span>نقاط الولاء</span></h1>
+        <p>مقابل لعبك <b>ألعاب الكازينو</b></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-glow-dot"></div>
+        <div class="hero-stack">
+          <div class="hoodie-layer hoodie-top"></div>
+          <div class="hoodie-layer hoodie-mid"></div>
+          <div class="hoodie-layer hoodie-bot"></div>
+          <div class="hero-orb">x100</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Icons Row -->
+    <nav class="cat-strip" aria-label="التصنيفات">
+      <button class="cat-item active" onclick="filterCat('all', this)">
+        <div class="cat-ico">🎡</div>
+        <div class="cat-label">جميع الألعاب (21028)</div>
+      </button>
+      <button class="cat-item" onclick="filterCat('slots', this)">
+        <div class="cat-ico"><span class="badge-777">777</span></div>
+        <div class="cat-label">أفضل فتحات (89)</div>
+      </button>
+      <button class="cat-item" onclick="filterCat('new', this)">
+        <div class="cat-ico"><span class="badge-new">NEW</span></div>
+        <div class="cat-label">جديد (449)</div>
+      </button>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <input type="text" id="gameSearch" placeholder="البحث" oninput="renderGames()">
+        <span class="search-ico">🔍</span>
+      </div>
+    </div>
+
+    <!-- Providers Bar -->
+    <div class="providers-bar" onclick="showToast('مقدمي الخدمة: Royal Play • Pascal Gaming • Spribe')">
+      <span>جميع مقدمي الخدمة (68)</span>
+      <span class="prov-arrow">‹</span>
+    </div>
+
+    <!-- Sub Tabs -->
+    <div class="subtabs">
+      <button class="subtab active" onclick="setSubTab('casino', this)">كازينو</button>
+      <button class="subtab" onclick="setSubTab('live', this)">كازينو مباشر</button>
+      <button class="subtab" onclick="setSubTab('games', this)">الألعاب</button>
+      <button class="subtab" onclick="setSubTab('tv', this)">ألعاب التلفاز</button>
+    </div>
+
+    <!-- Games Grid -->
+    <section class="grid-section">
+      <div class="games-grid" id="gamesGrid"></div>
+    </section>
+  </main>
+
+  <!-- CRASH VIEW -->
+  <section id="v-crash" class="view game-shell">
+    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
     <div class="game-box">
       <h3>🚀 طيارة المضاعفات</h3>
       <canvas id="cCanvas" width="400" height="200"></canvas>
@@ -138,52 +792,49 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
         <div>الرهان: <span class="bTxt">3</span> 🪙</div>
         <button onclick="setBet(1)">+</button>
       </div>
-      <button class="play-main" id="cBtn" style="background:var(--win);color:#000" onclick="runCrash()">إقلاع 🚀</button>
+      <button class="play-main" id="cBtn" style="background:var(--green);color:#041122" onclick="runCrash()">إقلاع 🚀</button>
     </div>
-  </div>
+  </section>
 
-  <div id="v-tree" class="view">
-    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+  <!-- GOLDEN TREE VIEW -->
+  <section id="v-tree" class="view game-shell">
+    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
     <div class="gt-box">
-      <div class="gt-title-wrap">
-        <div class="gt-title">GOLDEN TREE</div>
-        <div class="gt-max">x20,000</div>
-      </div>
+      <div class="gt-title">GOLDEN TREE</div>
+      <div class="gt-max">x20,000</div>
       <div class="gt-grid" id="tGrid"></div>
       <div class="gt-stat" id="tStat">اضغط تدوير أو اشترِ مكافأة</div>
       <div class="gt-chips">
-        <button class="gt-chip" onclick="quickBet(3, this)">3 🪙</button>
-        <button class="gt-chip" onclick="quickBet(10, this)">10 🪙</button>
-        <button class="gt-chip" onclick="quickBet(25, this)">25 🪙</button>
-        <button class="gt-chip" onclick="quickBet(50, this)">50 🪙</button>
-        <button class="gt-chip" onclick="quickBet(100, this)">100 🪙</button>
+        <button class="gt-chip active" onclick="quickBet(3,this)">3 🪙</button>
+        <button class="gt-chip" onclick="quickBet(10,this)">10 🪙</button>
+        <button class="gt-chip" onclick="quickBet(25,this)">25 🪙</button>
+        <button class="gt-chip" onclick="quickBet(50,this)">50 🪙</button>
+        <button class="gt-chip" onclick="quickBet(100,this)">100 🪙</button>
       </div>
       <div class="gt-controls">
         <button class="gt-buy-btn" onclick="document.getElementById('gtBonusMenu').classList.toggle('show')">
-          <b>شراء</b>
-          <span>مكافأة</span>
+          <b>شراء</b><span>مكافأة</span>
         </button>
-        <button class="gt-spin-btn" id="tBtn" onclick="spinTree(0)">
-          <span class="gt-spin-icon">↻</span>
-        </button>
+        <button class="gt-spin-btn" id="tBtn" onclick="spinTree()">↻</button>
         <div class="gt-side-btns">
           <button class="gt-circle-btn" onclick="setBet(-1)">-</button>
           <button class="gt-circle-btn" onclick="setBet(1)">+</button>
         </div>
       </div>
-      <div style="font-size:13px; color:#e9d5ff; font-weight:700;">
-        الرهان الحالي: <span class="bTxt" style="color:#fbbf24; font-size:15px;">3</span> 🪙
+      <div style="font-size:13px;color:#e9d5ff;font-weight:700">
+        الرهان الحالي: <span class="bTxt" style="color:#facc15">3</span> 🪙
       </div>
       <div class="gt-bonus-menu" id="gtBonusMenu">
-        <button class="btn-gold" style="font-size:12px;padding:10px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.5" onclick="buyTreeBonus(1)"><b>1 شجرة</b><br><span style="color:#fff;font-size:12px" id="bp1">150 🪙</span></button>
-        <button class="btn-gold" style="font-size:12px;padding:10px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.5" onclick="buyTreeBonus(2)"><b>2 شجرتين</b><br><span style="color:#fff;font-size:12px" id="bp2">450 🪙</span></button>
-        <button class="btn-gold" style="font-size:12px;padding:10px 4px;background:#4c1d95;color:#fbbf24;border:1px solid #fbbf24;line-height:1.5" onclick="buyTreeBonus(3)"><b>3 شجرات</b><br><span style="color:#fff;font-size:12px" id="bp3">1050 🪙</span></button>
+        <button onclick="buyTreeBonus(1)"><b>1 شجرة</b><br><span id="bp1" style="color:#fff">150 🪙</span></button>
+        <button onclick="buyTreeBonus(2)"><b>2 شجرتين</b><br><span id="bp2" style="color:#fff">450 🪙</span></button>
+        <button onclick="buyTreeBonus(3)"><b>3 شجرات</b><br><span id="bp3" style="color:#fff">1050 🪙</span></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="v-mine" class="view">
-    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
+  <!-- MINES VIEW -->
+  <section id="v-mine" class="view game-shell">
+    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
     <div class="game-box">
       <h3>💣 مدفع الجواهر (5×5)</h3>
       <div class="m-grid" id="mGrid"></div>
@@ -193,13 +844,14 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
         <div>الرهان: <span class="bTxt">3</span> 🪙</div>
         <button onclick="setBet(1)">+</button>
       </div>
-      <button class="play-main" id="mBtn" style="background:var(--neon);color:#fff" onclick="startMine()">ابدأ الجولة 💣</button>
+      <button class="play-main" id="mBtn" style="background:var(--cyan-bright);color:#041122" onclick="startMine()">ابدأ الجولة 💣</button>
     </div>
-  </div>
+  </section>
 
-  <div id="v-zeus" class="view">
-    <button class="nav-back" onclick="openV('v-home')">🔙 القائمة الرئيسية</button>
-    <div class="game-box" id="zBox">
+  <!-- ZEUS VIEW -->
+  <section id="v-zeus" class="view game-shell">
+    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
+    <div class="game-box">
       <h3 style="color:#38bdf8">⚡ صاعقة زيوس</h3>
       <div class="slot-5x3" id="zGrid"></div>
       <div class="status" id="zStat">اجمع صواعق زيوس لمضاعفة النقاط!</div>
@@ -210,12 +862,76 @@ canvas{width:100%;height:200px;background:#07050e;border-radius:14px;border:1px 
       </div>
       <button class="play-main" id="zBtn" style="background:#0284c7;color:#fff" onclick="spinZeus()">أطلق البرق ⚡</button>
     </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="bnav-item" onclick="showToast('قسم المباريات المباشرة قريباً')">
+      <span class="bnav-ico"><span class="bnav-badge">219</span>📺</span>
+      <span>مباريات مباشرة</span>
+    </button>
+    <button class="bnav-item" onclick="showToast('قسم المباريات القادمة قريباً')">
+      <span class="bnav-ico">⏱️</span>
+      <span>مباريات لم تبدأ</span>
+    </button>
+    <button class="bnav-item" onclick="showToast('قسيمة الرهان فارغة حالياً')">
+      <span class="bnav-ico"><span class="bnav-badge">0</span>🧾</span>
+      <span>قسيمة رهانك</span>
+    </button>
+    <button class="bnav-item active" onclick="openV('v-home')">
+      <span class="bnav-ico">🎰</span>
+      <span>كازينو</span>
+    </button>
+    <button class="bnav-item" onclick="showToast('مكافآت الولاء متاحة عبر الإدارة')">
+      <span class="bnav-ico">🎁</span>
+      <span>العروض</span>
+    </button>
+  </nav>
+</div>
+
+<!-- SIDE DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="brand" style="direction:ltr">
+      <span class="brand-text" style="font-size:19px">Royal<b>Play</b></span>
+    </div>
+    <button class="modal-close" style="position:static" onclick="toggleDrawer(false)">✕</button>
+  </div>
+  <button class="drawer-link" onclick="toggleDrawer(false);openV('v-home')">🏠 الصفحة الرئيسية</button>
+  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-tree')">🌳 Golden Tree</button>
+  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-crash')">🚀 طيارة المضاعفات</button>
+  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-mine')">💣 مدفع الجواهر</button>
+  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-zeus')">⚡ صاعقة زيوس</button>
+  <button class="drawer-link" onclick="toggleDrawer(false);openAuthModal('login')">🔐 تسجيل الدخول</button>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div id="loginForm">
+      <h2>Royal Play</h2>
+      <p>أدخل بيانات حسابك للوصول إلى الألعاب والرصيد المباشر</p>
+      <input type="text" id="loginUser" class="modal-input" placeholder="اسم المستخدم">
+      <input type="password" id="loginPass" class="modal-input" placeholder="كلمة المرور">
+      <button class="modal-submit" onclick="handleLogin()">تسجيل الدخول</button>
+      <p style="font-size:11px;margin:12px 0 0">الحصول على الحسابات يتم حصراً عبر الإدارة</p>
+    </div>
+    <div id="registerInfo" style="display:none">
+      <h2>إنشاء حساب جديد</h2>
+      <p>حسابات منصة <b>Royal Play</b> تُصدر وتُشحن حصراً عبر الإدارة لضمان الأمان والمزامنة اللحظية للرصيد.</p>
+      <button class="modal-submit" onclick="openAuthModal('login')">لدي حساب بالفعل</button>
+    </div>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+// ========== FIREBASE ==========
 var firebaseConfig = {
   apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
   authDomain: "royal-play-9482.firebaseapp.com",
@@ -226,236 +942,248 @@ var firebaseConfig = {
   appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
   measurementId: "G-BHVZJKJ9HH"
 };
+var db = null;
+try {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.database();
+} catch(e) { console.warn('Firebase init skipped:', e); }
 
-firebase.initializeApp(firebaseConfig);
-var db = firebase.database();
+// ========== GAMES CATALOG ==========
+var gamesCatalog = [
+  {
+    id:'v-tree', title:'GOLDEN TREE', cat:['all','slots'], sub:'casino',
+    live:2622, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-tree',
+    img:'wild.pg.jpg', emoji:'🌳', special:'tree', playable:true
+  },
+  {
+    id:'v-crash', title:'WILD HUNT', subTitle:'3600 WAYS • طيارة المضاعفات', cat:['all','new'], sub:'casino',
+    live:456, excl:true, art:'art-hunt', emoji:'🤠', playable:true
+  },
+  {
+    id:'v-mine', title:'مدفع الجواهر', subTitle:'تحدي 5×5', cat:['all','slots'], sub:'games',
+    live:609, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-mine', emoji:'💎', playable:true
+  },
+  {
+    id:'v-zeus', title:'صاعقة زيوس', subTitle:'مضاعف البرق', cat:['all','slots','new'], sub:'casino',
+    live:386, prov:'Pascal', provSub:'GAMING', art:'art-diamond', emoji:'⚡', playable:true
+  },
+  {
+    id:'v-crash', title:'طيارة المضاعفات', subTitle:'حتى 50x', cat:['all','new'], sub:'live',
+    live:1124, prov:'Royal', provSub:'ORIGINALS', art:'art-crash', emoji:'🚀', playable:true
+  },
+  {
+    id:'v-zeus', title:'Zeus Lightning', subTitle:'VIP SLOT', cat:['all','slots'], sub:'tv',
+    live:294, excl:true, art:'art-zeus', emoji:'👑', playable:true
+  }
+];
+var activeCat = 'all';
 
-// نظام المؤثرات الصوتية الحقيقية (MP3 بدون صوت أتاري)
+function renderGames(){
+  var q = (document.getElementById('gameSearch').value || '').trim().toLowerCase();
+  var grid = document.getElementById('gamesGrid');
+  var list = gamesCatalog.filter(function(g){
+    var matchCat = activeCat === 'all' || g.cat.indexOf(activeCat) !== -1;
+    var matchQ = !q || g.title.toLowerCase().indexOf(q) !== -1 || (g.subTitle && g.subTitle.toLowerCase().indexOf(q) !== -1);
+    return matchCat && matchQ;
+  });
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state">لا توجد ألعاب مطابقة للبحث</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(g){
+    var topBadge = g.excl
+      ? '<span class="badge-excl">حصري</span>'
+      : '<span class="badge-prov">' + (g.prov||'Royal') + '<small>' + (g.provSub||'PLAY') + '</small></span>';
+    var multTag = g.mult ? '<span class="badge-mult">' + g.mult + '</span>' : '';
+    var inner = g.special === 'tree'
+      ? '<img src="' + g.img + '" alt="Golden Tree" onerror="this.style.display=\'none\'">' +
+        '<div class="card-scrim"></div>' +
+        '<div class="art-emoji" style="margin-bottom:26px">🌳</div>' +
+        '<div class="art-tree-banner"><span>BUY BONUS</span><b>GOLDEN TREE</b></div>'
+      : '<div class="card-scrim"></div>' +
+        '<div class="art-emoji">' + g.emoji + '</div>' +
+        '<div class="card-title-wrap"><div class="card-title">' + g.title + '</div>' +
+        (g.subTitle ? '<div class="card-sub">' + g.subTitle + '</div>' : '') + '</div>';
+    return '<article class="game-card ' + g.art + '" onclick="launchGame(\'' + g.id + '\')">' +
+      '<span class="badge-live">' + g.live + '</span>' +
+      topBadge + multTag + inner + '</article>';
+  }).join('');
+}
+
+function filterCat(cat, el){
+  activeCat = cat;
+  document.querySelectorAll('.cat-item').forEach(function(b){b.classList.remove('active')});
+  if(el) el.classList.add('active');
+  renderGames();
+}
+function setSubTab(sub, el){
+  document.querySelectorAll('.subtab').forEach(function(b){b.classList.remove('active')});
+  if(el) el.classList.add('active');
+  renderGames();
+}
+
+// ========== UI HELPERS ==========
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.innerText = msg; t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(function(){t.classList.remove('show')}, 2200);
+}
+function toggleDrawer(open){
+  document.getElementById('drawer').classList.toggle('show', open);
+  document.getElementById('drawerBackdrop').classList.toggle('show', open);
+}
+function openAuthModal(mode){
+  document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
+  document.getElementById('registerInfo').style.display = mode === 'register' ? 'block' : 'none';
+  document.getElementById('authModal').classList.add('show');
+}
+function closeAuthModal(){
+  document.getElementById('authModal').classList.remove('show');
+}
+function openV(id){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  if(id === 'v-tree') startBgMusic(); else stopBgMusic();
+  window.scrollTo(0,0);
+}
+function launchGame(id){
+  if(!currentUser){
+    openAuthModal('login');
+    showToast('سجّل الدخول للبدء باللعب');
+    return;
+  }
+  openV(id);
+}
+
+// ========== AUDIO (MP3 HOOKS) ==========
 var soundOn = localStorage.getItem('royalSound') !== 'off';
 var audioCtx = null;
 var sfxFiles = {
-  reel_stop: 'reel_stop.mp3',
-  dollar: 'dollar.mp3',
-  spin_bed: 'spin_bed.mp3',
-  tree_land: 'tree_land.mp3',
-  tree_expand: 'tree_expand.mp3',
-  big_win: 'big_win.mp3'
+  reel_stop:'reel_stop.mp3', dollar:'dollar.mp3', spin_bed:'spin_bed.mp3',
+  tree_land:'tree_land.mp3', tree_expand:'tree_expand.mp3', big_win:'big_win.mp3'
 };
-var sfxBuffers = {};
-var sfxLoading = {};
-var bgSource = null;
-var bgGain = null;
-var bgActive = false;
+var sfxBuffers = {}, sfxLoading = {}, bgSource = null, bgActive = false;
 
 function initAudio(){
   if(!audioCtx){
     var AC = window.AudioContext || window.webkitAudioContext;
     if(AC) audioCtx = new AC();
   }
-  if(audioCtx && audioCtx.state === 'suspended'){
-    audioCtx.resume();
-  }
-  preloadAllSfx();
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
-
 function loadSfxBuffer(name){
   if(sfxBuffers[name] || sfxLoading[name] || !audioCtx) return;
   sfxLoading[name] = true;
-  fetch(sfxFiles[name])
-    .then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return r.arrayBuffer();
-    })
-    .then(function(buf){
-      return audioCtx.decodeAudioData(buf);
-    })
-    .then(function(decoded){
-      sfxBuffers[name] = decoded;
-      sfxLoading[name] = false;
-      var treeView = document.getElementById('v-tree');
-      if(name === 'spin_bed' && soundOn && treeView && treeView.classList.contains('active') && !bgActive){
-        startBgMusic();
-      }
-    })
-    .catch(function(){
-      sfxLoading[name] = false;
-    });
+  fetch(sfxFiles[name]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
+    .then(function(b){return audioCtx.decodeAudioData(b)})
+    .then(function(d){sfxBuffers[name]=d;sfxLoading[name]=false})
+    .catch(function(){sfxLoading[name]=false});
 }
-
-function preloadAllSfx(){
-  Object.keys(sfxFiles).forEach(loadSfxBuffer);
-}
-
 function playBuffer(name, vol){
   if(!soundOn) return;
   initAudio();
   if(!audioCtx) return;
   var buf = sfxBuffers[name];
-  if(!buf){
-    loadSfxBuffer(name);
-    try {
-      var a = new Audio(sfxFiles[name]);
-      a.volume = vol || 0.85;
-      a.play().catch(function(){});
-    } catch(e){}
-    return;
-  }
-  var srcNode = audioCtx.createBufferSource();
-  var gainNode = audioCtx.createGain();
-  srcNode.buffer = buf;
-  gainNode.gain.value = vol || 0.85;
-  srcNode.connect(gainNode);
-  gainNode.connect(audioCtx.destination);
-  srcNode.start(0);
+  if(!buf){loadSfxBuffer(name);return;}
+  var s = audioCtx.createBufferSource(), g = audioCtx.createGain();
+  s.buffer = buf; g.gain.value = vol || 0.85;
+  s.connect(g); g.connect(audioCtx.destination); s.start(0);
 }
-
 function startBgMusic(){
-  if(!soundOn) return;
+  if(!soundOn || bgActive) return;
   initAudio();
-  if(!audioCtx || bgActive) return;
-  var buf = sfxBuffers['spin_bed'];
-  if(!buf){
-    loadSfxBuffer('spin_bed');
-    return;
-  }
+  if(!audioCtx || !sfxBuffers.spin_bed){loadSfxBuffer('spin_bed');return;}
   bgSource = audioCtx.createBufferSource();
-  bgGain = audioCtx.createGain();
-  bgSource.buffer = buf;
-  bgSource.loop = true;
-  bgGain.gain.value = 0.25;
-  bgSource.connect(bgGain);
-  bgGain.connect(audioCtx.destination);
-  bgSource.start(0);
-  bgActive = true;
+  var g = audioCtx.createGain();
+  bgSource.buffer = sfxBuffers.spin_bed; bgSource.loop = true; g.gain.value = 0.25;
+  bgSource.connect(g); g.connect(audioCtx.destination); bgSource.start(0); bgActive = true;
 }
-
 function stopBgMusic(){
-  if(bgSource){
-    try { bgSource.stop(); } catch(e){}
-    bgSource = null;
-  }
+  if(bgSource){try{bgSource.stop()}catch(e){} bgSource = null;}
   bgActive = false;
 }
-
 function toggleSound(){
   soundOn = !soundOn;
   localStorage.setItem('royalSound', soundOn ? 'on' : 'off');
-  var btn = document.getElementById('sndBtn');
-  if(btn) btn.innerText = soundOn ? '🔊' : '🔇';
-  if(soundOn){
-    initAudio();
-    var treeView = document.getElementById('v-tree');
-    if(treeView && treeView.classList.contains('active')) startBgMusic();
-  } else {
-    stopBgMusic();
-  }
+  document.getElementById('sndBtn').innerText = soundOn ? '🔊' : '🔇';
+  if(!soundOn) stopBgMusic();
 }
-
 function sfx(name){
   if(!soundOn) return;
-  initAudio();
-  if(name === 'reel_stop')   return playBuffer('reel_stop', 0.85);
-  if(name === 'dollar')      return playBuffer('dollar', 0.95);
-  if(name === 'tree_land')   return playBuffer('tree_land', 1.0);
-  if(name === 'tree_expand') return playBuffer('tree_expand', 0.95);
-  if(name === 'bigwin')      return playBuffer('big_win', 1.0);
-  if(name === 'win')         return playBuffer('dollar', 0.8);
-  if(name === 'bonus')       return playBuffer('tree_land', 0.9);
-  if(name === 'spin')        return playBuffer('reel_stop', 0.55);
+  if(name==='win'||name==='dollar') return playBuffer('dollar',0.9);
+  if(name==='bigwin') return playBuffer('big_win',1);
+  if(name==='tree_land') return playBuffer('tree_land',1);
+  playBuffer('reel_stop',0.6);
 }
 
-document.addEventListener('DOMContentLoaded', function(){
-  var sb = document.getElementById('sndBtn');
-  if(sb) sb.innerText = soundOn ? '🔊' : '🔇';
-});
-
+// ========== AUTH & REAL-TIME SYNC ==========
 var liveGameCfg = { baseWinRate: 60, betPenalty: 2, volatility: 10 };
-db.ref('gameConfig').on('value', function(snapshot) {
-  var val = snapshot.val();
-  if (val) liveGameCfg = val;
-});
+if(db) db.ref('gameConfig').on('value', function(s){if(s.val()) liveGameCfg = s.val()});
 
 var currentUser = localStorage.getItem('royalActiveUser') || null;
-var pts = 0;
-var betSteps = new Array(3, 6, 10, 15, 30, 60, 100, 150, 200, 300, 500, 600, 800, 900, 1000, 1500, 2000);
-var betIdx = 0;
-var bet = betSteps[betIdx];
+var pts = 0, lastRenderedPts = 0;
+var betSteps = [3,6,10,15,30,60,100,150,200,300,500,600,1000,1500,2000];
+var betIdx = 0, bet = betSteps[0];
+var userPointsRef = null, userExistsRef = null;
 
-function formatBet(val){ return val >= 1000 ? (val / 1000) + 'K' : val; }
-
-var userPointsRef = null;
-var userExistsRef = null;
+function round2(n){return Math.round(n*100)/100}
+function fmt(n){return n >= 1000 ? (n/1000)+'K' : n}
 
 function detachUserListeners(){
-  if(userPointsRef){ userPointsRef.off(); userPointsRef = null; }
-  if(userExistsRef){ userExistsRef.off(); userExistsRef = null; }
+  if(userPointsRef){userPointsRef.off(); userPointsRef=null;}
+  if(userExistsRef){userExistsRef.off(); userExistsRef=null;}
+}
+
+function setLoggedInUI(on){
+  document.getElementById('guestControls').classList.toggle('hide', on);
+  document.getElementById('userControls').classList.toggle('show', on);
+  document.getElementById('sndBtn').innerText = soundOn ? '🔊' : '🔇';
 }
 
 function syncUser(){
-  if(!currentUser) return;
+  if(!currentUser || !db){setLoggedInUI(false); return;}
   detachUserListeners();
   userExistsRef = db.ref('royalUsers/' + currentUser);
   userPointsRef = db.ref('royalUsers/' + currentUser + '/points');
 
-  userExistsRef.once('value').then(function(snapshot){
-    var found = snapshot.val();
-    if(found){
-      pts = round2(Number(found.points) || 0);
-      document.getElementById('authModal').style.display = 'none';
-      document.querySelector('.logo').innerHTML = '👑 ' + currentUser + ' <button onclick="logoutUser()" style="background:#ef4444;color:#fff;border:none;padding:3px 8px;border-radius:8px;font-size:11px;margin-right:6px;cursor:pointer;">خروج</button>';
+  userExistsRef.once('value').then(function(snap){
+    var found = snap.val();
+    if(!found){logoutUser(); return;}
+    pts = round2(Number(found.points) || 0);
+    lastRenderedPts = pts;
+    setLoggedInUI(true);
+    closeAuthModal();
+    upd(false);
+
+    userPointsRef.on('value', function(pSnap){
+      pts = round2(Number(pSnap.val()) || 0);
+      lastRenderedPts = pts;
       upd(false);
-
-      // مزامنة فورية للرصيد (أي سحب أو إضافة من الإدارة يظهر فوراً بدون تحديث الصفحة)
-      userPointsRef.on('value', function(pSnap){
-        var serverPts = round2(Number(pSnap.val()) || 0);
-        pts = serverPts;
-        upd(false);
-        if(pts < bet && !gtBonusRunning){
-          // إبقاء الرهان صالحاً بعد السحب
-          var validIdx = 0;
-          for(var i=0;i<betSteps.length;i++){
-            if(betSteps[i] <= Math.max(3, pts)) validIdx = i;
-          }
-          betIdx = validIdx;
-          bet = betSteps[betIdx];
-          upd(false);
-        }
-      });
-
-      // إذا الإدارة حذفت الحساب، يتم تسجيل الخروج فوراً
-      userExistsRef.on('value', function(uSnap){
-        if(!uSnap.exists()){
-          alert('تم إيقاف أو حذف هذا الحساب من قبل الإدارة.');
-          logoutUser();
-        }
-      });
-    } else {
-      logoutUser();
-    }
-  }).catch(function(err){
-    console.error(err);
-    alert('تعذر الاتصال بقاعدة البيانات، حاول مرة أخرى.');
-  });
+    });
+    userExistsRef.on('value', function(uSnap){
+      if(!uSnap.exists()){
+        showToast('تم إيقاف أو حذف الحساب من الإدارة');
+        logoutUser();
+      }
+    });
+  }).catch(function(){showToast('تعذر الاتصال بقاعدة البيانات')});
 }
 
 function handleLogin(){
   var u = document.getElementById('loginUser').value.trim();
   var p = document.getElementById('loginPass').value.trim();
-  if(!u || !p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
-  if(/[.#$\[\]\/'"\\]/.test(u)) return alert('اسم المستخدم غير صالح.');
+  if(!u || !p) return showToast('أدخل اسم المستخدم وكلمة المرور');
+  if(/[.#$\[\]\/'"\\]/.test(u)) return showToast('اسم المستخدم غير صالح');
+  if(!db) return showToast('قاعدة البيانات غير متاحة حالياً');
 
-  db.ref('royalUsers/' + u).once('value').then(function(snapshot){
-    var userObj = snapshot.val();
-    if(!userObj || String(userObj.password) !== p){
-      return alert('بيانات الدخول غير صحيحة! تأكد من اسم المستخدم وكلمة المرور.');
-    }
+  db.ref('royalUsers/' + u).once('value').then(function(snap){
+    var obj = snap.val();
+    if(!obj || String(obj.password) !== p) return showToast('بيانات الدخول غير صحيحة');
     currentUser = u;
     localStorage.setItem('royalActiveUser', u);
     syncUser();
-  }).catch(function(err){
-    console.error(err);
-    alert('خطأ في الاتصال بالخادم.');
-  });
+  }).catch(function(){showToast('خطأ في الاتصال بالخادم')});
 }
 
 function logoutUser(){
@@ -463,479 +1191,206 @@ function logoutUser(){
   stopBgMusic();
   localStorage.removeItem('royalActiveUser');
   currentUser = null;
-  document.getElementById('authModal').style.display = 'flex';
+  setLoggedInUI(false);
+  openV('v-home');
 }
 
-function updateBonusPrices(){
-  var p1 = document.getElementById('bp1');
-  var p2 = document.getElementById('bp2');
-  var p3 = document.getElementById('bp3');
-  if(p1) p1.innerText = (bet * 50) + ' 🪙';
-  if(p2) p2.innerText = (bet * 150) + ' 🪙';
-  if(p3) p3.innerText = (bet * 350) + ' 🪙';
-}
-
-function round2(n){ return Math.round(n * 100) / 100; }
-
-var lastRenderedPts = 0;
-
-function upd(saveToDb){
+function upd(save){
   pts = round2(pts);
-  document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'').replace(/(\.[0-9])0$/,'$1');
-  var els = document.querySelectorAll('.bTxt');
-  for(var i=0;i<els.length;i++) els[i].innerText = formatBet(bet);
-  updateBonusPrices();
-  if(saveToDb !== false && currentUser && userPointsRef){
+  document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'');
+  document.querySelectorAll('.bTxt').forEach(function(e){e.innerText = fmt(bet)});
+  document.getElementById('bp1').innerText = (bet*50) + ' 🪙';
+  document.getElementById('bp2').innerText = (bet*150) + ' 🪙';
+  document.getElementById('bp3').innerText = (bet*350) + ' 🪙';
+  if(save !== false && currentUser && userPointsRef){
     var delta = round2(pts - lastRenderedPts);
     if(delta !== 0){
       userPointsRef.transaction(function(curr){
-        var curVal = round2(Number(curr) || 0);
-        return round2(Math.max(0, curVal + delta));
+        return round2(Math.max(0, (Number(curr)||0) + delta));
       });
     }
   }
   lastRenderedPts = pts;
 }
 
-syncUser();
-upd(false);
-
-function freePts(){ pts += 500; upd(); }
-
 function setBet(dir){
-  var step = dir > 0 ? 1 : -1;
-  var nextIdx = betIdx + step;
-  if(nextIdx >= 0 && nextIdx < betSteps.length){
-    if(betSteps[nextIdx] <= Math.max(3, pts) || step < 0){
-      betIdx = nextIdx; bet = betSteps[betIdx]; sfx('click'); upd(false);
+  var next = betIdx + (dir > 0 ? 1 : -1);
+  if(next >= 0 && next < betSteps.length){
+    if(betSteps[next] <= Math.max(3, pts) || dir < 0){
+      betIdx = next; bet = betSteps[betIdx]; upd(false);
     }
   }
 }
-
-function openV(id){
-  var vs = document.querySelectorAll('.view');
-  for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
-  document.getElementById(id).classList.add('active'); sfx('click');
-  if(id === 'v-tree') startBgMusic(); else stopBgMusic();
+function quickBet(val, el){
+  bet = val;
+  document.querySelectorAll('.gt-chip').forEach(function(c){c.classList.remove('active')});
+  if(el) el.classList.add('active');
+  upd(false);
 }
-
 function algoWin(){
   var ch = liveGameCfg.baseWinRate - ((bet/100)*liveGameCfg.betPenalty) + ((Math.random()*2-1)*liveGameCfg.volatility);
   return (Math.random()*100) <= Math.max(10, Math.min(88, ch));
 }
 
+// ========== GAME 1: CRASH ==========
 var cRun=false, cInt, cMult=1, cTarget=1;
 var cvs=document.getElementById('cCanvas'), ctx=cvs.getContext('2d');
 function drawC(m, boom){
   ctx.clearRect(0,0,400,200);
-  ctx.strokeStyle='#1e1b4b'; ctx.lineWidth=1;
+  ctx.strokeStyle='#11294a'; ctx.lineWidth=1;
   for(var i=0;i<400;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,200);ctx.stroke();}
-  var prog = Math.min(1, (m-1)/4);
-  var x = 30 + prog*320, y = 170 - Math.pow(prog,1.3)*130;
+  var prog = Math.min(1,(m-1)/4);
+  var x = 30+prog*320, y = 170-Math.pow(prog,1.3)*130;
   ctx.beginPath(); ctx.moveTo(30,170); ctx.quadraticCurveTo(x/2,170,x,y);
   ctx.strokeStyle = boom ? '#ef4444' : '#38bdf8'; ctx.lineWidth=4; ctx.stroke();
   ctx.font='28px Arial'; ctx.fillText(boom?'💥':'🚀', x-14, y+10);
-  ctx.fillStyle = boom ? '#ef4444' : '#fbbf24'; ctx.font='900 36px system-ui';
+  ctx.fillStyle = boom ? '#ef4444' : '#facc15'; ctx.font='900 34px system-ui';
   ctx.fillText(m.toFixed(2)+'x', 140, 60);
 }
 drawC(1,false);
-
 function runCrash(){
   var btn=document.getElementById('cBtn'), st=document.getElementById('cStat');
   if(!cRun){
-    if(pts<bet) return alert('الرصيد غير كافٍ');
-    pts-=bet; upd(); sfx('bonus'); cRun=true; cMult=1;
-    cTarget = algoWin() ? (1.4 + Math.random()*4.5) : (1.02 + Math.random()*0.35);
-    btn.innerText='سحب الأرباح 💰'; btn.style.background='var(--gold)';
+    if(pts<bet) return showToast('الرصيد غير كافٍ');
+    pts-=bet; upd(); cRun=true; cMult=1;
+    cTarget = algoWin() ? (1.4+Math.random()*4.2) : (1.03+Math.random()*0.35);
+    btn.innerText='سحب الأرباح 💰'; btn.style.background='#facc15';
     st.innerText='الطيارة ترتفع...'; st.style.color='#38bdf8';
     cInt=setInterval(function(){
-      cMult += 0.04 + (cMult*0.01);
+      cMult+=0.04+(cMult*0.01);
       if(cMult>=cTarget){
         clearInterval(cInt); cRun=false; drawC(cTarget,true);
-        sfx('loss'); st.innerText='انفجرت الطيارة عند '+cTarget.toFixed(2)+'x'; st.style.color='var(--loss)';
-        btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
+        st.innerText='انفجرت عند '+cTarget.toFixed(2)+'x'; st.style.color='#ef4444';
+        btn.innerText='إقلاع 🚀'; btn.style.background='#22c55e';
       } else drawC(cMult,false);
     },70);
   } else {
     clearInterval(cInt); cRun=false;
-    var win=Math.floor(bet*cMult); pts+=win; upd();
-    sfx('win'); st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='var(--win)';
-    btn.innerText='إقلاع 🚀'; btn.style.background='var(--win)';
+    var win=Math.floor(bet*cMult); pts+=win; upd(); sfx('win');
+    st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='#22c55e';
+    btn.innerText='إقلاع 🚀'; btn.style.background='#22c55e';
   }
 }
 
-function quickBet(val, el) {
-  bet = val;
-  var txts = document.querySelectorAll('.bTxt');
-  for(var i=0; i<txts.length; i++) txts[i].innerText = bet;
-  updateBonusPrices();
-  sfx('click');
-  var chips = document.querySelectorAll('.gt-chip');
-  for(var i=0; i<chips.length; i++) chips[i].classList.remove('active');
-  if(el) el.classList.add('active');
-}
-
-// ⚠️ تأكد من تغيير أسماء الصور العشرة هنا لتطابق الأسماء الموجودة في مستودعك بالضبط:
-var imgTree   = 'wild.pg.jpg';
-var imgSeven  = '7.png.jpg';
-var imgGrape  = 'grape.png.jpg';
-var imgBell   = 'bell.png.jpg';
-var imgCherry = 'cherry.png.jpg';
-var imgOrange = 'orange.pg.jpg';
-var imgLemon  = 'lemon.pg.jpg';
-var imgPlum   = 'plum.png.jpg';
-var imgDollar = 'dollar.png.jpg';
-var imgStar   = 'star.png.jpg';
-
-function makeImg(src) {
-  return '<img src="' + src + '" style="width:48px; height:48px; object-fit:contain; display:block; margin:auto;">';
-}
-
-var tSyms = new Array(
-  {i: makeImg(imgTree),   name:'WILD',   pay:new Array(0,0,0,0,0)},
-  {i: makeImg(imgSeven),  name:'7',      pay:new Array(0, 0.5, 2.5, 12.5, 250)},
-  {i: makeImg(imgGrape),  name:'GRAPE',  pay:new Array(0, 0, 2, 6, 35)},
-  {i: makeImg(imgBell),   name:'BELL',   pay:new Array(0, 0, 2, 6, 35)},
-  {i: makeImg(imgCherry), name:'CHERRY', pay:new Array(0, 0, 0.5, 1.5, 7.5)},
-  {i: makeImg(imgOrange), name:'ORANGE', pay:new Array(0, 0, 0.5, 1.5, 7.5)},
-  {i: makeImg(imgLemon),  name:'LEMON',  pay:new Array(0, 0, 0.5, 1.5, 7.5)},
-  {i: makeImg(imgPlum),   name:'PLUM',   pay:new Array(0, 0, 0.5, 1.5, 7.5)},
-  {i: makeImg(imgDollar), name:'DOLLAR', pay:new Array(0, 0, 2.5, 10, 50)},
-  {i: makeImg(imgStar),   name:'STAR',   pay:new Array(0, 0, 10, 10, 10)}
-);
-var tLines = new Array(
-  new Array(5,6,7,8,9), new Array(0,1,2,3,4), new Array(10,11,12,13,14),
-  new Array(0,6,12,8,4), new Array(10,6,2,8,14), new Array(0,1,7,13,14),
-  new Array(10,11,7,3,4), new Array(5,1,2,3,9), new Array(5,11,12,13,9), new Array(0,6,7,8,4)
-);
-var tGrid = document.getElementById('tGrid');
-tGrid.innerHTML = '';
-for(var i=0;i<15;i++){
-  var d = document.createElement('div'); d.className='s-cell'; d.id='tc'+i;
-  d.innerHTML = tSyms[1 + (i%7)].i; tGrid.appendChild(d);
-}
-function pickTreeSymbol(){
-  var roll = Math.random();
-  if(roll < 0.04) return 1;      // 7 نادر جداً
-  if(roll < 0.24) return 2 + Math.floor(Math.random()*2); // عنب / جرس
-  return 4 + Math.floor(Math.random()*4);                 // فواكه شائعة
-}
-
-function pickWildMult(mode){
-  var roll = Math.random();
-  if(mode === 1){
-    // بونص 1 شجرة: فرص الـ x العالي أعلى
-    if(roll < 0.45) return 2;
-    if(roll < 0.80) return 3;
-    if(roll < 0.95) return 5;
-    return 10;
-  } else if(mode === 2){
-    // بونص شجرتين: فرص الـ x العالي أقل
-    if(roll < 0.75) return 2;
-    if(roll < 0.93) return 3;
-    if(roll < 0.98) return 5;
-    return 10;
-  } else if(mode === 3){
-    // بونص 3 شجرات: فرص الـ x العالي الأقل
-    if(roll < 0.88) return 2;
-    if(roll < 0.97) return 3;
-    if(roll < 0.995) return 5;
-    return 10;
+// ========== GAME 2: GOLDEN TREE ==========
+var tSyms = ['🌳','💰','👑','💎','🍀','🔔','🪙'];
+function buildTreeGrid(arr){
+  var g = document.getElementById('tGrid');
+  g.innerHTML = '';
+  for(var i=0;i<15;i++){
+    var d = document.createElement('div');
+    d.className = 's-cell';
+    d.innerText = arr ? arr[i] : tSyms[Math.floor(Math.random()*tSyms.length)];
+    g.appendChild(d);
   }
-  // اللعب العادي
-  if(roll < 0.75) return 2;
-  if(roll < 0.93) return 3;
-  if(roll < 0.98) return 5;
-  return 10;
 }
-
-var gtBonusRunning = false;
-var gtFreeSpinsLeft = 0;
-var gtBonusMode = 0;
-var gtBonusTotalWin = 0;
-var gtBonusTotalSpins = 5;
-
-function getBonusCost(mode){
-  if(mode === 1) return bet * 50;   // رهان 3 = 150
-  if(mode === 2) return bet * 150;  // رهان 3 = 450
-  return bet * 350;                 // رهان 3 = 1050
+buildTreeGrid();
+function spinTree(bonusTrees){
+  if(pts<bet && !bonusTrees) return showToast('الرصيد غير كافٍ');
+  if(!bonusTrees){pts-=bet; upd();}
+  var btn=document.getElementById('tBtn'), st=document.getElementById('tStat');
+  btn.disabled=true; st.innerText='جاري التدوير...';
+  setTimeout(function(){
+    var arr=[];
+    for(var i=0;i<15;i++) arr.push(tSyms[Math.floor(Math.random()*tSyms.length)]);
+    if(bonusTrees){
+      var spots=[2,7,12].slice(0,bonusTrees);
+      spots.forEach(function(s){arr[s]='🌳'});
+    }
+    buildTreeGrid(arr);
+    var win = algoWin() || bonusTrees;
+    if(win){
+      var mult = bonusTrees ? (bonusTrees*12 + Math.floor(Math.random()*25)) : (1.5+Math.random()*4);
+      var amt = Math.round(bet*mult);
+      pts+=amt; upd(); sfx(bonusTrees?'bigwin':'win');
+      st.innerText='🎉 ربح: '+amt+' نقطة!';
+      var cells=document.querySelectorAll('#tGrid .s-cell');
+      [1,2,3,6,7,8].forEach(function(idx){if(cells[idx])cells[idx].classList.add('win')});
+    } else {
+      st.innerText='حظاً أوفر في الدوران القادم';
+    }
+    btn.disabled=false;
+  }, 420);
 }
-
-function buyTreeBonus(mode){
-  if(gtBonusRunning) return;
-  var cost = getBonusCost(mode);
-  var label = mode === 1 ? 'شجرة واحدة (1 Wild)' : (mode === 2 ? 'شجرتين (2 Wild)' : '3 شجرات (3 Wild)');
-  if(pts < cost) return alert('رصيدك غير كافٍ! تحتاج إلى ' + cost + ' نقطة لشراء ' + label);
-  if(!confirm('تأكيد شراء علاوة ' + label + '\nالسعر: ' + cost + ' 🪙\nعدد الجولات: ' + gtBonusTotalSpins + ' سبينات حرة\nهل تريد المتابعة؟')) return;
+function buyTreeBonus(trees){
+  var cost = bet * (trees===1?50:trees===2?150:350);
+  if(pts<cost) return showToast('رصيدك غير كافٍ لشراء المكافأة');
+  pts-=cost; upd();
   document.getElementById('gtBonusMenu').classList.remove('show');
-  pts -= cost; upd();
-  gtBonusRunning = true;
-  gtBonusMode = mode;
-  gtFreeSpinsLeft = gtBonusTotalSpins;
-  gtBonusTotalWin = 0;
-  sfx('bonus');
-  runNextBonusSpin();
+  sfx('tree_land');
+  spinTree(trees);
 }
 
-function runNextBonusSpin(){
-  var st = document.getElementById('tStat');
-  if(gtFreeSpinsLeft <= 0){
-    gtBonusRunning = false;
-    gtBonusMode = 0;
-    document.getElementById('tBtn').disabled = false;
-    if(gtBonusTotalWin > 0) sfx('bigwin');
-    st.innerText = '🏆 انتهت السبينات الحرة! إجمالي الربح: ' + gtBonusTotalWin + ' 🪙';
-    st.style.color = gtBonusTotalWin > 0 ? '#10b981' : '#fbbf24';
-    return;
+// ========== GAME 3: MINES ==========
+var mActive=false, mBombs=[], mFound=0;
+function buildMineGrid(){
+  var g=document.getElementById('mGrid'); g.innerHTML='';
+  for(var i=0;i<25;i++){
+    var t=document.createElement('button');
+    t.className='m-tile'; t.innerText='❓';
+    t.onclick=(function(idx,el){return function(){clickMine(idx,el)}})(i,t);
+    g.appendChild(t);
   }
-  var spinNum = gtBonusTotalSpins - gtFreeSpinsLeft + 1;
-  gtFreeSpinsLeft--;
-  st.innerText = '🎁 سبين حر ' + spinNum + '/' + gtBonusTotalSpins + ' — جاري التدوير...';
-  st.style.color = '#fde047';
-  spinTree(gtBonusMode, true);
 }
-
-function spinTree(bonusMode, isFreeSpin){
-  var mode = bonusMode || 0;
-  if(!isFreeSpin){
-    if(gtBonusRunning) return;
-    if(pts < bet) return alert('رصيدك غير كافٍ! تحتاج إلى ' + bet + ' نقطة');
-    pts -= bet; upd();
-  }
-  var btn = document.getElementById('tBtn'), st = document.getElementById('tStat');
-  btn.disabled = true;
-  sfx('spin');
-  if(!isFreeSpin){
-    st.innerText = '🌳 جاري تدوير البكرات...';
-    st.style.color = '#fbbf24';
-  }
-  var cells = document.querySelectorAll('#tGrid .s-cell');
-  for(var c=0;c<cells.length;c++){ cells[c].classList.remove('win'); cells[c].style.background = ''; }
-  var forceWin = isFreeSpin ? (Math.random() < 0.72) : algoWin();
-  var board = new Array(15);
-  for(var i=0;i<15;i++){
-    var r = pickTreeSymbol();
-    if(Math.random() < 0.06) r = 8; // دولار (Scatter) نادر
-    board[i] = tSyms[r];
-  }
-  if(Math.random() < 0.15) board[0] = tSyms[9];
-  if(Math.random() < 0.15) board[2] = tSyms[9];
-  if(Math.random() < 0.15) board[4] = tSyms[9];
-
-  // تثبيت خطوط الربح من اليسار لليمين فقط (أول عمود index 0)
-  if(forceWin){
-    var ln = tLines[Math.floor(Math.random()*tLines.length)];
-    var sym = tSyms[pickTreeSymbol()];
-    var cnt = (sym.name === '7') ? 3 : (Math.random() > 0.75 ? 4 : 3);
-    for(var j=0;j<cnt;j++) board[ln[j]] = sym;
-  } else {
-    board[0]=tSyms[4]; board[1]=tSyms[2]; board[2]=tSyms[5];
-    board[5]=tSyms[3]; board[6]=tSyms[6]; board[7]=tSyms[7];
-    board[10]=tSyms[5]; board[11]=tSyms[4]; board[12]=tSyms[2];
-  }
-
-  // خوارزمية البونص: عدد شجرات مطابق تماماً لنوع البونص (1 أو 2 أو 3 فقط) وبعمود منفصل لكل شجرة
-  var wildCols = [];
-  if(isFreeSpin){
-    var availableCols = [0,1,2,3,4];
-    var guaranteed = mode === 3 ? 3 : (mode === 2 ? 2 : 1);
-    for(var g=0; g<guaranteed; g++){
-      var pickIdx = Math.floor(Math.random()*availableCols.length);
-      var colPicked = availableCols.splice(pickIdx, 1)[0];
-      wildCols.push(colPicked);
-    }
-    for(var w=0; w<wildCols.length; w++){
-      var wRow = Math.floor(Math.random()*3);
-      board[wRow*5 + wildCols[w]] = tSyms[0];
-    }
-  }
-
-  var step = 0, anim = setInterval(function(){
-    step++;
-    for(var col=0;col<5;col++){
-      var colHasWild = false, colHasDollar = false;
-      for(var row=0;row<3;row++){
-        var idx = row*5 + col;
-        var el = document.getElementById('tc'+idx);
-        el.innerHTML = step < (col+1)*3 ? tSyms[pickTreeSymbol()].i : board[idx].i;
-        if(board[idx].name === 'WILD') colHasWild = true;
-        if(board[idx].name === 'DOLLAR') colHasDollar = true;
-      }
-      if(step === (col+1)*3){
-        if(colHasWild) sfx('tree_land');
-        else if(colHasDollar) sfx('dollar');
-        else sfx('reel_stop');
-      }
-    }
-    if(step >= 16){
-      clearInterval(anim);
-      var roundWin = evaluateTree(board, isFreeSpin, mode);
-      if(isFreeSpin){
-        gtBonusTotalWin = round2(gtBonusTotalWin + roundWin);
-        setTimeout(runNextBonusSpin, 950);
-      } else {
-        btn.disabled = false;
-      }
-    }
-  },65);
-}
-
-function evaluateTree(board, isFreeSpin, mode){
-  var st = document.getElementById('tStat');
-  var colMults = new Array(1,1,1,1,1);
-  for(var col=0;col<5;col++){
-    var wildRow = -1;
-    for(var r=0;r<3;r++){
-      if(board[r*5 + col].name === 'WILD'){
-        if(wildRow === -1) wildRow = r;
-        else board[r*5 + col] = tSyms[4 + Math.floor(Math.random()*4)]; // منع تكرار شجرتين فوق بعض
-      }
-    }
-    if(wildRow !== -1){
-      sfx('tree_expand');
-      var m = pickWildMult(isFreeSpin ? mode : 0);
-      colMults[col] = m;
-      var wIdx = wildRow*5 + col;
-      var wEl = document.getElementById('tc'+wIdx);
-      wEl.innerHTML = '<div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;">' + tSyms[0].i + '<span style="position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1;background:rgba(0,0,0,0.75);padding:2px 5px;border-radius:6px;color:#fbbf24;font-weight:900;border:1px solid #fbbf24;">x'+m+'</span></div>';
-      wEl.style.background = 'linear-gradient(180deg, rgba(251,191,36,0.35), rgba(16,185,129,0.2))';
-    }
-  }
-  var totalWin = 0, winLines = 0, scatterWins = 0;
-  var dollarIdxs = [], starIdxs = [];
-  // Scatter symbols pay anywhere (DOLLAR any reel, STAR reels 1/3/5)
-  for(var i=0;i<15;i++){
-    if(board[i].name==='DOLLAR') dollarIdxs.push(i);
-    if(board[i].name==='STAR' && (i%5===0 || i%5===2 || i%5===4)) starIdxs.push(i);
-  }
-  if(dollarIdxs.length >= 3){
-    scatterWins++;
-    totalWin = round2(totalWin + bet * tSyms[8].pay[Math.min(4, dollarIdxs.length-1)]);
-    for(var di=0; di<dollarIdxs.length; di++) document.getElementById('tc'+dollarIdxs[di]).classList.add('win');
-  }
-  if(starIdxs.length >= 3){
-    scatterWins++;
-    totalWin = round2(totalWin + bet * 10);
-    for(var si=0; si<starIdxs.length; si++) document.getElementById('tc'+starIdxs[si]).classList.add('win');
-  }
-
-  // Paylines strictly LEFT -> RIGHT (k = 0 -> 4)
-  for(var l=0;l<tLines.length;l++){
-    var line = tLines[l];
-    var firstSym = board[line[0]];
-    if(firstSym.name === 'DOLLAR' || firstSym.name === 'STAR') continue;
-    var target = (firstSym.name === 'WILD') ? null : firstSym;
-    if(!target){
-      for(var k=1;k<5;k++){
-        var s = board[line[k]];
-        if(s.name !== 'WILD' && s.name !== 'DOLLAR' && s.name !== 'STAR'){
-          target = s; break;
-        }
-      }
-    }
-    if(!target) continue;
-    var match = 0, wildSum = 0;
-    for(var k=0;k<5;k++){
-      var cellSym = board[line[k]];
-      if(cellSym.name === target.name || cellSym.name === 'WILD'){
-        match++;
-        if(cellSym.name === 'WILD') wildSum += colMults[line[k]%5];
-      } else break;
-    }
-    var lineWildMult = wildSum > 0 ? wildSum : 1;
-    var basePay = target.pay[match-1];
-    if(basePay > 0){
-      winLines++;
-      totalWin = round2(totalWin + bet * basePay * lineWildMult);
-      for(var m=0;m<match;m++) document.getElementById('tc'+line[m]).classList.add('win');
-    }
-  }
-  if(totalWin > 0){
-    pts = round2(pts + totalWin); upd();
-    sfx(totalWin >= bet * 5 ? 'bigwin' : 'win');
-    var winDesc = '';
-    if(winLines > 0 && scatterWins > 0) winDesc = 'فوز بـ ' + winLines + ' خطوط + Scatter!';
-    else if(scatterWins > 0) winDesc = 'فوز Scatter!';
-    else winDesc = 'فوز بـ ' + winLines + ' خطوط!';
-    st.innerText = (isFreeSpin ? '🎁 ' : '🎉 ') + winDesc + ' ربحت ' + totalWin + ' نقطة';
-    st.style.color = '#10b981';
-  } else {
-    sfx('loss');
-    st.innerText = isFreeSpin ? 'لا يوجد فوز بهذا السبين الحر' : 'حظ أوفر في الدورة القادمة';
-    st.style.color = '#ef4444';
-  }
-  return totalWin;
-}
-
-var mActive=false, mMult=1, mGrid=document.getElementById('mGrid');
-mGrid.innerHTML='';
-for(var i=0;i<25;i++){
-  var t=document.createElement('div'); t.className='m-tile'; t.innerText='❓'; mGrid.appendChild(t);
-}
+buildMineGrid();
 function startMine(){
   var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
   if(!mActive){
-    if(pts<bet) return alert('الرصيد غير كافٍ');
-    pts-=bet; upd(); sfx('click'); mActive=true; mMult=1;
-    btn.innerText='سحب ('+formatBet(bet)+' 🪙)'; btn.style.background='var(--win)'; btn.style.color='#000';
-    st.innerText='اختر مربعاً لكشف الجوهرة'; st.style.color='#fff';
-    mGrid.innerHTML='';
-    for(var i=0;i<25;i++){
-      var d=document.createElement('div'); d.className='m-tile'; d.innerText='❓';
-      d.onclick=function(){clickMine(this);}; mGrid.appendChild(d);
-    }
+    if(pts<bet) return showToast('الرصيد غير كافٍ');
+    pts-=bet; upd(); mActive=true; mFound=0; mBombs=[];
+    while(mBombs.length<5){var r=Math.floor(Math.random()*25); if(mBombs.indexOf(r)===-1)mBombs.push(r);}
+    buildMineGrid();
+    btn.innerText='سحب الأرباح 💰'; btn.style.background='#facc15';
+    st.innerText='اختر الجواهر وتجنب القنابل'; st.style.color='#38bdf8';
   } else {
-    mActive=false; var win=Math.floor(bet*mMult); pts+=win; upd();
-    sfx('win'); st.innerText='💰 سحبت '+win+' نقطة بنجاح!'; st.style.color='var(--win)';
-    btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
+    var win=Math.round(bet*(1+mFound*0.35));
+    pts+=win; upd(); sfx('win'); mActive=false;
+    btn.innerText='ابدأ الجولة 💣'; btn.style.background='#38bdf8';
+    st.innerText='سحبت '+win+' نقطة!'; st.style.color='#22c55e';
   }
 }
-function clickMine(el){
-  if(!mActive || el.dataset.open) return;
-  el.dataset.open=1;
-  var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
-  if(algoWin()){
-    sfx('gem'); el.innerText='💎'; el.classList.add('gem'); mMult += 0.35;
-    btn.innerText='سحب ('+Math.floor(bet*mMult)+' 🪙)';
-    st.innerText='جوهرة! المضاعف الحالي '+mMult.toFixed(2)+'x'; st.style.color='var(--win)';
+function clickMine(idx, el){
+  if(!mActive || el.classList.contains('gem')) return;
+  if(mBombs.indexOf(idx)!==-1){
+    el.classList.add('bomb'); el.innerText='💥'; mActive=false;
+    document.getElementById('mBtn').innerText='ابدأ الجولة 💣';
+    document.getElementById('mBtn').style.background='#38bdf8';
+    document.getElementById('mStat').innerText='انفجرت قنبلة! خسرت الرهان';
+    document.getElementById('mStat').style.color='#ef4444';
   } else {
-    sfx('loss'); el.innerText='💥'; el.classList.add('bomb'); mActive=false;
-    st.innerText='💣 انفجرت القنبلة! خسرت الرهان'; st.style.color='var(--loss)';
-    btn.innerText='ابدأ الجولة 💣'; btn.style.background='var(--neon)'; btn.style.color='#fff';
+    el.classList.add('gem'); el.innerText='💎'; mFound++; sfx('win');
+    document.getElementById('mStat').innerText='جواهر: '+mFound+' (المضاعف '+(1+mFound*0.35).toFixed(2)+'x)';
   }
 }
 
-var zSyms=new Array('⚡','👑','🦅','🏛️','💍');
-var zGrid=document.getElementById('zGrid');
-zGrid.innerHTML='';
-for(var i=0;i<15;i++){
-  var z=document.createElement('div'); z.className='s-cell'; z.id='zc'+i; z.innerText=zSyms[i%5]; zGrid.appendChild(z);
+// ========== GAME 4: ZEUS ==========
+var zSyms=['⚡','👑','🏛️','💎','🛡️','🔥'];
+function buildZeus(){
+  var g=document.getElementById('zGrid'); g.innerHTML='';
+  for(var i=0;i<15;i++){
+    var d=document.createElement('div'); d.className='s-cell';
+    d.innerText=zSyms[Math.floor(Math.random()*zSyms.length)]; g.appendChild(d);
+  }
 }
+buildZeus();
 function spinZeus(){
-  if(pts<bet) return alert('الرصيد غير كافٍ');
+  if(pts<bet) return showToast('الرصيد غير كافٍ');
   pts-=bet; upd();
-  var btn=document.getElementById('zBtn'), st=document.getElementById('zStat'), box=document.getElementById('zBox');
-  btn.disabled=true; sfx('spin'); st.innerText='زيوس يجمع الطاقة...';
-  var cells=document.querySelectorAll('#zGrid .s-cell');
-  for(var c=0;c<cells.length;c++) cells[c].classList.remove('win');
-  var k=0, anim=setInterval(function(){
-    for(var i=0;i<15;i++) document.getElementById('zc'+i).innerText=zSyms[Math.floor(Math.random()*5)];
-    if(++k>12){
-      clearInterval(anim); btn.disabled=false;
-      if(algoWin()){
-        box.classList.add('shake'); setTimeout(function(){box.classList.remove('shake');},300);
-        var idxs=new Array(1,6,8,13);
-        for(var j=0;j<idxs.length;j++){ var e=document.getElementById('zc'+idxs[j]); e.innerText='⚡'; e.classList.add('win'); }
-        var mults=new Array(2,3,5);
-        var mult = mults[Math.floor(Math.random()*3)];
-        var win = bet * mult; pts += win; upd();
-        sfx('zap'); st.innerText='⚡ صاعقة زيوس ('+mult+'x)! ربحت '+win+' نقطة'; st.style.color='#38bdf8';
-      } else {
-        sfx('loss'); st.innerText='لم تكتمل الصواعق، حاول مجدداً'; st.style.color='var(--loss)';
-      }
+  var st=document.getElementById('zStat'); st.innerText='جاري إطلاق البرق...';
+  setTimeout(function(){
+    buildZeus();
+    if(algoWin()){
+      var win=Math.round(bet*(1.8+Math.random()*5)); pts+=win; upd(); sfx('win');
+      st.innerText='⚡ صاعقة رابحة: '+win+' نقطة!'; st.style.color='#22c55e';
+    } else {
+      st.innerText='حاول مرة أخرى'; st.style.color='#cbd5e1';
     }
-  },70);
+  },360);
 }
+
+// INIT
+renderGames();
+syncUser();
 </script>
 </body>
 </html>
