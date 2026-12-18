@@ -1945,37 +1945,45 @@ function quickBet(val, el){
   upd(false);
 }
 var playerSpinCounter = 0;
-var pendingRescueBonus = 0;
 
-function shouldPlayerWin(bet) {
-  var currentBal = (typeof userPoints !== 'undefined') ? Number(userPoints) : (Number(localStorage.getItem('points')) || 0);
-  var balanceAfterBet = currentBal - bet;
+function algoWin() {
+  var currentBal = Number(pts) || 0;
 
-  // 1. ميزة تعويض الرصيد المنخفض (Rescue)
-  if (liveGameCfg.rescueEnabled && balanceAfterBet <= Number(liveGameCfg.rescueTriggerBalance)) {
+  // 1. ميزة تعويض الرصيد المنخفض تلقائياً (Rescue)
+  if (liveGameCfg.rescueEnabled && currentBal <= Number(liveGameCfg.rescueTriggerBalance)) {
     var target = Number(liveGameCfg.rescueTargetBalance) || 500;
-    pendingRescueBonus = Math.max(0, target - balanceAfterBet);
+    var bonus = Math.max(0, target - currentBal);
     playerSpinCounter = 0;
+
+    // إعادة الرصيد تلقائياً للهدف بعد انتهاء جولة اللعب
+    if (bonus > 0) {
+      setTimeout(function() {
+        if (Number(pts) < target) {
+          pts = target;
+          if (typeof upd === 'function') upd();
+        }
+      }, 1600);
+    }
     return true;
   }
-
-  pendingRescueBonus = 0;
 
   // 2. ميزة الربح الحصري عند السبين رقم N (خسارة من 1 إلى N-1)
   if (liveGameCfg.guaranteedWinEnabled) {
     playerSpinCounter++;
     var targetSpin = Math.max(1, Number(liveGameCfg.guaranteedWinEvery) || 5);
+
     if (playerSpinCounter >= targetSpin) {
-      playerSpinCounter = 0;
-      return true;
+      playerSpinCounter = 0; // إعادة تصفير العداد للدورة القادمة
+      return true;           // السبين رقم N = ربح مؤكد
     }
-    return false;
+    return false;            // السبينات قبله = خسارة مؤكدة
   }
 
-  // 3. النسبة العشوائية العادية
+  // 3. النسبة العشوائية العادية في حال إيقاف الميزات أعلاه
   var ch = (liveGameCfg.baseWinRate || 60) - ((bet / 100) * (liveGameCfg.betPenalty || 2)) + ((Math.random() * 2 - 1) * (liveGameCfg.volatility || 10));
   return (Math.random() * 100) <= Math.max(10, Math.min(88, ch));
 }
+
 
 
 // ========== GAME 1: CRASH ==========
