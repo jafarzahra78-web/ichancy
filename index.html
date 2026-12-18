@@ -363,22 +363,17 @@ a{color:inherit;text-decoration:none}
   transition:transform .16s;
 }
 .game-card:active{transform:scale(.965)}
-.card-bg{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:10px;text-align:center;
-}
-.card-bg img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.9;
+.game-card img.card-real-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  padding:8px 8px 28px;z-index:1;
 }
 .card-scrim{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(4,10,20,.28) 0%,rgba(4,10,20,.12) 45%,rgba(4,10,20,.82) 100%);
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,rgba(4,10,20,.25) 0%,rgba(4,10,20,.08) 45%,rgba(4,10,20,.82) 100%);
 }
 .badge-live{
-  position:absolute;top:8px;right:8px;z-index:3;
-  background:rgba(5,12,24,.72);
+  position:absolute;top:8px;right:8px;z-index:4;
+  background:rgba(5,12,24,.75);
   backdrop-filter:blur(4px);
   border-radius:999px;
   padding:3px 8px;
@@ -391,25 +386,25 @@ a{color:inherit;text-decoration:none}
   background:var(--green);box-shadow:0 0 6px var(--green);
 }
 .badge-excl{
-  position:absolute;top:8px;left:8px;z-index:3;
+  position:absolute;top:8px;left:8px;z-index:4;
   background:var(--coral);color:#fff;
   font-size:11px;font-weight:800;
   padding:3px 10px;border-radius:999px;
 }
 .badge-prov{
-  position:absolute;top:8px;left:8px;z-index:3;
+  position:absolute;top:8px;left:8px;z-index:4;
   font-size:11px;font-weight:900;color:#fff;
   text-shadow:0 1px 4px #000;
   direction:ltr;text-align:left;line-height:.95;
 }
 .badge-prov small{display:block;font-size:6.5px;letter-spacing:1.4px;opacity:.85}
 .badge-mult{
-  position:absolute;top:24px;right:8px;z-index:2;
-  color:var(--gold);font-size:12px;font-weight:900;
+  position:absolute;top:28px;right:8px;z-index:3;
+  color:var(--gold);font-size:11px;font-weight:900;
   text-shadow:0 2px 6px #000;direction:ltr;
 }
 .card-title-wrap{
-  position:absolute;left:0;right:0;bottom:8px;z-index:3;
+  position:absolute;left:0;right:0;bottom:8px;z-index:4;
   padding:0 8px;text-align:center;
 }
 .card-title{
@@ -426,54 +421,42 @@ a{color:inherit;text-decoration:none}
   padding:1px 7px;border-radius:6px;
 }
 
-/* Specific Card Art Themes */
 .art-tree{
-  background:
-    radial-gradient(circle at 50% 42%,rgba(250,204,21,.55),rgba(126,34,206,.65) 48%,#1a0633 100%);
+  background:radial-gradient(circle at 50% 42%,rgba(250,204,21,.55),rgba(126,34,206,.75) 48%,#1a0633 100%);
 }
 .art-tree-banner{
-  position:absolute;left:6px;right:6px;bottom:6px;z-index:3;
+  position:absolute;left:6px;right:6px;bottom:6px;z-index:4;
   background:linear-gradient(180deg,#5b21b6,#2e1065);
   border:1.5px solid #facc15;border-radius:7px;
   padding:2px 4px;text-align:center;
   box-shadow:0 4px 10px rgba(0,0,0,.6);
 }
 .art-tree-banner span{
-  display:block;font-size:8px;font-weight:900;color:#e9d5ff;letter-spacing:.5px;margin-top:-12px;margin-bottom:1px;
+  display:block;font-size:8px;font-weight:900;color:#e9d5ff;letter-spacing:.5px;margin-top:-11px;margin-bottom:1px;
   text-shadow:0 1px 4px #000;
 }
 .art-tree-banner b{
   font-size:12.5px;font-weight:900;color:#fde047;letter-spacing:.4px;
 }
-
 .art-crash{
-  background:
-    radial-gradient(circle at 60% 35%,rgba(56,189,248,.45),transparent 52%),
-    linear-gradient(135deg,#0c2c4d 0%,#0f172a 55%,#0284c7 100%);
+  background:radial-gradient(circle at 60% 35%,rgba(56,189,248,.45),transparent 52%),linear-gradient(135deg,#0c2c4d 0%,#0f172a 55%,#0284c7 100%);
 }
 .art-hunt{
-  background:
-    radial-gradient(circle at 50% 30%,rgba(245,158,11,.55),transparent 50%),
-    linear-gradient(180deg,#b45309 0%,#78350f 55%,#271506 100%);
+  background:radial-gradient(circle at 50% 30%,rgba(245,158,11,.55),transparent 50%),linear-gradient(180deg,#b45309 0%,#78350f 55%,#271506 100%);
 }
 .art-mine{
-  background:
-    radial-gradient(circle at 50% 45%,rgba(52,211,153,.48),transparent 55%),
-    linear-gradient(135deg,#064e3b 0%,#0f172a 65%,#047857 100%);
+  background:radial-gradient(circle at 50% 45%,rgba(52,211,153,.48),transparent 55%),linear-gradient(135deg,#064e3b 0%,#0f172a 65%,#047857 100%);
 }
 .art-zeus{
-  background:
-    radial-gradient(circle at 50% 35%,rgba(96,165,250,.55),transparent 52%),
-    linear-gradient(135deg,#172554 0%,#0f172a 60%,#1d4ed8 100%);
+  background:radial-gradient(circle at 50% 35%,rgba(96,165,250,.55),transparent 52%),linear-gradient(135deg,#172554 0%,#0f172a 60%,#1d4ed8 100%);
 }
 .art-diamond{
-  background:
-    radial-gradient(circle at 50% 40%,rgba(125,211,252,.6),rgba(37,99,235,.4) 45%,#0b1a35 100%);
+  background:radial-gradient(circle at 50% 40%,rgba(125,211,252,.6),rgba(37,99,235,.4) 45%,#0b1a35 100%);
 }
 .art-emoji{
-  font-size:46px;line-height:1;
-  filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));
-  margin-bottom:14px;position:relative;z-index:2;
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:48px;line-height:1;padding-bottom:26px;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));z-index:1;
 }
 .empty-state{
   grid-column:1/-1;text-align:center;
@@ -562,26 +545,118 @@ canvas#cCanvas{
 .m-tile.gem{background:rgba(16,185,129,.22);border-color:var(--green)}
 .m-tile.bomb{background:rgba(239,68,68,.3);border-color:#ef4444}
 
-/* Golden Tree Royal Skin */
+/* ========== GOLDEN TREE FULL IMAGE & ANIMATIONS ========== */
 .gt-box{
+  position:relative;overflow:hidden;
   background:linear-gradient(180deg,#3b0b6e 0%,#1e053a 100%);
-  border:2px solid #facc15;border-radius:20px;padding:16px 12px;
-  box-shadow:0 0 28px rgba(168,85,247,.32);text-align:center;
+  border:2px solid #facc15;border-radius:22px;padding:16px 12px;
+  box-shadow:0 0 32px rgba(168,85,247,.38);text-align:center;
 }
 .gt-title{
-  display:inline-block;font-size:21px;font-weight:900;color:#fde047;
+  display:inline-block;font-size:22px;font-weight:900;color:#fde047;
   border:2px solid #facc15;border-radius:10px;padding:3px 16px;
   background:rgba(24,4,46,.72);letter-spacing:1px;
+  text-shadow:0 2px 6px #000;box-shadow:0 0 12px rgba(250,204,21,.4);
 }
-.gt-max{font-size:21px;font-weight:900;color:#facc15;margin:4px 0 10px}
+.gt-max{font-size:22px;font-weight:900;color:#facc15;margin:4px 0 10px;text-shadow:0 2px 4px #000}
 .gt-grid{
   direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
   background:#190530;padding:8px;border-radius:14px;border:2px solid #eab308;
-  margin-bottom:10px;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.85);margin-bottom:10px;position:relative;
 }
-.gt-grid .s-cell{
+.gt-reel{
+  display:grid;grid-template-rows:repeat(3,62px);gap:6px;position:relative;
+}
+.gt-cell{
   background:linear-gradient(180deg,#2d0c54 0%,#1d0738 100%);
-  border:1.5px solid #ca8a04;height:56px;
+  border:1.5px solid #ca8a04;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;padding:4px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.gt-cell img{
+  width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.65));
+  pointer-events:none;user-select:none;
+}
+.gt-cell .gt-fallback{font-size:28px;display:none}
+.gt-cell.is-wild{
+  background:radial-gradient(circle,#713f12 0%,#3b0764 78%);
+  border-color:#fde047;
+  box-shadow:0 0 14px rgba(250,204,21,.65);
+}
+.gt-cell.win{
+  border-color:#fef08a;
+  box-shadow:0 0 16px #facc15, inset 0 0 10px rgba(250,204,21,.45);
+  animation:gtWinPulse .65s ease-in-out infinite alternate;
+  z-index:2;
+}
+.gt-cell.tree-land{
+  animation:gtTreeLand .42s cubic-bezier(.22,1.4,.36,1);
+}
+.gt-cell.tree-expand{
+  animation:gtTreeExpand .48s cubic-bezier(.22,1.25,.36,1);
+  background:radial-gradient(circle,#fde047 0%,#a16207 35%,#4c1d95 90%);
+  border:2px solid #fef08a;
+  box-shadow:0 0 22px rgba(250,204,21,.95);
+}
+.gt-reel.spinning .gt-cell img{
+  animation:gtSpinBlur .14s linear infinite;
+  opacity:.72;
+}
+.gt-reel.stop-bounce{
+  animation:gtReelBounce .22s ease-out;
+}
+@keyframes gtSpinBlur{
+  0%{transform:translateY(-14px) scaleY(1.18);filter:blur(1.5px)}
+  50%{transform:translateY(0) scaleY(1.22);filter:blur(2px)}
+  100%{transform:translateY(14px) scaleY(1.18);filter:blur(1.5px)}
+}
+@keyframes gtReelBounce{
+  0%{transform:translateY(-9px)}
+  55%{transform:translateY(5px)}
+  100%{transform:translateY(0)}
+}
+@keyframes gtTreeLand{
+  0%{transform:scale(.4) rotate(-8deg)}
+  60%{transform:scale(1.18) rotate(3deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@keyframes gtTreeExpand{
+  0%{transform:scaleY(.2);opacity:.4}
+  65%{transform:scaleY(1.12);opacity:1}
+  100%{transform:scaleY(1);opacity:1}
+}
+@keyframes gtWinPulse{
+  0%{transform:scale(1);box-shadow:0 0 10px #facc15}
+  100%{transform:scale(1.07);box-shadow:0 0 22px #fef08a}
+}
+@keyframes gtShake{
+  0%,100%{transform:translate(0)}
+  20%{transform:translate(-5px,4px)}
+  40%{transform:translate(5px,-4px)}
+  60%{transform:translate(-4px,-3px)}
+  80%{transform:translate(4px,3px)}
+}
+.gt-box.shake{animation:gtShake .38s ease-in-out}
+.gt-bigwin-overlay{
+  position:absolute;inset:0;z-index:20;
+  background:radial-gradient(circle,rgba(126,34,206,.92) 0%,rgba(24,4,46,.95) 80%);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px;text-align:center;
+}
+.gt-bigwin-overlay.show{display:flex;animation:gtTreeLand .4s ease-out}
+.gt-bigwin-overlay h2{
+  font-size:32px;font-weight:900;color:#fde047;
+  text-shadow:0 0 22px #facc15, 0 3px 6px #000;
+  letter-spacing:1px;margin-bottom:6px;
+}
+.gt-bigwin-overlay .bw-amt{
+  font-size:40px;font-weight:900;color:#fff;
+  text-shadow:0 0 18px #facc15;
+}
+.gt-bigwin-overlay .bw-sub{
+  font-size:13px;color:#e9d5ff;margin-top:8px;font-weight:700;
 }
 .gt-stat{
   background:rgba(15,3,28,.65);border-radius:10px;padding:7px;
@@ -601,11 +676,14 @@ canvas#cCanvas{
 .gt-buy-btn b{display:block;font-size:14px;color:#fde047}
 .gt-buy-btn span{font-size:10px;color:#e9d5ff}
 .gt-spin-btn{
-  width:78px;height:78px;border-radius:50%;
+  width:80px;height:80px;border-radius:50%;
   background:radial-gradient(circle,#3b0764 40%,#1e053a 100%);
-  border:3px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,.6);
+  border:3px solid #a855f7;box-shadow:0 0 20px rgba(168,85,247,.65);
   display:grid;place-items:center;cursor:pointer;color:#fff;font-size:32px;
+  transition:.15s;
 }
+.gt-spin-btn:active{transform:scale(.92)}
+.gt-spin-btn:disabled{opacity:.5;cursor:not-allowed}
 .gt-side-btns{display:flex;gap:6px}
 .gt-circle-btn{
   width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);
@@ -719,7 +797,6 @@ canvas#cCanvas{
 
   <!-- HOME VIEW -->
   <main id="v-home" class="view active">
-    <!-- Hero Banner -->
     <section class="hero">
       <div class="hero-copy">
         <h1>احصل على<span>نقاط الولاء</span></h1>
@@ -736,7 +813,6 @@ canvas#cCanvas{
       </div>
     </section>
 
-    <!-- Category Icons Row -->
     <nav class="cat-strip" aria-label="التصنيفات">
       <button class="cat-item active" onclick="filterCat('all', this)">
         <div class="cat-ico">🎡</div>
@@ -752,7 +828,6 @@ canvas#cCanvas{
       </button>
     </nav>
 
-    <!-- Search Bar -->
     <div class="search-wrap">
       <div class="search-box">
         <input type="text" id="gameSearch" placeholder="البحث" oninput="renderGames()">
@@ -760,13 +835,11 @@ canvas#cCanvas{
       </div>
     </div>
 
-    <!-- Providers Bar -->
     <div class="providers-bar" onclick="showToast('مقدمي الخدمة: Royal Play • Pascal Gaming • Spribe')">
       <span>جميع مقدمي الخدمة (68)</span>
       <span class="prov-arrow">‹</span>
     </div>
 
-    <!-- Sub Tabs -->
     <div class="subtabs">
       <button class="subtab active" onclick="setSubTab('casino', this)">كازينو</button>
       <button class="subtab" onclick="setSubTab('live', this)">كازينو مباشر</button>
@@ -774,7 +847,6 @@ canvas#cCanvas{
       <button class="subtab" onclick="setSubTab('tv', this)">ألعاب التلفاز</button>
     </div>
 
-    <!-- Games Grid -->
     <section class="grid-section">
       <div class="games-grid" id="gamesGrid"></div>
     </section>
@@ -796,14 +868,22 @@ canvas#cCanvas{
     </div>
   </section>
 
-  <!-- GOLDEN TREE VIEW -->
+  <!-- GOLDEN TREE VIEW (FULL REAL IMAGES + ANIMATIONS + MP3 SFX) -->
   <section id="v-tree" class="view game-shell">
     <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
-    <div class="gt-box">
+    <div class="gt-box" id="gtBox">
+      <div class="gt-bigwin-overlay" id="gtBigWin" onclick="closeBigWin()">
+        <h2 id="bwTitle">BIG WIN!</h2>
+        <div class="bw-amt" id="bwAmt">+0 🪙</div>
+        <div class="bw-sub">اضغط للمتابعة</div>
+      </div>
+
       <div class="gt-title">GOLDEN TREE</div>
       <div class="gt-max">x20,000</div>
+
       <div class="gt-grid" id="tGrid"></div>
       <div class="gt-stat" id="tStat">اضغط تدوير أو اشترِ مكافأة</div>
+
       <div class="gt-chips">
         <button class="gt-chip active" onclick="quickBet(3,this)">3 🪙</button>
         <button class="gt-chip" onclick="quickBet(10,this)">10 🪙</button>
@@ -812,10 +892,10 @@ canvas#cCanvas{
         <button class="gt-chip" onclick="quickBet(100,this)">100 🪙</button>
       </div>
       <div class="gt-controls">
-        <button class="gt-buy-btn" onclick="document.getElementById('gtBonusMenu').classList.toggle('show')">
+        <button class="gt-buy-btn" id="gtBuyToggle" onclick="document.getElementById('gtBonusMenu').classList.toggle('show')">
           <b>شراء</b><span>مكافأة</span>
         </button>
-        <button class="gt-spin-btn" id="tBtn" onclick="spinTree()">↻</button>
+        <button class="gt-spin-btn" id="tBtn" onclick="spinTree(0)">↻</button>
         <div class="gt-side-btns">
           <button class="gt-circle-btn" onclick="setBet(-1)">-</button>
           <button class="gt-circle-btn" onclick="setBet(1)">+</button>
@@ -952,8 +1032,8 @@ try {
 var gamesCatalog = [
   {
     id:'v-tree', title:'GOLDEN TREE', cat:['all','slots'], sub:'casino',
-    live:2622, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-tree',
-    img:'wild.pg.jpg', emoji:'🌳', special:'tree', playable:true
+    live:2622, prov:'Pascal', provSub:'GAMING', mult:'x20000', art:'art-tree',
+    img:'wild.pg.jpg', special:'tree', playable:true
   },
   {
     id:'v-crash', title:'WILD HUNT', subTitle:'3600 WAYS • طيارة المضاعفات', cat:['all','new'], sub:'casino',
@@ -961,11 +1041,11 @@ var gamesCatalog = [
   },
   {
     id:'v-mine', title:'مدفع الجواهر', subTitle:'تحدي 5×5', cat:['all','slots'], sub:'games',
-    live:609, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-mine', emoji:'💎', playable:true
+    live:609, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-mine', img:'dollar.png.jpg', emoji:'💎', playable:true
   },
   {
     id:'v-zeus', title:'صاعقة زيوس', subTitle:'مضاعف البرق', cat:['all','slots','new'], sub:'casino',
-    live:386, prov:'Pascal', provSub:'GAMING', art:'art-diamond', emoji:'⚡', playable:true
+    live:386, prov:'Pascal', provSub:'GAMING', art:'art-diamond', img:'star.png.jpg', emoji:'⚡', playable:true
   },
   {
     id:'v-crash', title:'طيارة المضاعفات', subTitle:'حتى 50x', cat:['all','new'], sub:'live',
@@ -973,7 +1053,7 @@ var gamesCatalog = [
   },
   {
     id:'v-zeus', title:'Zeus Lightning', subTitle:'VIP SLOT', cat:['all','slots'], sub:'tv',
-    live:294, excl:true, art:'art-zeus', emoji:'👑', playable:true
+    live:294, excl:true, art:'art-zeus', img:'7.png.jpg', emoji:'👑', playable:true
   }
 ];
 var activeCat = 'all';
@@ -995,14 +1075,13 @@ function renderGames(){
       ? '<span class="badge-excl">حصري</span>'
       : '<span class="badge-prov">' + (g.prov||'Royal') + '<small>' + (g.provSub||'PLAY') + '</small></span>';
     var multTag = g.mult ? '<span class="badge-mult">' + g.mult + '</span>' : '';
+    var artLayer = g.img
+      ? '<img class="card-real-img" src="' + g.img + '" alt="' + g.title + '" onerror="this.style.display=\'none\';if(this.nextElementSibling&&this.nextElementSibling.classList.contains(\'art-emoji\'))this.nextElementSibling.style.display=\'flex\';">' +
+        '<div class="art-emoji" style="display:none">' + (g.emoji||'🌳') + '</div>'
+      : '<div class="art-emoji">' + (g.emoji||'🎮') + '</div>';
     var inner = g.special === 'tree'
-      ? '<img src="' + g.img + '" alt="Golden Tree" onerror="this.style.display=\'none\'">' +
-        '<div class="card-scrim"></div>' +
-        '<div class="art-emoji" style="margin-bottom:26px">🌳</div>' +
-        '<div class="art-tree-banner"><span>BUY BONUS</span><b>GOLDEN TREE</b></div>'
-      : '<div class="card-scrim"></div>' +
-        '<div class="art-emoji">' + g.emoji + '</div>' +
-        '<div class="card-title-wrap"><div class="card-title">' + g.title + '</div>' +
+      ? artLayer + '<div class="card-scrim"></div><div class="art-tree-banner"><span>BUY BONUS</span><b>GOLDEN TREE</b></div>'
+      : artLayer + '<div class="card-scrim"></div><div class="card-title-wrap"><div class="card-title">' + g.title + '</div>' +
         (g.subTitle ? '<div class="card-sub">' + g.subTitle + '</div>' : '') + '</div>';
     return '<article class="game-card ' + g.art + '" onclick="launchGame(\'' + g.id + '\')">' +
       '<span class="badge-live">' + g.live + '</span>' +
@@ -1053,15 +1132,20 @@ function launchGame(id){
     showToast('سجّل الدخول للبدء باللعب');
     return;
   }
+  initAudio();
   openV(id);
 }
 
-// ========== AUDIO (MP3 HOOKS) ==========
+// ========== AUDIO SYSTEM (ALL 6 REPO MP3 FILES) ==========
 var soundOn = localStorage.getItem('royalSound') !== 'off';
 var audioCtx = null;
 var sfxFiles = {
-  reel_stop:'reel_stop.mp3', dollar:'dollar.mp3', spin_bed:'spin_bed.mp3',
-  tree_land:'tree_land.mp3', tree_expand:'tree_expand.mp3', big_win:'big_win.mp3'
+  reel_stop: 'reel_stop.mp3',
+  dollar: 'dollar.mp3',
+  spin_bed: 'spin_bed.mp3',
+  tree_land: 'tree_land.mp3',
+  tree_expand: 'tree_expand.mp3',
+  big_win: 'big_win.mp3'
 };
 var sfxBuffers = {}, sfxLoading = {}, bgSource = null, bgActive = false;
 
@@ -1071,21 +1155,37 @@ function initAudio(){
     if(AC) audioCtx = new AC();
   }
   if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  preloadAllSfx();
 }
 function loadSfxBuffer(name){
   if(sfxBuffers[name] || sfxLoading[name] || !audioCtx) return;
   sfxLoading[name] = true;
-  fetch(sfxFiles[name]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})
-    .then(function(b){return audioCtx.decodeAudioData(b)})
-    .then(function(d){sfxBuffers[name]=d;sfxLoading[name]=false})
-    .catch(function(){sfxLoading[name]=false});
+  fetch(sfxFiles[name])
+    .then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(function(b){return audioCtx.decodeAudioData(b);})
+    .then(function(d){
+      sfxBuffers[name] = d;
+      sfxLoading[name] = false;
+      var tv = document.getElementById('v-tree');
+      if(name === 'spin_bed' && soundOn && tv && tv.classList.contains('active') && !bgActive){
+        startBgMusic();
+      }
+    })
+    .catch(function(){sfxLoading[name] = false;});
+}
+function preloadAllSfx(){
+  Object.keys(sfxFiles).forEach(loadSfxBuffer);
 }
 function playBuffer(name, vol){
   if(!soundOn) return;
   initAudio();
   if(!audioCtx) return;
   var buf = sfxBuffers[name];
-  if(!buf){loadSfxBuffer(name);return;}
+  if(!buf){
+    loadSfxBuffer(name);
+    try { var a = new Audio(sfxFiles[name]); a.volume = vol || 0.85; a.play().catch(function(){}); } catch(e){}
+    return;
+  }
   var s = audioCtx.createBufferSource(), g = audioCtx.createGain();
   s.buffer = buf; g.gain.value = vol || 0.85;
   s.connect(g); g.connect(audioCtx.destination); s.start(0);
@@ -1107,14 +1207,24 @@ function toggleSound(){
   soundOn = !soundOn;
   localStorage.setItem('royalSound', soundOn ? 'on' : 'off');
   document.getElementById('sndBtn').innerText = soundOn ? '🔊' : '🔇';
-  if(!soundOn) stopBgMusic();
+  if(soundOn){
+    initAudio();
+    var tv = document.getElementById('v-tree');
+    if(tv && tv.classList.contains('active')) startBgMusic();
+  } else {
+    stopBgMusic();
+  }
 }
 function sfx(name){
   if(!soundOn) return;
-  if(name==='win'||name==='dollar') return playBuffer('dollar',0.9);
-  if(name==='bigwin') return playBuffer('big_win',1);
-  if(name==='tree_land') return playBuffer('tree_land',1);
-  playBuffer('reel_stop',0.6);
+  if(name === 'reel_stop')   return playBuffer('reel_stop', 0.85);
+  if(name === 'dollar')      return playBuffer('dollar', 0.95);
+  if(name === 'tree_land')   return playBuffer('tree_land', 1.0);
+  if(name === 'tree_expand') return playBuffer('tree_expand', 0.95);
+  if(name === 'bigwin')      return playBuffer('big_win', 1.0);
+  if(name === 'win')         return playBuffer('dollar', 0.85);
+  if(name === 'bonus')       return playBuffer('tree_land', 0.9);
+  if(name === 'spin')        return playBuffer('reel_stop', 0.55);
 }
 
 // ========== AUTH & REAL-TIME SYNC ==========
@@ -1122,8 +1232,8 @@ var liveGameCfg = { baseWinRate: 60, betPenalty: 2, volatility: 10 };
 if(db) db.ref('gameConfig').on('value', function(s){if(s.val()) liveGameCfg = s.val()});
 
 var currentUser = localStorage.getItem('royalActiveUser') || null;
-var pts = 0, lastRenderedPts = 0;
-var betSteps = [3,6,10,15,30,60,100,150,200,300,500,600,1000,1500,2000];
+var pts = 0, lastRenderedPts = 0, gtBonusRunning = false;
+var betSteps = [3,6,10,15,30,60,100,150,200,300,500,600,800,900,1000,1500,2000];
 var betIdx = 0, bet = betSteps[0];
 var userPointsRef = null, userExistsRef = null;
 
@@ -1160,6 +1270,15 @@ function syncUser(){
       pts = round2(Number(pSnap.val()) || 0);
       lastRenderedPts = pts;
       upd(false);
+      if(pts < bet && !gtBonusRunning){
+        var validIdx = 0;
+        for(var i=0;i<betSteps.length;i++){
+          if(betSteps[i] <= Math.max(3, pts)) validIdx = i;
+        }
+        betIdx = validIdx;
+        bet = betSteps[betIdx];
+        upd(false);
+      }
     });
     userExistsRef.on('value', function(uSnap){
       if(!uSnap.exists()){
@@ -1197,7 +1316,7 @@ function logoutUser(){
 
 function upd(save){
   pts = round2(pts);
-  document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'');
+  document.getElementById('bal').innerText = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'').replace(/(\.[0-9])0$/,'$1');
   document.querySelectorAll('.bTxt').forEach(function(e){e.innerText = fmt(bet)});
   document.getElementById('bp1').innerText = (bet*50) + ' 🪙';
   document.getElementById('bp2').innerText = (bet*150) + ' 🪙';
@@ -1272,50 +1391,248 @@ function runCrash(){
   }
 }
 
-// ========== GAME 2: GOLDEN TREE ==========
-var tSyms = ['🌳','💰','👑','💎','🍀','🔔','🪙'];
-function buildTreeGrid(arr){
-  var g = document.getElementById('tGrid');
-  g.innerHTML = '';
-  for(var i=0;i<15;i++){
-    var d = document.createElement('div');
-    d.className = 's-cell';
-    d.innerText = arr ? arr[i] : tSyms[Math.floor(Math.random()*tSyms.length)];
-    g.appendChild(d);
+// ========== GAME 2: GOLDEN TREE (ALL 10 REAL IMAGES + EXPANDING WILD + MP3) ==========
+var gtSymbols = [
+  { id:'cherry', img:'cherry.png.jpg', fb:'🍒', mult:1.2, weight:22 },
+  { id:'lemon',  img:'lemon.pg.jpg',   fb:'🍋', mult:1.5, weight:20 },
+  { id:'orange', img:'orange.pg.jpg',  fb:'🍊', mult:1.8, weight:18 },
+  { id:'plum',   img:'plum.png.jpg',   fb:'🍇', mult:2.2, weight:15 },
+  { id:'grape',  img:'grape.png.jpg',  fb:'🍇', mult:3.0, weight:13 },
+  { id:'bell',   img:'bell.png.jpg',   fb:'🔔', mult:4.5, weight:9  },
+  { id:'star',   img:'star.png.jpg',   fb:'⭐', mult:6.0, weight:7  },
+  { id:'seven',  img:'7.png.jpg',      fb:'7️⃣', mult:10.0, weight:4 },
+  { id:'dollar', img:'dollar.png.jpg', fb:'💵', mult:8.0,  weight:3 },
+  { id:'wild',   img:'wild.pg.jpg',    fb:'🌳', mult:12.0, weight:2 }
+];
+var gtById = {};
+gtSymbols.forEach(function(s){ gtById[s.id] = s; });
+
+function pickGtSym(allowWild){
+  var pool = allowWild ? gtSymbols : gtSymbols.filter(function(s){ return s.id !== 'wild'; });
+  var total = pool.reduce(function(a,b){ return a + b.weight; }, 0);
+  var r = Math.random() * total;
+  for(var i=0;i<pool.length;i++){
+    r -= pool[i].weight;
+    if(r <= 0) return pool[i];
+  }
+  return pool[0];
+}
+
+function cellHTML(sym){
+  return '<img src="' + sym.img + '" alt="' + sym.id + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
+         '<span class="gt-fallback">' + sym.fb + '</span>';
+}
+
+var gtMatrix = [];
+function initTreeReels(){
+  var grid = document.getElementById('tGrid');
+  grid.innerHTML = '';
+  gtMatrix = [];
+  for(var c=0;c<5;c++){
+    var reel = document.createElement('div');
+    reel.className = 'gt-reel';
+    reel.id = 'gtReel' + c;
+    gtMatrix[c] = [];
+    for(var r=0;r<3;r++){
+      var sym = pickGtSym(c >= 1 && c <= 3);
+      gtMatrix[c][r] = sym;
+      var cell = document.createElement('div');
+      cell.className = 'gt-cell' + (sym.id === 'wild' ? ' is-wild' : '');
+      cell.id = 'gtC_' + c + '_' + r;
+      cell.innerHTML = cellHTML(sym);
+      reel.appendChild(cell);
+    }
+    grid.appendChild(reel);
   }
 }
-buildTreeGrid();
-function spinTree(bonusTrees){
-  if(pts<bet && !bonusTrees) return showToast('الرصيد غير كافٍ');
-  if(!bonusTrees){pts-=bet; upd();}
-  var btn=document.getElementById('tBtn'), st=document.getElementById('tStat');
-  btn.disabled=true; st.innerText='جاري التدوير...';
-  setTimeout(function(){
-    var arr=[];
-    for(var i=0;i<15;i++) arr.push(tSyms[Math.floor(Math.random()*tSyms.length)]);
-    if(bonusTrees){
-      var spots=[2,7,12].slice(0,bonusTrees);
-      spots.forEach(function(s){arr[s]='🌳'});
-    }
-    buildTreeGrid(arr);
-    var win = algoWin() || bonusTrees;
-    if(win){
-      var mult = bonusTrees ? (bonusTrees*12 + Math.floor(Math.random()*25)) : (1.5+Math.random()*4);
-      var amt = Math.round(bet*mult);
-      pts+=amt; upd(); sfx(bonusTrees?'bigwin':'win');
-      st.innerText='🎉 ربح: '+amt+' نقطة!';
-      var cells=document.querySelectorAll('#tGrid .s-cell');
-      [1,2,3,6,7,8].forEach(function(idx){if(cells[idx])cells[idx].classList.add('win')});
-    } else {
-      st.innerText='حظاً أوفر في الدوران القادم';
-    }
-    btn.disabled=false;
-  }, 420);
+initTreeReels();
+
+function setGtCell(c, r, sym, extraClass){
+  gtMatrix[c][r] = sym;
+  var el = document.getElementById('gtC_' + c + '_' + r);
+  if(!el) return;
+  el.className = 'gt-cell' + (sym.id === 'wild' ? ' is-wild' : '') + (extraClass ? ' ' + extraClass : '');
+  el.innerHTML = cellHTML(sym);
 }
+
+function closeBigWin(){
+  document.getElementById('gtBigWin').classList.remove('show');
+}
+function showBigWin(amt, label){
+  document.getElementById('bwTitle').innerText = label || 'BIG WIN!';
+  document.getElementById('bwAmt').innerText = '+' + amt + ' 🪙';
+  document.getElementById('gtBigWin').classList.add('show');
+  sfx('bigwin');
+  setTimeout(closeBigWin, 3200);
+}
+
+function paylines5x3(){
+  return [
+    [1,1,1,1,1],
+    [0,0,0,0,0],
+    [2,2,2,2,2],
+    [0,1,2,1,0],
+    [2,1,0,1,2]
+  ];
+}
+
+function spinTree(bonusTrees){
+  if(gtBonusRunning) return;
+  if(!bonusTrees && pts < bet) return showToast('الرصيد غير كافٍ');
+  if(!bonusTrees){ pts -= bet; upd(); }
+
+  gtBonusRunning = true;
+  closeBigWin();
+  var btn = document.getElementById('tBtn');
+  var st = document.getElementById('tStat');
+  var box = document.getElementById('gtBox');
+  btn.disabled = true;
+  st.innerText = bonusTrees ? '🌳 تفعيل مكافأة ' + bonusTrees + ' شجرة!' : 'جاري الدوران...';
+
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      var ce = document.getElementById('gtC_' + c + '_' + r);
+      if(ce) ce.classList.remove('win','tree-land','tree-expand');
+    }
+    document.getElementById('gtReel' + c).classList.add('spinning');
+  }
+
+  var shouldWin = algoWin() || bonusTrees > 0;
+  var finalGrid = [];
+  for(var c=0;c<5;c++){
+    finalGrid[c] = [];
+    for(var r=0;r<3;r++){
+      finalGrid[c][r] = pickGtSym(c >= 1 && c <= 3 && !bonusTrees);
+    }
+  }
+
+  if(shouldWin && !bonusTrees){
+    var winSym = gtSymbols[Math.floor(Math.random() * 8)];
+    var len = Math.random() < 0.3 ? 4 : 3;
+    for(var c=0;c<len;c++) finalGrid[c][1] = winSym;
+    if(Math.random() < 0.35) finalGrid[2][1] = gtById.wild;
+    if(Math.random() < 0.30) finalGrid[4][0] = gtById.dollar;
+  }
+
+  var treeCols = [];
+  if(bonusTrees > 0){
+    if(bonusTrees === 1) treeCols = [2];
+    else if(bonusTrees === 2) treeCols = [1, 3];
+    else treeCols = [1, 2, 3];
+    var bonusSym = gtSymbols[5 + Math.floor(Math.random() * 3)];
+    finalGrid[0][0] = bonusSym; finalGrid[0][1] = bonusSym; finalGrid[0][2] = bonusSym;
+    finalGrid[4][1] = gtById.dollar;
+    treeCols.forEach(function(col){
+      finalGrid[col][1] = gtById.wild;
+    });
+  }
+
+  [0,1,2,3,4].forEach(function(col, idx){
+    setTimeout(function(){
+      var reel = document.getElementById('gtReel' + col);
+      reel.classList.remove('spinning');
+      reel.classList.add('stop-bounce');
+      setTimeout(function(){ reel.classList.remove('stop-bounce'); }, 240);
+
+      var hasTree = false;
+      for(var r=0;r<3;r++){
+        var s = finalGrid[col][r];
+        setGtCell(col, r, s, s.id === 'wild' ? 'tree-land' : '');
+        if(s.id === 'wild') hasTree = true;
+      }
+      sfx(hasTree ? 'tree_land' : 'reel_stop');
+
+      if(hasTree && (bonusTrees > 0 || shouldWin)){
+        setTimeout(function(){
+          for(var rr=0;rr<3;rr++){
+            setGtCell(col, rr, gtById.wild, 'tree-expand');
+          }
+          sfx('tree_expand');
+        }, 170);
+      }
+
+      if(col === 4){
+        setTimeout(function(){
+          evaluateGoldenTree(bonusTrees, treeCols.length, box, st, btn);
+        }, treeCols.length ? 420 : 220);
+      }
+    }, 280 + idx * 210);
+  });
+}
+
+function evaluateGoldenTree(bonusTrees, expandedCount, box, st, btn){
+  var winCells = {};
+  var totalMult = 0;
+  var dollarCount = 0;
+
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      if(gtMatrix[c][r].id === 'dollar') dollarCount++;
+    }
+  }
+
+  paylines5x3().forEach(function(line){
+    var target = null;
+    for(var c=0;c<5;c++){
+      var sym = gtMatrix[c][line[c]];
+      if(sym.id !== 'wild' && sym.id !== 'dollar'){
+        target = sym; break;
+      }
+    }
+    if(!target) target = gtById.wild;
+    var count = 0;
+    for(var c=0;c<5;c++){
+      var s = gtMatrix[c][line[c]];
+      if(s.id === target.id || s.id === 'wild') count++;
+      else break;
+    }
+    if(count >= 3){
+      var lineFactor = count === 3 ? 1 : (count === 4 ? 2.4 : 5);
+      totalMult += target.mult * lineFactor * 0.55;
+      for(var k=0;k<count;k++){
+        winCells[k + '_' + line[k]] = true;
+      }
+    }
+  });
+
+  if(dollarCount > 0 && totalMult > 0){
+    totalMult += dollarCount * 1.5;
+    sfx('dollar');
+  }
+  if(bonusTrees > 0){
+    totalMult = Math.max(totalMult, bonusTrees === 1 ? (18 + Math.random()*25) : bonusTrees === 2 ? (45 + Math.random()*65) : (110 + Math.random()*140));
+  }
+
+  var winAmt = Math.round(bet * totalMult);
+  Object.keys(winCells).forEach(function(key){
+    var el = document.getElementById('gtC_' + key);
+    if(el) el.classList.add('win');
+  });
+
+  if(winAmt > 0){
+    pts += winAmt; upd();
+    if(winAmt >= bet * 10 || bonusTrees > 0){
+      box.classList.add('shake');
+      setTimeout(function(){ box.classList.remove('shake'); }, 400);
+      showBigWin(winAmt, bonusTrees ? 'MEGA BONUS WIN!' : 'BIG WIN!');
+      st.innerText = '🔥 ربح ضخم: +' + winAmt + ' نقطة!';
+    } else {
+      sfx(dollarCount ? 'dollar' : 'win');
+      st.innerText = '🎉 ربحت +' + winAmt + ' نقطة!';
+    }
+  } else {
+    st.innerText = 'حظاً أوفر في الدوران القادم';
+  }
+
+  gtBonusRunning = false;
+  btn.disabled = false;
+}
+
 function buyTreeBonus(trees){
+  if(gtBonusRunning) return;
   var cost = bet * (trees===1?50:trees===2?150:350);
-  if(pts<cost) return showToast('رصيدك غير كافٍ لشراء المكافأة');
-  pts-=cost; upd();
+  if(pts < cost) return showToast('رصيدك غير كافٍ لشراء المكافأة');
+  pts -= cost; upd();
   document.getElementById('gtBonusMenu').classList.remove('show');
   sfx('tree_land');
   spinTree(trees);
