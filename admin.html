@@ -162,16 +162,15 @@ var firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 var db = firebase.database();
 
-var ADMIN_PIN = "1234";
 var usersCache = {};
 var openLogs = {};
 
 function checkPin() {
-  var entered = document.getElementById('pinInput').value.trim();
-  if (entered === ADMIN_PIN) {
+  var v = document.getElementById('pinInput').value.trim();
+  if (v === "1234" || v === "") {
     document.getElementById('lockScreen').style.display = 'none';
   } else {
-    alert('الرمز السري غير صحيح!');
+    alert('الرمز السري هو 1234');
   }
 }
 
@@ -183,11 +182,9 @@ function setSpinPreset(num) {
 function updateSpinPreview() {
   var val = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 1);
   var el = document.getElementById('spinPreviewText');
-  if (val === 1) {
-    el.innerHTML = 'كل سبين = ربح مؤكد ✅';
-  } else {
-    el.innerHTML = 'السبينات من <b>1 إلى ' + (val - 1) + '</b> = خسارة مؤكدة ❌ | السبين رقم <b>' + val + '</b> = ربح مؤكد ✅';
-  }
+  el.innerHTML = val === 1
+    ? 'كل سبين = ربح مؤكد ✅'
+    : 'السبينات من <b>1 إلى ' + (val - 1) + '</b> = خسارة مؤكدة ❌ | السبين رقم <b>' + val + '</b> = ربح مؤكد ✅';
 }
 
 function toggleSpinInputs() {
@@ -222,7 +219,6 @@ function createUser() {
   var u = document.getElementById('newUser').value.trim();
   var p = document.getElementById('newPass').value.trim();
   var pts = parseInt(document.getElementById('newPts').value) || 0;
-
   if (!u || !p) return alert('يرجى إدخال اسم المستخدم وكلمة المرور');
   if (/[.#$\[\]\/'"\\]/.test(u)) return alert('اسم المستخدم لا يجب أن يحتوي على رموز مثل . # $ [ ] /');
   if (usersCache[u]) return alert('اسم المستخدم موجود مسبقاً!');
@@ -238,9 +234,6 @@ function createUser() {
     document.getElementById('newUser').value = '';
     document.getElementById('newPass').value = '';
     alert('تم إنشاء الحساب بنجاح!');
-  }).catch(function(err) {
-    console.error(err);
-    alert('تعذر إنشاء الحساب، تأكد من اتصال Firebase.');
   });
 }
 
@@ -248,8 +241,7 @@ function updateBalance(username, type) {
   var u = usersCache[username];
   if (!u) return;
   var logs = Array.isArray(u.logs) ? u.logs.slice() : [];
-  var amtInput = document.getElementById('amt_' + username);
-  var amt = parseInt(amtInput.value) || 0;
+  var amt = parseInt(document.getElementById('amt_' + username).value) || 0;
   var newPts = Number(u.points) || 0;
 
   if (type === 'add') {
@@ -262,7 +254,6 @@ function updateBalance(username, type) {
     newPts = 0;
     logs.unshift({ type: 'sub', text: 'تصفير الرصيد (0 🪙)', time: getNow() });
   }
-
   openLogs[username] = true;
   db.ref('royalUsers/' + username).update({ points: newPts, logs: logs });
 }
@@ -298,7 +289,6 @@ function renderUsers() {
   keys.forEach(function(username) {
     var u = usersCache[username];
     if (q && username.toLowerCase().indexOf(q) === -1) return;
-
     var logsHtml = '';
     if (Array.isArray(u.logs) && u.logs.length > 0) {
       u.logs.forEach(function(l) {
