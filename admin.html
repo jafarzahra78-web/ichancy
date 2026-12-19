@@ -149,45 +149,17 @@ input:focus{border-color:var(--gold)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // ========== FIREBASE ==========
-var firebaseConfig = {
-  apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
-  authDomain: "royal-play-9482.firebaseapp.com",
-  databaseURL: "https://royal-play-9482-default-rtdb.firebaseio.com",
-  projectId: "royal-play-9482",
-  storageBucket: "royal-play-9482.firebasestorage.app",
-  messagingSenderId: "823276077828",
-  appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
-  measurementId: "G-BHVZJKJ9HH"
-};
-var db = null;
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-} catch(e) { console.warn('Firebase init skipped:', e); }
-
-  apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
-  authDomain: "https://firebaseapp.com",
-  databaseURL: "https://firebaseio.com",
-  projectId: "royal-play-9482",
-  storageBucket: "royal-play-9482.firebasestorage.app",
-  messagingSenderId: "823276077828",
-  appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
-  measurementId: "G-BHVZJKJ9HH"
-};
-
-firebase.initializeApp(firebaseConfig);
-var db = firebase.database();
-
 var usersCache = {};
 var openLogs = {};
 
+// إغلاق شاشة القفل تلقائياً فور فتح الصفحة
+window.addEventListener('DOMContentLoaded', function() {
+  var lock = document.getElementById('lockScreen');
+  if (lock) lock.style.display = 'none';
+});
 function checkPin() {
-  var v = document.getElementById('pinInput').value.trim();
-  if (v === "1234" || v === "") {
-    document.getElementById('lockScreen').style.display = 'none';
-  } else {
-    alert('الرمز السري هو 1234');
-  }
+  var lock = document.getElementById('lockScreen');
+  if (lock) lock.style.display = 'none';
 }
 
 function setSpinPreset(num) {
@@ -232,6 +204,7 @@ function getNow() {
 }
 
 function createUser() {
+  if (!db) return alert('قاعدة البيانات غير متصلة!');
   var u = document.getElementById('newUser').value.trim();
   var p = document.getElementById('newPass').value.trim();
   var pts = parseInt(document.getElementById('newPts').value) || 0;
@@ -251,13 +224,13 @@ function createUser() {
     document.getElementById('newPass').value = '';
     alert('✅ تم إنشاء الحساب بنجاح!');
   }).catch(function(err) {
-    alert('خطأ في الاتصال: ' + err.message);
+    alert('خطأ: ' + err.message);
   });
 }
 
 function updateBalance(username, type) {
   var u = usersCache[username];
-  if (!u) return;
+  if (!u || !db) return;
   var logs = Array.isArray(u.logs) ? u.logs.slice() : [];
   var amt = parseInt(document.getElementById('amt_' + username).value) || 0;
   var newPts = Number(u.points) || 0;
@@ -338,6 +311,7 @@ function renderUsers() {
 }
 
 function saveConfig() {
+  if (!db) return alert('قاعدة البيانات غير متصلة!');
   var rate = parseInt(document.getElementById('baseWinRate').value) || 60;
   var spinEnabled = document.getElementById('spinModeToggle').checked;
   var spinEvery = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 5);
@@ -365,39 +339,41 @@ function saveConfig() {
   });
 }
 
-db.ref('royalUsers').on('value', function(snapshot) {
-  usersCache = snapshot.val() || {};
-  renderUsers();
-});
+if (db) {
+  db.ref('royalUsers').on('value', function(snapshot) {
+    usersCache = snapshot.val() || {};
+    renderUsers();
+  });
 
-db.ref('gameConfig').once('value').then(function(snapshot) {
-  var savedCfg = snapshot.val();
-  if (savedCfg) {
-    if (savedCfg.baseWinRate) {
-      document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
-      document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+  db.ref('gameConfig').once('value').then(function(snapshot) {
+    var savedCfg = snapshot.val();
+    if (savedCfg) {
+      if (savedCfg.baseWinRate) {
+        document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
+        document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
+      }
+      if (typeof savedCfg.guaranteedWinEnabled === 'boolean') {
+        document.getElementById('spinModeToggle').checked = savedCfg.guaranteedWinEnabled;
+      }
+      if (savedCfg.guaranteedWinEvery) {
+        document.getElementById('guaranteedSpin').value = savedCfg.guaranteedWinEvery;
+      }
+      if (typeof savedCfg.rescueEnabled === 'boolean') {
+        document.getElementById('rescueToggle').checked = savedCfg.rescueEnabled;
+      }
+      if (savedCfg.rescueTriggerBalance !== undefined) {
+        document.getElementById('rescueTrigger').value = savedCfg.rescueTriggerBalance;
+      }
+      if (savedCfg.rescueTargetBalance !== undefined) {
+        document.getElementById('rescueTarget').value = savedCfg.rescueTargetBalance;
+      }
+      toggleSpinInputs();
+      updateSpinPreview();
+      toggleRescueInputs();
+      updateRescuePreview();
     }
-    if (typeof savedCfg.guaranteedWinEnabled === 'boolean') {
-      document.getElementById('spinModeToggle').checked = savedCfg.guaranteedWinEnabled;
-    }
-    if (savedCfg.guaranteedWinEvery) {
-      document.getElementById('guaranteedSpin').value = savedCfg.guaranteedWinEvery;
-    }
-    if (typeof savedCfg.rescueEnabled === 'boolean') {
-      document.getElementById('rescueToggle').checked = savedCfg.rescueEnabled;
-    }
-    if (savedCfg.rescueTriggerBalance !== undefined) {
-      document.getElementById('rescueTrigger').value = savedCfg.rescueTriggerBalance;
-    }
-    if (savedCfg.rescueTargetBalance !== undefined) {
-      document.getElementById('rescueTarget').value = savedCfg.rescueTargetBalance;
-    }
-    toggleSpinInputs();
-    updateSpinPreview();
-    toggleRescueInputs();
-    updateRescuePreview();
-  }
-});
+  });
+}
 </script>
 </body>
 </html>
