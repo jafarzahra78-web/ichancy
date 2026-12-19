@@ -233,7 +233,9 @@ function createUser() {
   }).then(function() {
     document.getElementById('newUser').value = '';
     document.getElementById('newPass').value = '';
-    alert('تم إنشاء الحساب بنجاح!');
+    alert('✅ تم إنشاء الحساب بنجاح!');
+  }).catch(function(err) {
+    alert('خطأ في الاتصال: ' + err.message);
   });
 }
 
