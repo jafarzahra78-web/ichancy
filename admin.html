@@ -60,7 +60,7 @@ input:focus{border-color:var(--gold)}
   <div class="lock-box">
     <h2 style="color:var(--gold);margin-bottom:8px">🔒 دخول الإدارة</h2>
     <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px">أدخل الرمز السري للوصول إلى لوحة التحكم</p>
-    <input type="password" id="pinInput" placeholder="الرمز السري (الافتراضي: 1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPin()">
+    <input type="password" id="pinInput" placeholder="الرمز السري (1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPin()">
     <button class="btn btn-gold" onclick="checkPin()">دخول</button>
   </div>
 </div>
@@ -167,7 +167,8 @@ var usersCache = {};
 var openLogs = {};
 
 function checkPin() {
-  if (document.getElementById('pinInput').value === ADMIN_PIN) {
+  var entered = document.getElementById('pinInput').value.trim();
+  if (entered === ADMIN_PIN) {
     document.getElementById('lockScreen').style.display = 'none';
   } else {
     alert('الرمز السري غير صحيح!');
