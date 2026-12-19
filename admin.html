@@ -50,20 +50,9 @@ input:focus{border-color:var(--gold)}
 .switch-label input{width:18px;height:18px;accent-color:var(--win);cursor:pointer}
 .badge-strict{display:inline-block;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:4px 8px;border-radius:8px;font-size:11px;margin-top:8px;line-height:1.4}
 .badge-rescue{display:inline-block;background:rgba(16,185,129,.12);color:#6ee7b7;border:1px solid rgba(16,185,129,.35);padding:4px 8px;border-radius:8px;font-size:11px;margin-top:8px;line-height:1.4}
-#lockScreen{position:fixed;inset:0;background:#090612;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock-box{background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:24px;width:100%;max-width:340px;text-align:center}
 </style>
 </head>
 <body>
-
-<div id="lockScreen">
-  <div class="lock-box">
-    <h2 style="color:var(--gold);margin-bottom:8px">🔒 دخول الإدارة</h2>
-    <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px">أدخل الرمز السري للوصول إلى لوحة التحكم</p>
-    <input type="password" id="pinInput" placeholder="الرمز السري (1234)" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPin()">
-    <button class="btn btn-gold" onclick="checkPin()">دخول</button>
-  </div>
-</div>
 
 <div class="container">
   <div class="header">
@@ -145,66 +134,78 @@ input:focus{border-color:var(--gold)}
     <div id="usersList"></div>
   </div>
 </div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ========== FIREBASE ==========
+var DB_URL = "https://" + "royal-play-9482-default-rtdb" + ".firebaseio.com";
 var usersCache = {};
 var openLogs = {};
 
-// إغلاق شاشة القفل تلقائياً فور فتح الصفحة
-window.addEventListener('DOMContentLoaded', function() {
-  var lock = document.getElementById('lockScreen');
-  if (lock) lock.style.display = 'none';
-});
-function checkPin() {
-  var lock = document.getElementById('lockScreen');
-  if (lock) lock.style.display = 'none';
+window.addEventListener('DOMContentLoaded', loadAllData);
+
+function dbReq(method, path, data) {
+  var opts = { method: method };
+  if (data !== undefined) {
+    opts.headers = { 'Content-Type': 'application/json' };
+    opts.body = JSON.stringify(data);
+  }
+  return fetch(DB_URL + '/' + path + '.json', opts).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
 }
 
-function setSpinPreset(num) {
-  document.getElementById('guaranteedSpin').value = num;
-  updateSpinPreview();
+function loadAllData() {
+  dbReq('GET', 'royalUsers').then(function(data) {
+    usersCache = data || {};
+    renderUsers();
+  }).catch(function(err) {
+    alert('تعذر جلب الحسابات: ' + err.message);
+  });
+
+  dbReq('GET', 'gameConfig').then(function(cfg) {
+    if (!cfg) return;
+    if (cfg.baseWinRate) {
+      document.getElementById('baseWinRate').value = cfg.baseWinRate;
+      document.getElementById('winVal').innerText = cfg.baseWinRate + '%';
+    }
+    if (typeof cfg.guaranteedWinEnabled === 'boolean') document.getElementById('spinModeToggle').checked = cfg.guaranteedWinEnabled;
+    if (cfg.guaranteedWinEvery) document.getElementById('guaranteedSpin').value = cfg.guaranteedWinEvery;
+    if (typeof cfg.rescueEnabled === 'boolean') document.getElementById('rescueToggle').checked = cfg.rescueEnabled;
+    if (cfg.rescueTriggerBalance !== undefined) document.getElementById('rescueTrigger').value = cfg.rescueTriggerBalance;
+    if (cfg.rescueTargetBalance !== undefined) document.getElementById('rescueTarget').value = cfg.rescueTargetBalance;
+    toggleSpinInputs(); updateSpinPreview(); toggleRescueInputs(); updateRescuePreview();
+  });
 }
 
+function setSpinPreset(n) { document.getElementById('guaranteedSpin').value = n; updateSpinPreview(); }
 function updateSpinPreview() {
   var val = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 1);
-  var el = document.getElementById('spinPreviewText');
-  el.innerHTML = val === 1
+  document.getElementById('spinPreviewText').innerHTML = val === 1
     ? 'كل سبين = ربح مؤكد ✅'
     : 'السبينات من <b>1 إلى ' + (val - 1) + '</b> = خسارة مؤكدة ❌ | السبين رقم <b>' + val + '</b> = ربح مؤكد ✅';
 }
-
 function toggleSpinInputs() {
-  var enabled = document.getElementById('spinModeToggle').checked;
-  var area = document.getElementById('spinSettingsArea');
-  var rateBox = document.getElementById('randomRateBox');
-  area.style.opacity = enabled ? '1' : '0.4';
-  area.style.pointerEvents = enabled ? 'auto' : 'none';
-  rateBox.style.opacity = enabled ? '0.45' : '1';
+  var on = document.getElementById('spinModeToggle').checked;
+  document.getElementById('spinSettingsArea').style.opacity = on ? '1' : '0.4';
+  document.getElementById('spinSettingsArea').style.pointerEvents = on ? 'auto' : 'none';
+  document.getElementById('randomRateBox').style.opacity = on ? '0.45' : '1';
 }
-
 function updateRescuePreview() {
   var trig = Math.max(0, parseInt(document.getElementById('rescueTrigger').value) || 0);
   var targ = Math.max(1, parseInt(document.getElementById('rescueTarget').value) || 0);
   document.getElementById('rescuePreviewText').innerHTML =
     'عند هبوط الرصيد إلى <b>' + trig + ' 🪙</b> أو أقل، يفوز اللاعب في السبين التالي ليعود رصيده إلى <b>' + targ + ' 🪙</b>.';
 }
-
 function toggleRescueInputs() {
-  var enabled = document.getElementById('rescueToggle').checked;
-  var area = document.getElementById('rescueSettingsArea');
-  area.style.opacity = enabled ? '1' : '0.4';
-  area.style.pointerEvents = enabled ? 'auto' : 'none';
+  var on = document.getElementById('rescueToggle').checked;
+  document.getElementById('rescueSettingsArea').style.opacity = on ? '1' : '0.4';
+  document.getElementById('rescueSettingsArea').style.pointerEvents = on ? 'auto' : 'none';
 }
-
 function getNow() {
   var d = new Date();
   return d.toLocaleDateString('ar-EG') + ' ' + d.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'});
 }
 
 function createUser() {
-  if (!db) return alert('قاعدة البيانات غير متصلة!');
   var u = document.getElementById('newUser').value.trim();
   var p = document.getElementById('newPass').value.trim();
   var pts = parseInt(document.getElementById('newPts').value) || 0;
@@ -213,24 +214,22 @@ function createUser() {
   if (usersCache[u]) return alert('اسم المستخدم موجود مسبقاً!');
 
   var initLog = pts > 0 ? [{ type: 'add', text: 'رصيد افتتاحي: +' + pts + ' 🪙', time: getNow() }] : [];
-  db.ref('royalUsers/' + u).set({
-    username: u,
-    password: p,
-    points: pts,
-    spinCount: 0,
-    logs: initLog
-  }).then(function() {
+  var userObj = { username: u, password: p, points: pts, spinCount: 0, logs: initLog };
+
+  dbReq('PUT', 'royalUsers/' + encodeURIComponent(u), userObj).then(function() {
+    usersCache[u] = userObj;
+    renderUsers();
     document.getElementById('newUser').value = '';
     document.getElementById('newPass').value = '';
     alert('✅ تم إنشاء الحساب بنجاح!');
   }).catch(function(err) {
-    alert('خطأ: ' + err.message);
+    alert('❌ فشل الحفظ: ' + err.message);
   });
 }
 
 function updateBalance(username, type) {
   var u = usersCache[username];
-  if (!u || !db) return;
+  if (!u) return;
   var logs = Array.isArray(u.logs) ? u.logs.slice() : [];
   var amt = parseInt(document.getElementById('amt_' + username).value) || 0;
   var newPts = Number(u.points) || 0;
@@ -245,8 +244,15 @@ function updateBalance(username, type) {
     newPts = 0;
     logs.unshift({ type: 'sub', text: 'تصفير الرصيد (0 🪙)', time: getNow() });
   }
-  openLogs[username] = true;
-  db.ref('royalUsers/' + username).update({ points: newPts, logs: logs });
+
+  dbReq('PATCH', 'royalUsers/' + encodeURIComponent(username), { points: newPts, logs: logs }).then(function() {
+    u.points = newPts;
+    u.logs = logs;
+    openLogs[username] = true;
+    renderUsers();
+  }).catch(function(err) {
+    alert('خطأ في تحديث الرصيد: ' + err.message);
+  });
 }
 
 function toggleLog(username) {
@@ -254,16 +260,20 @@ function toggleLog(username) {
   var el = document.getElementById('log_' + username);
   if (el) el.classList.toggle('show', !!openLogs[username]);
 }
-
 function clearUserLog(username) {
   if (!confirm('مسح سجل النقاط لهذا اللاعب؟')) return;
-  db.ref('royalUsers/' + username + '/logs').set([]);
+  dbReq('PUT', 'royalUsers/' + encodeURIComponent(username) + '/logs', []).then(function() {
+    if (usersCache[username]) usersCache[username].logs = [];
+    renderUsers();
+  });
 }
-
 function deleteUser(username) {
   if (!confirm('هل أنت متأكد من حذف هذا الحساب؟')) return;
-  delete openLogs[username];
-  db.ref('royalUsers/' + username).remove();
+  dbReq('DELETE', 'royalUsers/' + encodeURIComponent(username)).then(function() {
+    delete openLogs[username];
+    delete usersCache[username];
+    renderUsers();
+  });
 }
 
 function renderUsers() {
@@ -311,7 +321,6 @@ function renderUsers() {
 }
 
 function saveConfig() {
-  if (!db) return alert('قاعدة البيانات غير متصلة!');
   var rate = parseInt(document.getElementById('baseWinRate').value) || 60;
   var spinEnabled = document.getElementById('spinModeToggle').checked;
   var spinEvery = Math.max(1, parseInt(document.getElementById('guaranteedSpin').value) || 5);
@@ -323,7 +332,7 @@ function saveConfig() {
     return alert('يجب أن يكون الرصيد المستهدف (' + rescueTarget + ') أكبر من رصيد التفعيل (' + rescueTrigger + ')!');
   }
 
-  db.ref('gameConfig').update({
+  dbReq('PATCH', 'gameConfig', {
     baseWinRate: rate,
     guaranteedWinEnabled: spinEnabled,
     guaranteedWinEvery: spinEvery,
@@ -336,42 +345,8 @@ function saveConfig() {
     updatedAt: Date.now()
   }).then(function() {
     alert('✅ تم حفظ جميع إعدادات الألعاب بنجاح!');
-  });
-}
-
-if (db) {
-  db.ref('royalUsers').on('value', function(snapshot) {
-    usersCache = snapshot.val() || {};
-    renderUsers();
-  });
-
-  db.ref('gameConfig').once('value').then(function(snapshot) {
-    var savedCfg = snapshot.val();
-    if (savedCfg) {
-      if (savedCfg.baseWinRate) {
-        document.getElementById('baseWinRate').value = savedCfg.baseWinRate;
-        document.getElementById('winVal').innerText = savedCfg.baseWinRate + '%';
-      }
-      if (typeof savedCfg.guaranteedWinEnabled === 'boolean') {
-        document.getElementById('spinModeToggle').checked = savedCfg.guaranteedWinEnabled;
-      }
-      if (savedCfg.guaranteedWinEvery) {
-        document.getElementById('guaranteedSpin').value = savedCfg.guaranteedWinEvery;
-      }
-      if (typeof savedCfg.rescueEnabled === 'boolean') {
-        document.getElementById('rescueToggle').checked = savedCfg.rescueEnabled;
-      }
-      if (savedCfg.rescueTriggerBalance !== undefined) {
-        document.getElementById('rescueTrigger').value = savedCfg.rescueTriggerBalance;
-      }
-      if (savedCfg.rescueTargetBalance !== undefined) {
-        document.getElementById('rescueTarget').value = savedCfg.rescueTargetBalance;
-      }
-      toggleSpinInputs();
-      updateSpinPreview();
-      toggleRescueInputs();
-      updateRescuePreview();
-    }
+  }).catch(function(err) {
+    alert('❌ فشل الحفظ: ' + err.message);
   });
 }
 </script>
