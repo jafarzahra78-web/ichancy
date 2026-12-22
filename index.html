@@ -1611,11 +1611,10 @@ var gamesCatalog = [
     id:'v-crash', title:'طيارة المضاعفات', subTitle:'حتى 50x', cat:['all','new'], sub:'live',
     live:1124, prov:'Royal', provSub:'ORIGINALS', art:'art-crash', emoji:'🚀', playable:true
   },
-  {
-    id:'v-zeus', title:'Zeus Lightning', subTitle:'VIP SLOT', cat:['all','slots'], sub:'tv',
-    live:294, excl:true, art:'art-zeus', img:'7.png.jpg', emoji:'👑', playable:true
-  },{
-    id:'v-zeus', title:'Zeus Lightning', ...
+{
+    id:'v-zeus', title:'Zeus Lightning', subTitle:'...',
+    cat:['all','slots'], sub:'casino',
+    live:294, excl:true, art:'art-zeus', img:'...'
   },
   {
     id:'v-olympus', title:'Gates of Olympus 1000', subTitle:'6×5 • TUMBLE • x1000',
@@ -1624,9 +1623,7 @@ var gamesCatalog = [
     art:'art-mine', emoji:'⚡', playable:true
   }
 ];
-];
 var activeCat = 'all';
-
 function renderGames(){
   var q = (document.getElementById('gameSearch').value || '').trim().toLowerCase();
   var grid = document.getElementById('gamesGrid');
