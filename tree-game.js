@@ -449,8 +449,12 @@ function confirmBuyBonus(){
   spinTree(trees, false);
 }
 
-initTreeReels();
-renderGtBetPage(1);
+(function bootTreeGame(){
+  if (typeof window.pts === 'undefined') window.pts = 0;
+  if (typeof window.bet === 'undefined') window.bet = 3;
+  if (typeof window.betIdx === 'undefined') window.betIdx = 0;
+  if (typeof window.betSteps === 'undefined') window.betSteps = [3, 6, 10, 15, 30];
+  if (typeof window.gtBonusRunning === 'undefined
 ```[cite: 7]
 
 ### ملاحظة صغيرة قبل التشغيل
