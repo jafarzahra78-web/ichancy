@@ -1593,7 +1593,416 @@ function runCrash(){
 renderGames();
 syncUser();
 </script>
-<script src="olympus-1000.js"></script>
-<script src="./tree-game.js"></script>
+// ========== GOLDEN TREE (EMBEDDED FULL ENGINE) ==========
+var gtGridData = [];
+var gtBet = 10;
+var gtSpinning = false;
+var gtAuto = false;
+var gtTurbo = false;
+var gtX2 = false;
+var gtSound = true;
+var gtBonusRunning = false;
+var gtTier = 'mini';
+var gtModalBet = 10;
+var gtBooted = false;
+var gtWheelNext = Date.now() + 3600 * 1000;
+
+var GT_BETS = [5, 10, 25, 50, 100];
+var GT_TIERS = {
+  mini:    { mult: 50,  trees: 1, spins: 3, label: 'ميني بونص' },
+  super:   { mult: 150, trees: 2, spins: 5, label: 'سوبر شجرة' },
+  grand:   { mult: 350, trees: 3, spins: 8, label: 'جاكبوت ذهبي' },
+  mystery: { mult: 220, trees: 2, spins: 5, label: 'بونص غامض' }
+};
+var GT_SYMS = [
+  { id: 'wild',  img: './wild.pg.jpg',   fb: '🌳', mult: 12, wild: true },
+  { id: 'crown', img: './wild.pg.jpg',   fb: '👑', mult: 8 },
+  { id: 'plum',  img: './plum.pg.jpg',   fb: '🫐', mult: 5 },
+  { id: 'orange',img: './orange.pg.jpg', fb: '🍊', mult: 4 },
+  { id: 'lemon', img: './lemon.pg.jpg',  fb: '🍋', mult: 3 }
+];
+
+function gtTone(freq, dur, type){
+  if(!gtSound) return;
+  try{
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!gtTone._ctx) gtTone._ctx = new Ctx();
+    var ctx = gtTone._ctx;
+    if(ctx.state === 'suspended') ctx.resume();
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  }catch(e){}
+}
+
+function gtPickSym(allowWild){
+  var r = Math.random();
+  if(allowWild && r < (gtX2 ? 0.16 : 0.10)) return GT_SYMS[0];
+  if(r < 0.34) return GT_SYMS[4];
+  if(r < 0.58) return GT_SYMS[3];
+  if(r < 0.80) return GT_SYMS[2];
+  return GT_SYMS[1];
+}
+
+function bootTreeGame(){
+  var grid = document.getElementById('tGrid');
+  if(!grid) return;
+  if(!gtBooted){
+    gtGridData = [];
+    for(var c = 0; c < 5; c++){
+      var col = [];
+      for(var r = 0; r < 3; r++) col.push(gtPickSym(r === 1 && c === 2));
+      gtGridData.push(col);
+    }
+    gtBooted = true;
+  }
+  renderTreeGrid();
+  updateGtBuyPrices();
+  upd();
+}
+
+function renderTreeGrid(winMap, treeCols){
+  var grid = document.getElementById('tGrid');
+  if(!grid) return;
+  winMap = winMap || {};
+  treeCols = treeCols || {};
+  var html = '';
+  for(var c = 0; c < 5; c++){
+    var reelCls = 'gt-reel' + (gtSpinning ? ' spinning' : '');
+    html += '<div class="' + reelCls + '" id="gtReel' + c + '">';
+    for(var r = 0; r < 3; r++){
+      var sym = (gtGridData[c] && gtGridData[c][r]) || GT_SYMS[4];
+      var key = c + '_' + r;
+      var cls = 'gt-cell';
+      if(sym.wild) cls += ' is-wild';
+      if(winMap[key]) cls += ' win';
+      if(treeCols[c]) cls += ' tree-expand';
+      html += '<div class="' + cls + '">' +
+        '<img src="' + sym.img + '" alt="' + sym.id + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
+        '<span class="gt-fallback">' + sym.fb + '</span>' +
+      '</div>';
+    }
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function setGtBet(val, el){
+  gtBet = val;
+  bet = val;
+  gtModalBet = val;
+  document.querySelectorAll('#gtChips .gt-chip').forEach(function(b){
+    b.classList.toggle('active', Number(b.dataset.bet) === val);
+  });
+  updateGtBuyPrices();
+  upd();
+}
+
+function gtCycleBet(){
+  var idx = GT_BETS.indexOf(gtBet);
+  var next = GT_BETS[(idx + 1) % GT_BETS.length];
+  var btn = document.querySelector('#gtChips .gt-chip[data-bet="' + next + '"]');
+  setGtBet(next, btn);
+  gtTone(520, 0.07, 'sine');
+}
+
+function gtToggleX2(){
+  gtX2 = !gtX2;
+  var b = document.getElementById('gtX2Btn');
+  if(b) b.classList.toggle('on', gtX2);
+  showToast(gtX2 ? 'تم تفعيل 2x لزيادة فرصة الشجرة' : 'تم إيقاف 2x');
+}
+
+function gtToggleTurbo(){
+  gtTurbo = !gtTurbo;
+  var b = document.getElementById('gtTurboBtn');
+  if(b) b.classList.toggle('on', gtTurbo);
+  showToast(gtTurbo ? 'وضع التوربو مفعّل ⚡' : 'وضع التوربو متوقف');
+}
+
+function gtToggleAuto(){
+  gtAuto = !gtAuto;
+  var b = document.getElementById('gtAutoBtn');
+  if(b) b.classList.toggle('on', gtAuto);
+  showToast(gtAuto ? 'الدوران التلقائي مفعّل' : 'تم إيقاف الدوران التلقائي');
+  if(gtAuto && !gtSpinning) spinTree();
+}
+
+function gtToggleSound(){
+  gtSound = !gtSound;
+  var b = document.getElementById('gtSoundBtn');
+  if(b) b.textContent = gtSound ? '🔊' : '🔇';
+}
+
+function gtShowInfo(){
+  showToast('3+ رموز متطابقة من اليسار تربح • Wild الشجرة تتوسع على العمود');
+}
+
+function gtHideBigWin(){
+  var ov = document.getElementById('gtBigWin');
+  if(ov) ov.classList.remove('show');
+}
+
+function gtShowBigWin(amt, title, sub){
+  var ov = document.getElementById('gtBigWin');
+  if(!ov) return;
+  document.getElementById('gtBwTitle').textContent = title || 'BIG WIN!';
+  document.getElementById('gtBwAmt').textContent = '+' + fmt(amt);
+  document.getElementById('gtBwSub').textContent = sub || 'اضغط للمتابعة';
+  ov.classList.add('show');
+  gtTone(780, 0.35, 'triangle');
+}
+
+function gtMaybeShowSplash(){
+  if(localStorage.getItem('gtSkipIntro') === '1') return;
+  var sp = document.getElementById('gtSplash');
+  var fill = document.getElementById('gtSplashFill');
+  if(!sp || !fill) return;
+  sp.classList.add('show');
+  fill.style.width = '0%';
+  setTimeout(function(){ fill.style.width = '100%'; }, 40);
+  clearTimeout(gtMaybeShowSplash._tm);
+  gtMaybeShowSplash._tm = setTimeout(function(){
+    sp.classList.remove('show');
+    var intro = document.getElementById('gtIntro');
+    if(intro) intro.classList.add('show');
+  }, 1400);
+}
+
+function gtSkipSplash(){
+  clearTimeout(gtMaybeShowSplash._tm);
+  var sp = document.getElementById('gtSplash');
+  if(sp) sp.classList.remove('show');
+  var intro = document.getElementById('gtIntro');
+  if(intro) intro.classList.add('show');
+}
+
+function gtCloseIntro(){
+  var chk = document.getElementById('gtDontShowIntro');
+  if(chk && chk.checked) localStorage.setItem('gtSkipIntro', '1');
+  var intro = document.getElementById('gtIntro');
+  if(intro) intro.classList.remove('show');
+}
+
+function updateGtBuyPrices(){
+  var baseBet = gtModalBet || gtBet || 10;
+  var pMini = baseBet * 50;
+  var pSuper = baseBet * 150;
+  var pGrand = baseBet * 350;
+  var pMyst = baseBet * 220;
+
+  var map = {
+    gtCostMini: pMini, gtCostSuper: pSuper, gtCostGrand: pGrand,
+    gtBbPriceMini: pMini, gtBbPriceSuper: pSuper, gtBbPriceGrand: pGrand, gtBbPriceMystery: pMyst
+  };
+  Object.keys(map).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.textContent = fmt(map[id]);
+  });
+
+  var prices = { mini: pMini, super: pSuper, grand: pGrand, mystery: pMyst };
+  document.querySelectorAll('#gtBuyModal .gt-bb-opt').forEach(function(opt){
+    var t = opt.dataset.tier;
+    var ok = pts >= (prices[t] || 0);
+    opt.classList.toggle('affordable', ok);
+    opt.classList.toggle('locked', !ok);
+    opt.classList.toggle('selected', t === gtTier);
+  });
+
+  var pill = document.getElementById('gtBbBetPill');
+  if(pill) pill.textContent = 'الرهان: ' + fmt(baseBet);
+  var minus = document.getElementById('gtBbMinus');
+  if(minus) minus.classList.toggle('minus-dim', GT_BETS.indexOf(baseBet) <= 0);
+  var buyBtn = document.getElementById('gtBbBuyBtn');
+  if(buyBtn) buyBtn.classList.toggle('disabled', pts < (prices[gtTier] || 0));
+}
+
+function openGtBuyModal(){
+  gtModalBet = gtBet;
+  updateGtBuyPrices();
+  var m = document.getElementById('gtBuyModal');
+  if(m) m.classList.add('show');
+}
+function closeGtBuyModal(){
+  var m = document.getElementById('gtBuyModal');
+  if(m) m.classList.remove('show');
+}
+function selectGtTier(t){
+  gtTier = t;
+  updateGtBuyPrices();
+}
+function stepGtModalBet(dir){
+  var idx = GT_BETS.indexOf(gtModalBet);
+  if(idx === -1) idx = 1;
+  var next = Math.max(0, Math.min(GT_BETS.length - 1, idx + dir));
+  gtModalBet = GT_BETS[next];
+  setGtBet(gtModalBet, document.querySelector('#gtChips .gt-chip[data-bet="' + gtModalBet + '"]'));
+}
+function confirmGtModalBuy(){
+  var cfg = GT_TIERS[gtTier] || GT_TIERS.mini;
+  var cost = (gtModalBet || gtBet) * cfg.mult;
+  if(pts < cost) return showToast('الرصيد غير كافٍ لشراء هذا البونص');
+  pts -= cost; upd();
+  closeGtBuyModal();
+  gtRunBonusRound(cfg, gtModalBet || gtBet);
+}
+function gtBuyBonus(tier){
+  var cfg = GT_TIERS[tier] || GT_TIERS.mini;
+  var cost = gtBet * cfg.mult;
+  if(pts < cost) return showToast('الرصيد غير كافٍ');
+  pts -= cost; upd();
+  gtRunBonusRound(cfg, gtBet);
+}
+
+function gtRunBonusRound(cfg, activeBet){
+  if(gtBonusRunning) return;
+  gtBonusRunning = true;
+  var st = document.getElementById('tStat');
+  var totalWin = 0;
+  var step = 0;
+
+  function nextBonusSpin(){
+    if(step >= cfg.spins){
+      gtBonusRunning = false;
+      pts += totalWin; upd();
+      if(totalWin >= activeBet * 15) gtShowBigWin(totalWin, cfg.label + '!', cfg.spins + ' لفات بونص');
+      else if(st) st.textContent = 'انتهى البونص — مجموع الربح: ' + fmt(totalWin);
+      return;
+    }
+    step++;
+    if(st) st.textContent = cfg.label + ' • لفة ' + step + '/' + cfg.spins;
+    var forcedCols = {};
+    for(var i = 0; i < cfg.trees; i++) forcedCols[(step + i) % 5] = true;
+    gtExecuteSpin(0, forcedCols, activeBet, function(win){
+      totalWin += win;
+      setTimeout(nextBonusSpin, gtTurbo ? 260 : 520);
+    });
+  }
+  nextBonusSpin();
+}
+
+function spinTree(forcedCost, forcedTreeCols, activeBet, onDone){
+  if(gtSpinning && !onDone) return;
+  var stake = activeBet || gtBet;
+  var cost = (typeof forcedCost === 'number') ? forcedCost : (stake + (gtX2 ? Math.ceil(stake * 0.25) : 0));
+  if(!onDone){
+    if(pts < cost){
+      gtAuto = false;
+      var ab = document.getElementById('gtAutoBtn');
+      if(ab) ab.classList.remove('on');
+      return showToast('الرصيد غير كافٍ للدوران');
+    }
+    pts -= cost; upd();
+  }
+  gtExecuteSpin(cost, forcedTreeCols, stake, function(win){
+    if(win > 0){ pts += win; upd(); }
+    if(onDone) return onDone(win);
+    if(gtAuto && pts >= (gtBet + (gtX2 ? Math.ceil(gtBet * 0.25) : 0))){
+      setTimeout(function(){ if(gtAuto && !gtSpinning) spinTree(); }, gtTurbo ? 280 : 650);
+    } else {
+      gtAuto = false;
+      var ab = document.getElementById('gtAutoBtn');
+      if(ab) ab.classList.remove('on');
+    }
+  });
+}
+
+function gtExecuteSpin(cost, forcedTreeCols, stake, done){
+  gtSpinning = true;
+  var btn = document.getElementById('gtSpinBtn');
+  var st = document.getElementById('tStat');
+  if(btn) btn.disabled = true;
+  if(st) st.textContent = 'جاري الدوران...';
+  gtTone(320, 0.12, 'sawtooth');
+
+  var ticks = 0;
+  var maxTicks = gtTurbo ? 5 : 10;
+  var iv = setInterval(function(){
+    for(var c = 0; c < 5; c++){
+      for(var r = 0; r < 3; r++) gtGridData[c][r] = gtPickSym(true);
+    }
+    renderTreeGrid();
+    ticks++;
+    if(ticks >= maxTicks){
+      clearInterval(iv);
+      var treeCols = forcedTreeCols || {};
+      for(var c2 = 0; c2 < 5; c2++){
+        if(!treeCols[c2] && Math.random() < (gtX2 ? 0.24 : 0.14)) treeCols[c2] = true;
+        if(treeCols[c2]){
+          for(var r2 = 0; r2 < 3; r2++) gtGridData[c2][r2] = GT_SYMS[0];
+        }
+      }
+
+      var winMap = {};
+      var totalWin = 0;
+      for(var row = 0; row < 3; row++){
+        var base = gtGridData[0][row];
+        var streak = 1;
+        for(var col = 1; col < 5; col++){
+          var cur = gtGridData[col][row];
+          if(cur.id === base.id || cur.wild || base.wild) streak++;
+          else break;
+        }
+        if(streak >= 3){
+          var mult = (base.mult || 3) * (streak - 2);
+          var treeBonus = Object.keys(treeCols).length;
+          if(treeBonus > 0) mult *= (1 + treeBonus * 0.5);
+          totalWin += Math.round(stake * mult * 0.45);
+          for(var k = 0; k < streak; k++) winMap[k + '_' + row] = true;
+        }
+      }
+
+      gtSpinning = false;
+      if(btn) btn.disabled = false;
+      renderTreeGrid(winMap, treeCols);
+
+      var scr = document.getElementById('gtScreen');
+      if(Object.keys(treeCols).length >= 2 && scr){
+        scr.classList.remove('shake');
+        void scr.offsetWidth;
+        scr.classList.add('shake');
+      }
+
+      if(totalWin > 0){
+        if(st) st.textContent = 'ربحت ' + fmt(totalWin) + ' نقطة!';
+        gtTone(640, 0.2, 'triangle');
+        if(totalWin >= stake * 20) gtShowBigWin(totalWin, 'MEGA TREE WIN!', 'مضاعفات الشجرة الذهبية');
+      } else {
+        if(st) st.textContent = 'لا يوجد فوز هذه اللفة — جرّب مرة أخرى';
+      }
+
+      var reelEl = document.getElementById('gtReel4');
+      if(reelEl){ reelEl.classList.add('stop-bounce'); setTimeout(function(){ reelEl.classList.remove('stop-bounce'); }, 240); }
+      if(done) done(totalWin);
+    }
+  }, gtTurbo ? 55 : 80);
+}
+
+function gtSpinWheel(){
+  if(Date.now() < gtWheelNext){
+    var rem = Math.max(1, Math.ceil((gtWheelNext - Date.now()) / 1000));
+    return showToast('العجلة متاحة بعد ' + rem + ' ثانية');
+  }
+  gtWheelNext = Date.now() + 60 * 1000;
+  var prize = [100, 250, 500, 1000][Math.floor(Math.random() * 4)];
+  pts += prize; upd();
+  gtShowBigWin(prize, 'WHEEL BONUS!', 'مكافأة عجلة الحظ');
+}
+
+setInterval(function(){
+  var el = document.getElementById('gtWheelTimer');
+  if(!el) return;
+  var diff = Math.max(0, Math.floor((gtWheelNext - Date.now()) / 1000));
+  var h = String(Math.floor(diff / 3600)).padStart(2, '0');
+  var m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+  var s = String(diff % 60).padStart(2, '0');
+  el.textContent = h + ':' + m + ':' + s;
+}, 1000);
 </body>
 </html>
