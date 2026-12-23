@@ -557,7 +557,7 @@ body.gt-fullscreen .topbar,
 body.gt-fullscreen .bottom-nav{display:none!important}
 body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
 
-/* ========== GOLDEN TREE CLONE (IMG_5155) ========== */
+/* ========== GOLDEN TREE CLONE ========== */
 #v-tree.game-shell{padding:0;min-height:100vh}
 .gt-screen{
   position:relative;overflow:hidden;min-height:100vh;
@@ -587,7 +587,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   background:#142842;border:1px solid rgba(255,255,255,.12);
   color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;
 }
-
 .gt-jackpots{
   display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
   padding:7px 7px 4px;background:rgba(6,14,28,.85);
@@ -599,7 +598,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
 }
 .gt-jp-pill i{font-style:normal;font-size:11px;line-height:1}
 .gt-jp-pill span{font-size:9.5px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
-
 .gt-stage{
   position:relative;flex:1;display:flex;flex-direction:column;
   justify-content:space-between;padding:8px 10px 10px;
@@ -629,7 +627,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   background:#ef4444;color:#fff;font-size:10px;font-weight:900;
   width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
 }
-
 .gt-logo-wrap{text-align:center;margin:22px 0 8px}
 .gt-logo-box{
   display:inline-block;padding:2px 14px;border-radius:8px;
@@ -649,8 +646,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.85));
   direction:ltr;
 }
-
-/* 5 tall vertical framed reel strips (NO inner horizontal cell lines) */
 .gt-grid{
   direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
   background:transparent;padding:4px 2px;margin:4px 0 6px;position:relative;
@@ -673,13 +668,10 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   pointer-events:none;user-select:none;
 }
 .gt-cell .gt-fallback{font-size:32px;display:none}
-.gt-cell.is-wild{
-  background:radial-gradient(circle,rgba(250,204,21,.28) 0%,transparent 75%);
-}
+.gt-cell.is-wild{background:radial-gradient(circle,rgba(250,204,21,.28) 0%,transparent 75%)}
 .gt-cell.win{
   background:radial-gradient(circle,rgba(250,204,21,.34) 0%,transparent 80%);
-  animation:gtWinPulse .65s ease-in-out infinite alternate;
-  z-index:2;
+  animation:gtWinPulse .65s ease-in-out infinite alternate;z-index:2;
 }
 .gt-cell.tree-land{animation:gtTreeLand .42s cubic-bezier(.22,1.4,.36,1)}
 .gt-cell.tree-expand{
@@ -688,61 +680,28 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
 }
 .gt-reel.spinning .gt-cell img{animation:gtSpinBlur .14s linear infinite;opacity:.75}
 .gt-reel.stop-bounce{animation:gtReelBounce .22s ease-out}
-@keyframes gtSpinBlur{
-  0%{transform:translateY(-16px) scaleY(1.2);filter:blur(1.5px)}
-  50%{transform:translateY(0) scaleY(1.25);filter:blur(2px)}
-  100%{transform:translateY(16px) scaleY(1.2);filter:blur(1.5px)}
-}
-@keyframes gtReelBounce{
-  0%{transform:translateY(-10px)}55%{transform:translateY(5px)}100%{transform:translateY(0)}
-}
-@keyframes gtTreeLand{
-  0%{transform:scale(.4) rotate(-8deg)}60%{transform:scale(1.18) rotate(3deg)}100%{transform:scale(1) rotate(0)}
-}
-@keyframes gtTreeExpand{
-  0%{transform:scaleY(.2);opacity:.4}65%{transform:scaleY(1.12);opacity:1}100%{transform:scaleY(1);opacity:1}
-}
-@keyframes gtWinPulse{
-  0%{transform:scale(1);filter:drop-shadow(0 0 6px #facc15)}
-  100%{transform:scale(1.09);filter:drop-shadow(0 0 16px #fef08a)}
-}
-@keyframes gtShake{
-  0%,100%{transform:translate(0)}20%{transform:translate(-5px,4px)}
-  40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}
-}
+@keyframes gtSpinBlur{0%{transform:translateY(-16px) scaleY(1.2);filter:blur(1.5px)}50%{transform:translateY(0) scaleY(1.25);filter:blur(2px)}100%{transform:translateY(16px) scaleY(1.2);filter:blur(1.5px)}}
+@keyframes gtReelBounce{0%{transform:translateY(-10px)}55%{transform:translateY(5px)}100%{transform:translateY(0)}}
+@keyframes gtTreeLand{0%{transform:scale(.4) rotate(-8deg)}60%{transform:scale(1.18) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes gtTreeExpand{0%{transform:scaleY(.2);opacity:.4}65%{transform:scaleY(1.12);opacity:1}100%{transform:scaleY(1);opacity:1}}
+@keyframes gtWinPulse{0%{transform:scale(1);filter:drop-shadow(0 0 6px #facc15)}100%{transform:scale(1.09);filter:drop-shadow(0 0 16px #fef08a)}}
+@keyframes gtShake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,4px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}
 .gt-screen.shake{animation:gtShake .38s ease-in-out}
-
-.gt-stat{
-  text-align:center;font-size:13px;font-weight:800;color:#fef08a;
-  min-height:22px;margin:2px 0 6px;text-shadow:0 2px 6px rgba(0,0,0,.85);
-}
-
-/* 5 pill bet chips */
-.gt-chips{
-  direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 14px;
-}
+.gt-stat{text-align:center;font-size:13px;font-weight:800;color:#fef08a;min-height:22px;margin:2px 0 6px;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.gt-chips{direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 14px}
 .gt-chip{
   background:radial-gradient(circle at 50% 0%,#4b465c 0%,#231d32 85%);
   border:1.5px solid rgba(255,255,255,.32);color:#fff;
   padding:8px 2px;border-radius:999px;font-size:13.5px;font-weight:800;
   cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.45);transition:.16s;
 }
-.gt-chip.active{
-  border-color:#facc15;color:#fef08a;
-  box-shadow:0 0 12px rgba(250,204,21,.45), inset 0 0 8px rgba(250,204,21,.15);
-}
-
-/* Controls area matching screenshot */
-.gt-ctrl-wrap{
-  direction:ltr;display:grid;grid-template-columns:1fr auto 1fr;
-  align-items:center;gap:8px;padding:0 2px 8px;
-}
+.gt-chip.active{border-color:#facc15;color:#fef08a;box-shadow:0 0 12px rgba(250,204,21,.45), inset 0 0 8px rgba(250,204,21,.15)}
+.gt-ctrl-wrap{direction:ltr;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 2px 8px}
 .gt-ctrl-left{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .gt-buy-btn{
   width:96px;padding:8px 6px;border-radius:10px;cursor:pointer;
   background:linear-gradient(180deg,#7c3aed 0%,#5b21b6 65%,#4c1d95 100%);
-  border:2px solid #facc15;
-  box-shadow:0 0 0 2px #9333ea inset, 0 0 14px rgba(250,204,21,.5);
+  border:2px solid #facc15;box-shadow:0 0 0 2px #9333ea inset, 0 0 14px rgba(250,204,21,.5);
   color:#fef08a;text-align:center;line-height:1.15;
 }
 .gt-buy-btn b{display:block;font-size:15px;font-weight:900}
@@ -757,7 +716,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
 }
 .gt-round-btn.on{border-color:#facc15;color:#fde047;box-shadow:0 0 12px rgba(250,204,21,.55)}
 .gt-round-btn:active{transform:scale(.92)}
-
 .gt-spin-btn{
   width:104px;height:104px;border-radius:50%;
   background:radial-gradient(circle at 50% 40%,#3f3a4d 0%,#171321 68%,#0c0912 100%);
@@ -773,7 +731,6 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
 .gt-spin-btn:active{transform:scale(.93)}
 .gt-spin-btn:disabled{opacity:.55}
 .gt-ctrl-right{display:flex;justify-content:flex-end;align-items:flex-end;gap:8px;align-self:end}
-
 .gt-bonus-menu{
   display:none;grid-template-columns:repeat(3,1fr);gap:6px;
   margin-bottom:8px;padding:8px;border-radius:12px;
@@ -784,20 +741,15 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   background:linear-gradient(180deg,#6d28d9,#3b0764);color:#fde047;
   border:1px solid #facc15;border-radius:10px;padding:8px 4px;font-size:12px;cursor:pointer;line-height:1.4;
 }
-
 .gt-footer-bar{
   direction:ltr;height:38px;background:rgba(6,6,14,.92);
   border-top:1px solid rgba(255,255,255,.12);
   display:flex;align-items:center;justify-content:space-between;padding:0 12px;
   font-size:12.5px;font-weight:700;color:#e2e8f0;
 }
-.gt-foot-bal{color:#facc15;font-weight:800}
-.gt-foot-bal b{color:#fff}
+.gt-foot-bal{color:#facc15;font-weight:800}.gt-foot-bal b{color:#fff}
 .gt-foot-icons{display:flex;gap:12px;align-items:center}
-.gt-foot-icons button{
-  background:transparent;border:none;color:#fff;font-size:17px;cursor:pointer;padding:2px;
-}
-
+.gt-foot-icons button{background:transparent;border:none;color:#fff;font-size:17px;cursor:pointer;padding:2px}
 .gt-bigwin-overlay{
   position:absolute;inset:0;z-index:40;
   background:radial-gradient(circle,rgba(126,34,206,.92) 0%,rgba(12,2,26,.96) 80%);
@@ -805,417 +757,174 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   padding:16px;text-align:center;
 }
 .gt-bigwin-overlay.show{display:flex;animation:gtTreeLand .4s ease-out}
-.gt-bigwin-overlay h2{
-  font-size:34px;font-weight:900;color:#fde047;
-  text-shadow:0 0 22px #facc15, 0 3px 6px #000;margin-bottom:6px;
-}
+.gt-bigwin-overlay h2{font-size:34px;font-weight:900;color:#fde047;text-shadow:0 0 22px #facc15, 0 3px 6px #000;margin-bottom:6px}
 .gt-bigwin-overlay .bw-amt{font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 18px #facc15}
 .gt-bigwin-overlay .bw-sub{font-size:13px;color:#e9d5ff;margin-top:8px;font-weight:700}
 
-
-/* ========== GOLDEN TREE 6-SECOND LOADING SPLASH (IMG_5153) ========== */
-.gt-splash{
-  position:fixed;inset:0;z-index:260;
-  max-width:480px;margin:0 auto;
-  display:none;flex-direction:column;
-  background:
-    radial-gradient(circle at 50% 42%,rgba(168,85,247,.52),rgba(48,5,88,.92) 55%,#0e0120 100%);
-  overflow:hidden;
-}
+/* Splash, Intro, Buy Bonus, Modals, Drawer */
+.gt-splash{position:fixed;inset:0;z-index:260;max-width:480px;margin:0 auto;display:none;flex-direction:column;background:radial-gradient(circle at 50% 42%,rgba(168,85,247,.52),rgba(48,5,88,.92) 55%,#0e0120 100%);overflow:hidden}
 .gt-splash.show{display:flex}
-.gt-splash-stage{
-  position:relative;flex:1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:20px 24px 56px;overflow:hidden;
-}
-.gt-sp-float{
-  position:absolute;opacity:.55;filter:blur(3px);pointer-events:none;
-  animation:gtFloat 6s ease-in-out infinite alternate;
-}
+.gt-splash-stage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px 56px;overflow:hidden}
+.gt-sp-float{position:absolute;opacity:.55;filter:blur(3px);pointer-events:none;animation:gtFloat 6s ease-in-out infinite alternate}
 .gt-sp-float img{width:100%;height:100%;object-fit:contain}
-.gt-sp-rays{
-  position:relative;width:230px;height:210px;
-  display:flex;align-items:center;justify-content:center;
-}
-.gt-sp-rays::before{
-  content:"";position:absolute;inset:-46px;border-radius:50%;
-  background:repeating-conic-gradient(
-    from 0deg,
-    rgba(250,204,21,.34) 0deg 6deg,
-    transparent 6deg 18deg
-  );
-  -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 70%);
-  mask-image:radial-gradient(circle,#000 18%,transparent 70%);
-  animation:gtRaySpin 18s linear infinite;
-}
-.gt-sp-rays::after{
-  content:"";position:absolute;inset:-10px;border-radius:50%;
-  background:radial-gradient(circle,rgba(253,224,71,.52) 0%,rgba(234,179,8,.18) 42%,transparent 70%);
-}
-.gt-sp-tree{
-  position:relative;z-index:2;width:205px;height:205px;object-fit:contain;
-  filter:drop-shadow(0 0 22px rgba(250,204,21,.75));
-  animation:gtTreePulse 1.8s ease-in-out infinite alternate;
-}
-.gt-sp-bar-wrap{
-  width:84%;max-width:340px;height:26px;margin-top:36px;
-  background:linear-gradient(180deg,#f59e0b 0%,#b45309 55%,#d97706 100%);
-  border:2.5px solid #fde047;border-radius:8px;padding:2px;
-  box-shadow:0 0 18px rgba(250,204,21,.45), inset 0 2px 6px rgba(0,0,0,.45);
-  overflow:hidden;position:relative;z-index:2;
-}
-.gt-sp-bar-fill{
-  width:0%;height:100%;border-radius:5px;
-  background:linear-gradient(180deg,#86efac 0%,#4ade80 18%,#22c55e 52%,#15803d 100%);
-  box-shadow:0 0 12px rgba(74,222,128,.75);
-  transition:width 6s linear;
-}
+.gt-sp-rays{position:relative;width:230px;height:210px;display:flex;align-items:center;justify-content:center}
+.gt-sp-rays::before{content:"";position:absolute;inset:-46px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(250,204,21,.34) 0deg 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 70%);mask-image:radial-gradient(circle,#000 18%,transparent 70%);animation:gtRaySpin 18s linear infinite}
+.gt-sp-rays::after{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.52) 0%,rgba(234,179,8,.18) 42%,transparent 70%)}
+.gt-sp-tree{position:relative;z-index:2;width:205px;height:205px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(250,204,21,.75));animation:gtTreePulse 1.8s ease-in-out infinite alternate}
+.gt-sp-bar-wrap{width:84%;max-width:340px;height:26px;margin-top:36px;background:linear-gradient(180deg,#f59e0b 0%,#b45309 55%,#d97706 100%);border:2.5px solid #fde047;border-radius:8px;padding:2px;box-shadow:0 0 18px rgba(250,204,21,.45), inset 0 2px 6px rgba(0,0,0,.45);overflow:hidden;position:relative;z-index:2}
+.gt-sp-bar-fill{width:0%;height:100%;border-radius:5px;background:linear-gradient(180deg,#86efac 0%,#4ade80 18%,#22c55e 52%,#15803d 100%);box-shadow:0 0 12px rgba(74,222,128,.75);transition:width 6s linear}
 @keyframes gtRaySpin{to{transform:rotate(360deg)}}
 @keyframes gtTreePulse{from{transform:scale(.97)}to{transform:scale(1.04)}}
 @keyframes gtFloat{from{transform:translateY(-10px) rotate(-6deg)}to{transform:translateY(12px) rotate(8deg)}}
 
-
-/* ========== GOLDEN TREE INTRO SCREEN (IMG_5154) ========== */
-.gt-intro{
-  position:fixed;inset:0;z-index:265;
-  max-width:480px;margin:0 auto;
-  display:none;flex-direction:column;
-  background:
-    radial-gradient(circle at 22% 24%,rgba(168,85,247,.5),transparent 42%),
-    radial-gradient(circle at 78% 72%,rgba(147,51,234,.45),transparent 44%),
-    linear-gradient(180deg,#2c0559 0%,#1a0338 55%,#0b0118 100%);
-  overflow:hidden;
-}
+.gt-intro{position:fixed;inset:0;z-index:265;max-width:480px;margin:0 auto;display:none;flex-direction:column;background:radial-gradient(circle at 22% 24%,rgba(168,85,247,.5),transparent 42%),radial-gradient(circle at 78% 72%,rgba(147,51,234,.45),transparent 44%),linear-gradient(180deg,#2c0559 0%,#1a0338 55%,#0b0118 100%);overflow:hidden}
 .gt-intro.show{display:flex}
-.gt-intro-stage{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:16px 10px 36px;
-}
-.gt-intro-reels{
-  direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
-  width:100%;max-width:400px;margin:14px 0 38px;
-}
-.gt-intro-col{
-  position:relative;height:218px;border-radius:10px;
-  border:2px solid #eab308;overflow:visible;
-  background:
-    radial-gradient(circle at 50% 35%,#3b82f6 0%,#1e1b4b 55%,#0c0a24 100%);
-  box-shadow:0 0 14px rgba(250,204,21,.35), inset 0 0 12px rgba(0,0,0,.55);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding-bottom:6px;
-}
-.gt-intro-col img{
-  position:absolute;top:-14px;left:-14%;width:128%;height:192px;
-  object-fit:contain;pointer-events:none;
-  filter:drop-shadow(0 0 12px rgba(250,204,21,.55));
-}
-.gt-intro-mult{
-  position:relative;z-index:3;
-  font-size:24px;font-weight:900;letter-spacing:-.5px;
-  background:linear-gradient(180deg,#fef08a 0%,#fbbf24 55%,#b45309 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 6px rgba(250,204,21,.45));
-  line-height:1;
-}
-.gt-play-btn{
-  width:210px;height:52px;border-radius:12px;cursor:pointer;
-  background:linear-gradient(180deg,#86efac 0%,#4ade80 18%,#22c55e 52%,#15803d 100%);
-  border:3.5px solid #fde047;
-  box-shadow:0 0 18px rgba(250,204,21,.55), inset 0 2px 3px rgba(255,255,255,.5);
-  color:#fff;font-size:21px;font-weight:900;
-  text-shadow:0 2px 4px rgba(0,0,0,.45);
-  transition:.15s;
-}
+.gt-intro-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 10px 36px}
+.gt-intro-reels{direction:ltr;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:400px;margin:14px 0 38px}
+.gt-intro-col{position:relative;height:218px;border-radius:10px;border:2px solid #eab308;overflow:visible;background:radial-gradient(circle at 50% 35%,#3b82f6 0%,#1e1b4b 55%,#0c0a24 100%);box-shadow:0 0 14px rgba(250,204,21,.35), inset 0 0 12px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px}
+.gt-intro-col img{position:absolute;top:-14px;left:-14%;width:128%;height:192px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 12px rgba(250,204,21,.55))}
+.gt-intro-mult{position:relative;z-index:3;font-size:24px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(180deg,#fef08a 0%,#fbbf24 55%,#b45309 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 6px rgba(250,204,21,.45));line-height:1}
+.gt-play-btn{width:210px;height:52px;border-radius:12px;cursor:pointer;background:linear-gradient(180deg,#86efac 0%,#4ade80 18%,#22c55e 52%,#15803d 100%);border:3.5px solid #fde047;box-shadow:0 0 18px rgba(250,204,21,.55), inset 0 2px 3px rgba(255,255,255,.5);color:#fff;font-size:21px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.45);transition:.15s}
 .gt-play-btn:active{transform:scale(.95)}
-.gt-dont-show{
-  display:flex;align-items:center;gap:10px;margin-top:20px;
-  color:#f8fafc;font-size:15px;font-weight:700;cursor:pointer;user-select:none;
-}
-.gt-dont-show input{
-  width:22px;height:22px;accent-color:#22c55e;cursor:pointer;
-}
+.gt-dont-show{display:flex;align-items:center;gap:10px;margin-top:20px;color:#f8fafc;font-size:15px;font-weight:700;cursor:pointer;user-select:none}
+.gt-dont-show input{width:22px;height:22px;accent-color:#22c55e;cursor:pointer}
 
-
-/* ========== GOLDEN TREE BUY BONUS MODAL (IMG_5157) ========== */
-.gt-bb-backdrop{
-  position:fixed;inset:0;z-index:275;
-  max-width:480px;margin:0 auto;
-  background:rgba(4,2,14,.82);backdrop-filter:blur(4px);
-  display:none;align-items:center;justify-content:center;padding:14px;
-}
+.gt-bb-backdrop{position:fixed;inset:0;z-index:275;max-width:480px;margin:0 auto;background:rgba(4,2,14,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:14px}
 .gt-bb-backdrop.show{display:flex}
-.gt-bb-card{
-  position:relative;width:100%;max-width:390px;
-  border-radius:16px;padding:16px 14px 20px;
-  background:linear-gradient(180deg,#1a1044 0%,#130833 55%,#190a40 100%);
-  border:3px solid #facc15;
-  box-shadow:0 0 0 1px #ef4444, 0 0 32px rgba(250,204,21,.3), 0 18px 42px rgba(0,0,0,.75);
-  text-align:center;
-}
-.gt-bb-ico{
-  position:absolute;top:12px;width:28px;height:28px;border-radius:50%;
-  background:transparent;border:1.5px solid rgba(255,255,255,.45);
-  color:#cbd5e1;font-size:15px;font-weight:800;display:grid;place-items:center;cursor:pointer;
-}
-.gt-bb-ico.help{left:12px}
-.gt-bb-ico.close{right:12px;border:none;font-size:20px}
-.gt-bb-title{
-  font-size:24px;font-weight:900;color:#fde047;letter-spacing:.6px;
-  text-shadow:0 2px 6px #000;margin-top:4px;
-}
-.gt-bb-max{
-  font-size:28px;font-weight:900;color:#facc15;direction:ltr;
-  text-shadow:0 0 10px rgba(168,85,247,.95), 0 2px 4px #000;
-  margin-bottom:14px;
-}
-.gt-bb-grid{
-  direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  margin-bottom:18px;
-}
-.gt-bb-opt{
-  border-radius:12px;overflow:hidden;cursor:pointer;
-  background:#1f124d;border:2.5px solid #e2c9a6;
-  transition:.18s;position:relative;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.gt-bb-opt.locked{
-  filter:grayscale(1) brightness(.9);
-  border-color:#d6d3d1;
-  background:#2d2c36;
-}
-.gt-bb-opt.affordable{
-  filter:none;
-  border-color:#facc15;
-  box-shadow:0 0 12px rgba(250,204,21,.28);
-}
-.gt-bb-opt.selected.affordable{
-  box-shadow:0 0 0 2px #fde047, 0 0 18px rgba(250,204,21,.75);
-  transform:scale(1.02);
-}
-.gt-bb-opt.selected.locked{
-  box-shadow:0 0 0 2px #fff;
-}
-.gt-bb-art{
-  height:92px;padding:8px 6px;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle,#3b1d7a 0%,#160b33 85%);
-  position:relative;
-}
-.gt-bb-tile{
-  width:64px;height:72px;border-radius:8px;
-  border:2px solid #eab308;
-  background:radial-gradient(circle,#1e3a8a 0%,#0b0d2e 85%);
-  display:grid;place-items:center;overflow:hidden;padding:2px;
-}
+.gt-bb-card{position:relative;width:100%;max-width:390px;border-radius:16px;padding:16px 14px 20px;background:linear-gradient(180deg,#1a1044 0%,#130833 55%,#190a40 100%);border:3px solid #facc15;box-shadow:0 0 0 1px #ef4444, 0 0 32px rgba(250,204,21,.3), 0 18px 42px rgba(0,0,0,.75);text-align:center}
+.gt-bb-ico{position:absolute;top:12px;width:28px;height:28px;border-radius:50%;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#cbd5e1;font-size:15px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.gt-bb-ico.help{left:12px}.gt-bb-ico.close{right:12px;border:none;font-size:20px}
+.gt-bb-title{font-size:24px;font-weight:900;color:#fde047;letter-spacing:.6px;text-shadow:0 2px 6px #000;margin-top:4px}
+.gt-bb-max{font-size:28px;font-weight:900;color:#facc15;direction:ltr;text-shadow:0 0 10px rgba(168,85,247,.95), 0 2px 4px #000;margin-bottom:14px}
+.gt-bb-grid{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.gt-bb-opt{border-radius:12px;overflow:hidden;cursor:pointer;background:#1f124d;border:2.5px solid #e2c9a6;transition:.18s;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.gt-bb-opt.locked{filter:grayscale(1) brightness(.9);border-color:#d6d3d1;background:#2d2c36}
+.gt-bb-opt.affordable{filter:none;border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.28)}
+.gt-bb-opt.selected.affordable{box-shadow:0 0 0 2px #fde047, 0 0 18px rgba(250,204,21,.75);transform:scale(1.02)}
+.gt-bb-opt.selected.locked{box-shadow:0 0 0 2px #fff}
+.gt-bb-art{height:92px;padding:8px 6px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#3b1d7a 0%,#160b33 85%);position:relative}
+.gt-bb-tile{width:64px;height:72px;border-radius:8px;border:2px solid #eab308;background:radial-gradient(circle,#1e3a8a 0%,#0b0d2e 85%);display:grid;place-items:center;overflow:hidden;padding:2px}
 .gt-bb-tile img{width:100%;height:100%;object-fit:contain}
-.gt-bb-pair{display:flex;gap:4px;align-items:center;justify-content:center}
-.gt-bb-pair .gt-bb-tile{width:54px;height:68px}
-.gt-bb-trio{position:relative;width:130px;height:76px;display:flex;align-items:center;justify-content:center}
-.gt-bb-trio .gt-bb-tile{width:52px;height:66px;position:absolute}
-.gt-bb-trio .gt-bb-tile.l{left:4px;transform:scale(.9);opacity:.9}
-.gt-bb-trio .gt-bb-tile.r{right:4px;transform:scale(.9);opacity:.9}
-.gt-bb-trio .gt-bb-tile.c{z-index:2;width:58px;height:74px;box-shadow:0 0 12px rgba(0,0,0,.7)}
-.gt-bb-myst{
-  display:grid;grid-template-columns:1fr 1fr;gap:3px;width:78px;height:74px;
-}
-.gt-bb-myst div{
-  border-radius:5px;border:1.5px solid #cbd5e1;
-  background:#161522;display:grid;place-items:center;
-  color:#fff;font-size:21px;font-weight:900;overflow:hidden;
-}
-.gt-bb-myst div img{width:100%;height:100%;object-fit:contain}
-.gt-bb-foot{
-  background:linear-gradient(180deg,#6d28d9,#4c1d95);
-  border-top:1.5px solid rgba(250,204,21,.5);
-  padding:5px 4px 6px;direction:rtl;
-}
-.gt-bb-opt.locked .gt-bb-foot{
-  background:#7b7b82;border-top-color:#a1a1aa;
-}
-.gt-bb-price{font-size:13px;font-weight:900;color:#fef08a;direction:ltr}
-.gt-bb-opt.locked .gt-bb-price{color:#fff}
-.gt-bb-sub{font-size:11px;font-weight:700;color:#e9d5ff}
-.gt-bb-opt.locked .gt-bb-sub{color:#f1f5f9}
+.gt-bb-pair{display:flex;gap:4px;align-items:center;justify-content:center}.gt-bb-pair .gt-bb-tile{width:54px;height:68px}
+.gt-bb-trio{position:relative;width:130px;height:76px;display:flex;align-items:center;justify-content:center}.gt-bb-trio .gt-bb-tile{width:52px;height:66px;position:absolute}.gt-bb-trio .gt-bb-tile.l{left:4px;transform:scale(.9);opacity:.9}.gt-bb-trio .gt-bb-tile.r{right:4px;transform:scale(.9);opacity:.9}.gt-bb-trio .gt-bb-tile.c{z-index:2;width:58px;height:74px;box-shadow:0 0 12px rgba(0,0,0,.7)}
+.gt-bb-myst{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:78px;height:74px}.gt-bb-myst div{border-radius:5px;border:1.5px solid #cbd5e1;background:#161522;display:grid;place-items:center;color:#fff;font-size:21px;font-weight:900;overflow:hidden}.gt-bb-myst div img{width:100%;height:100%;object-fit:contain}
+.gt-bb-foot{background:linear-gradient(180deg,#6d28d9,#4c1d95);border-top:1.5px solid rgba(250,204,21,.5);padding:5px 4px 6px;direction:rtl}
+.gt-bb-opt.locked .gt-bb-foot{background:#7b7b82;border-top-color:#a1a1aa}
+.gt-bb-price{font-size:13px;font-weight:900;color:#fef08a;direction:ltr}.gt-bb-opt.locked .gt-bb-price{color:#fff}
+.gt-bb-sub{font-size:11px;font-weight:700;color:#e9d5ff}.gt-bb-opt.locked .gt-bb-sub{color:#f1f5f9}
+.gt-bb-betrow{direction:ltr;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.gt-bb-step{width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:24px;font-weight:900;display:grid;place-items:center;line-height:1;border:2px solid #facc15;background:linear-gradient(180deg,#fde047,#ea580c);color:#1a0a00;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.gt-bb-step.minus-dim{background:linear-gradient(180deg,#e5e7eb,#9ca3af);border-color:#d1d5db;color:#111827}
+.gt-bb-betpill{flex:1;max-width:190px;height:40px;border-radius:9px;background:linear-gradient(180deg,#fef3c7 0%,#f5d07a 60%,#eab308 100%);border:2px solid #f59e0b;color:#1f1300;font-size:16px;font-weight:900;display:grid;place-items:center;box-shadow:inset 0 2px 4px rgba(255,255,255,.55)}
+.gt-bb-buy{width:136px;height:44px;border-radius:10px;cursor:pointer;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(180deg,#86efac 0%,#22c55e 52%,#15803d 100%);border:2.5px solid #fde047;box-shadow:0 0 16px rgba(34,197,94,.45)}
+.gt-bb-buy.disabled{background:linear-gradient(180deg,#d1e0d1,#8aa38c 55%,#769077);border-color:#e5e7eb;color:#f8fafc;box-shadow:none}
 
-.gt-bb-betrow{
-  direction:ltr;display:flex;align-items:center;justify-content:center;gap:10px;
-  margin-bottom:16px;
-}
-.gt-bb-step{
-  width:38px;height:38px;border-radius:8px;cursor:pointer;
-  font-size:24px;font-weight:900;display:grid;place-items:center;line-height:1;
-  border:2px solid #facc15;
-  background:linear-gradient(180deg,#fde047,#ea580c);color:#1a0a00;
-  box-shadow:0 3px 10px rgba(0,0,0,.45);
-}
-.gt-bb-step.minus-dim{
-  background:linear-gradient(180deg,#e5e7eb,#9ca3af);
-  border-color:#d1d5db;color:#111827;
-}
-.gt-bb-betpill{
-  flex:1;max-width:190px;height:40px;border-radius:9px;
-  background:linear-gradient(180deg,#fef3c7 0%,#f5d07a 60%,#eab308 100%);
-  border:2px solid #f59e0b;color:#1f1300;
-  font-size:16px;font-weight:900;display:grid;place-items:center;
-  box-shadow:inset 0 2px 4px rgba(255,255,255,.55);
-}
-.gt-bb-buy{
-  width:136px;height:44px;border-radius:10px;cursor:pointer;
-  font-size:18px;font-weight:900;color:#fff;
-  background:linear-gradient(180deg,#86efac 0%,#22c55e 52%,#15803d 100%);
-  border:2.5px solid #fde047;
-  box-shadow:0 0 16px rgba(34,197,94,.45);
-}
-.gt-bb-buy.disabled{
-  background:linear-gradient(180deg,#d1e0d1,#8aa38c 55%,#769077);
-  border-color:#e5e7eb;color:#f8fafc;box-shadow:none;
-}
-
-/* ========== MODALS & DRAWER ========== */
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(3,10,20,.82);
-  backdrop-filter:blur(4px);
-  z-index:200;display:none;align-items:center;justify-content:center;padding:18px;
-}
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,10,20,.82);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-backdrop.show{display:flex}
-.modal-card{
-  background:#0d2038;border:1.5px solid rgba(92,182,229,.45);
-  border-radius:18px;padding:24px 20px;width:100%;max-width:350px;text-align:center;
-  box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative;
-}
-.modal-close{
-  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.08);
-  border:none;color:#cbd5e1;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;
-}
+.modal-card{background:#0d2038;border:1.5px solid rgba(92,182,229,.45);border-radius:18px;padding:24px 20px;width:100%;max-width:350px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative}
+.modal-close{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.08);border:none;color:#cbd5e1;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px}
 .modal-card h2{color:var(--cyan-bright);margin-bottom:6px;font-size:21px}
 .modal-card p{font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.5}
-.modal-input{
-  width:100%;background:#071324;border:1px solid rgba(120,170,220,.25);
-  color:#fff;padding:12px;border-radius:10px;margin-bottom:10px;font-size:14px;outline:none;
-}
+.modal-input{width:100%;background:#071324;border:1px solid rgba(120,170,220,.25);color:#fff;padding:12px;border-radius:10px;margin-bottom:10px;font-size:14px;outline:none}
 .modal-input:focus{border-color:var(--cyan-bright)}
-.modal-submit{
-  width:100%;background:linear-gradient(90deg,#5cb6e5,#2b7de9);
-  color:#fff;border:none;padding:12px;border-radius:10px;
-  font-weight:900;font-size:15px;cursor:pointer;
-}
-
-.drawer-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:210;display:none;
-}
+.modal-submit{width:100%;background:linear-gradient(90deg,#5cb6e5,#2b7de9);color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:210;display:none}
 .drawer-backdrop.show{display:block}
-.drawer{
-  position:fixed;top:0;right:0;bottom:0;width:265px;
-  background:#0a1c33;border-left:1px solid rgba(92,182,229,.22);
-  z-index:220;padding:18px 14px;transform:translateX(100%);transition:.22s;
-}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:265px;background:#0a1c33;border-left:1px solid rgba(92,182,229,.22);z-index:220;padding:18px 14px;transform:translateX(100%);transition:.22s}
 .drawer.show{transform:translateX(0)}
-.drawer-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px;
-}
-.drawer-link{
-  display:flex;align-items:center;gap:10px;width:100%;
-  background:transparent;border:none;color:#e2e8f0;
-  padding:12px 10px;border-radius:10px;font-size:14px;font-weight:700;
-  cursor:pointer;text-align:right;
-}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.drawer-link{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:none;color:#e2e8f0;padding:12px 10px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-align:right}
 .drawer-link:hover{background:#122947}
-.toast{
-  position:fixed;top:70px;left:50%;transform:translateX(-50%);
-  background:#142d4f;border:1px solid var(--cyan);color:#fff;
-  padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;
-  z-index:300;display:none;box-shadow:0 8px 20px rgba(0,0,0,.45);
-}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#142d4f;border:1px solid var(--cyan);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;z-index:300;display:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .toast.show{display:block}
 </style>
 </head>
-  <body>
+<body>
 <div class="app">
   <!-- TOP HEADER -->
   <header class="topbar">
     <div class="topbar-right">
-      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="القائمة">
+      <button class="menu-btn" onclick="openDrawer()" aria-label="القائمة">
         <span></span><span></span><span></span>
       </button>
-      <div class="brand" onclick="openV('v-home')">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
-            <path d="M18.5 3L7 18h7l-1.5 11L25 14h-7l.5-11z" fill="url(#lg)"/>
-            <defs>
-              <linearGradient id="lg" x1="7" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#e0f2fe"/>
-                <stop offset="1" stop-color="#38bdf8"/>
-              </linearGradient>
-            </defs>
+      <div class="brand" onclick="goHome()">
+        <div class="brand-mark">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <path d="M18 3 L31 28 H24 L18 16 L12 28 H5 Z" fill="#5cb6e5"/>
+            <circle cx="18" cy="29" r="3.2" fill="#38bdf8"/>
           </svg>
-        </span>
-        <span class="brand-text">ichancy<b></b></span>
+        </div>
+        <div class="brand-text">ich<b>a</b>ncy</div>
       </div>
     </div>
 
     <div class="topbar-left">
       <div class="guest-controls" id="guestControls">
-        <button class="btn-auth-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
-        <button class="btn-auth-reg" onclick="openAuthModal('register')">سجّل</button>
+        <button class="btn-auth-login" onclick="openAuth('login')">تسجيل الدخول</button>
+        <button class="btn-auth-reg" onclick="openAuth('register')">التسجيل</button>
       </div>
       <div class="user-controls" id="userControls">
-        <button class="icon-circle" id="sndBtn" onclick="toggleSound()" title="الصوت">🔊</button>
-        <div class="wallet-pill">🪙 <span id="bal">0</span></div>
-        <button class="btn-logout" onclick="logoutUser()">خروج</button>
+        <div class="wallet-pill" onclick="openAuth('wallet')">🪙 <span id="balVal">1,000</span></div>
+        <button class="icon-circle" onclick="openAuth('promo')" title="كود هدية">🎁</button>
+        <button class="btn-logout" onclick="logout()">خروج</button>
       </div>
     </div>
   </header>
 
   <!-- HOME VIEW -->
-  <main id="v-home" class="view active">
+  <main class="view active" id="v-home">
     <section class="hero">
       <div class="hero-copy">
-        <h1>احصل على<span>نقاط الولاء</span></h1>
-        <p>مقابل لعبك <b>ألعاب الكازينو</b></p>
+        <h1>مكافأة<span>ترحيبية</span></h1>
+        <p>حتى <b>100%</b> على الإيداع الأول</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art">
         <div class="hero-glow-dot"></div>
         <div class="hero-stack">
           <div class="hoodie-layer hoodie-top"></div>
           <div class="hoodie-layer hoodie-mid"></div>
           <div class="hoodie-layer hoodie-bot"></div>
-          <div class="hero-orb">x100</div>
+          <div class="hero-orb">i</div>
         </div>
       </div>
     </section>
 
-    <nav class="cat-strip" aria-label="التصنيفات">
-      <button class="cat-item active" onclick="filterCat('all', this)">
-        <div class="cat-ico">🎡</div>
-        <div class="cat-label">جميع الألعاب (21028)</div>
-      </button>
-      <button class="cat-item" onclick="filterCat('slots', this)">
-        <div class="cat-ico"><span class="badge-777">777</span></div>
-        <div class="cat-label">أفضل فتحات (89)</div>
-      </button>
-      <button class="cat-item" onclick="filterCat('new', this)">
+    <div class="cat-strip" id="catStrip">
+      <button class="cat-item active" data-cat="all" onclick="setCat('all',this)">
         <div class="cat-ico"><span class="badge-new">NEW</span></div>
-        <div class="cat-label">جديد (449)</div>
+        <span class="cat-label">جديد</span>
       </button>
-    </nav>
+      <button class="cat-item" data-cat="slots" onclick="setCat('slots',this)">
+        <div class="cat-ico"><span class="badge-777">777</span></div>
+        <span class="cat-label">سلوتس</span>
+      </button>
+      <button class="cat-item" data-cat="live" onclick="setCat('live',this)">
+        <div class="cat-ico">🎥</div>
+        <span class="cat-label">كازينو مباشر</span>
+      </button>
+      <button class="cat-item" data-cat="crash" onclick="setCat('crash',this)">
+        <div class="cat-ico">🚀</div>
+        <span class="cat-label">ألعاب سريعة</span>
+      </button>
+    </div>
 
     <div class="search-wrap">
       <div class="search-box">
-        <input type="text" id="gameSearch" placeholder="البحث" oninput="renderGames()">
         <span class="search-ico">🔍</span>
+        <input type="search" id="searchInput" placeholder="بحث" oninput="renderGames()">
       </div>
     </div>
 
-    <div class="providers-bar" onclick="showToast('مقدمي الخدمة: ichancy • Pascal Gaming • Spribe')">
-      <span>جميع مقدمي الخدمة (68)</span>
-      <span class="prov-arrow">‹</span>
+    <div class="providers-bar" onclick="cycleProvider()">
+      <span id="providerLabel">المزودون</span>
+      <div class="prov-arrow">›</div>
     </div>
 
     <div class="subtabs">
-      <button class="subtab active" onclick="setSubTab('casino', this)">كازينو</button>
-      <button class="subtab" onclick="setSubTab('live', this)">كازينو مباشر</button>
-      <button class="subtab" onclick="setSubTab('games', this)">الألعاب</button>
-      <button class="subtab" onclick="setSubTab('tv', this)">ألعاب التلفاز</button>
+      <button class="subtab active" data-sub="all" onclick="setSub('all',this)">الكل</button>
+      <button class="subtab" data-sub="popular" onclick="setSub('popular',this)">الأكثر شعبية</button>
+      <button class="subtab" data-sub="new" onclick="setSub('new',this)">جديد</button>
+      <button class="subtab" data-sub="fav" onclick="setSub('fav',this)">المفضلة</button>
     </div>
 
     <section class="grid-section">
@@ -1223,828 +932,668 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
     </section>
   </main>
 
-  <!-- CRASH VIEW -->
-  <section id="v-crash" class="view game-shell">
-    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
-    <div class="game-box">
-      <h3>🚀 طيارة المضاعفات</h3>
-      <canvas id="cCanvas" width="400" height="200"></canvas>
-      <div class="status" id="cStat">اضغط إقلاع لبدء الطيران</div>
-      <div class="bet-bar">
-        <button onclick="setBet(-1)">-</button>
-        <div>الرهان: <span class="bTxt">3</span> 🪙</div>
-        <button onclick="setBet(1)">+</button>
-      </div>
-      <button class="play-main" id="cBtn" style="background:var(--green);color:#041122" onclick="runCrash()">إقلاع 🚀</button>
-    </div>
-  </section>
-
-  <!-- GOLDEN TREE VIEW (FULL-SCREEN CLONE OF IMG_5155) -->
-  <section id="v-tree" class="view game-shell">
-    <div class="gt-screen" id="gtBox">
-      <div class="gt-bigwin-overlay" id="gtBigWin" onclick="closeBigWin()">
-        <h2 id="bwTitle">BIG WIN!</h2>
-        <div class="bw-amt" id="bwAmt">+0 🪙</div>
-        <div class="bw-sub">اضغط للمتابعة</div>
-      </div>
-
-      <!-- Top Bar -->
-      <div class="gt-topbar">
-        <button class="gt-top-gift" onclick="showToast('الهدايا والعروض عبر الإدارة')" title="العروض">🎁</button>
-        <div class="gt-top-brand" onclick="openV('v-home')" title="العودة للرئيسية">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-            <path d="M18.5 3L7 18h7l-1.5 11L25 14h-7l.5-11z" fill="#38bdf8"/>
-          </svg>
-          <span>Royal<b>Play</b></span>
+  <!-- GOLDEN TREE CLONE VIEW -->
+  <section class="view game-shell" id="v-tree">
+    <div class="gt-screen" id="gtScreen">
+      <div>
+        <div class="gt-topbar">
+          <button class="gt-btn-deposit" onclick="openAuth('wallet')">إيداع</button>
+          <div class="gt-top-brand" onclick="goHome()">
+            <svg viewBox="0 0 36 36" width="22" height="22">
+              <path d="M18 3 L31 28 H24 L18 16 L12 28 H5 Z" fill="#5cb6e5"/>
+              <circle cx="18" cy="29" r="3.2" fill="#38bdf8"/>
+            </svg>
+            <span>ich<b>a</b>ncy</span>
+          </div>
+          <button class="gt-top-gift" onclick="openAuth('promo')" title="مكافآت">🎁</button>
         </div>
-        <button class="gt-btn-deposit" onclick="showToast('الإيداع والشحن يتم عبر الإدارة')">إيداع</button>
+
+        <div class="gt-jackpots">
+          <div class="gt-jp-pill"><i>👑</i><span id="gtJpGrand">12,500,000</span></div>
+          <div class="gt-jp-pill"><i>💎</i><span id="gtJpMajor">1,850,000</span></div>
+          <div class="gt-jp-pill"><i>🔥</i><span id="gtJpMinor">420,000</span></div>
+          <div class="gt-jp-pill"><i>⚡</i><span id="gtJpMini">85,000</span></div>
+        </div>
       </div>
 
-      <!-- 4 Jackpot Pills -->
-      <div class="gt-jackpots">
-        <div class="gt-jp-pill"><i style="color:#d4a017">♣</i><span id="jp1">3,920.88</span></div>
-        <div class="gt-jp-pill"><i style="color:#ef4444">♦</i><span id="jp2">67,660.29</span></div>
-        <div class="gt-jp-pill"><i style="color:#dc2626">♥</i><span id="jp3">273,432.98</span></div>
-        <div class="gt-jp-pill"><i style="color:#f59e0b">♠</i><span id="jp4">65,591,517.07</span></div>
-      </div>
-
-      <!-- Main Stage -->
       <div class="gt-stage">
-        <div class="gt-corner-wheel" onclick="showToast('بطولة العجلة قريباً')">
+        <div class="gt-corner-wheel" onclick="gtSpinWheel()">
           <div class="gt-wheel-disc">🎡</div>
-          <div class="gt-wheel-timer">12 | 11<br>DD &nbsp; HH</div>
+          <div class="gt-wheel-timer" id="gtWheelTimer">00:00:00</div>
         </div>
-        <button class="gt-corner-bell" onclick="openV('v-home')" title="رجوع">
-          <em>5</em>🏠
-        </button>
+        <button class="gt-corner-bell" onclick="gtShowInfo()">🔔<em>1</em></button>
 
         <div class="gt-logo-wrap">
           <div class="gt-logo-box"><b>GOLDEN TREE</b></div>
-          <div class="gt-max-win">x20,000</div>
+          <div class="gt-max-win">5000X</div>
         </div>
 
         <div class="gt-grid" id="tGrid"></div>
-        <div class="gt-stat" id="tStat">اضغط تدوير أو اشترِ مكافأة</div>
+        <div class="gt-stat" id="tStat">اضغط الدوران لبدء اللعب • شجرة Wild تتوسع عمودياً</div>
 
-        <div>
-          <div class="gt-bonus-menu" id="gtBonusMenu">
-            <button onclick="buyTreeBonus(1)"><b>1 شجرة</b><br><span id="bp1" style="color:#fff">150 🪙</span></button>
-            <button onclick="buyTreeBonus(2)"><b>2 شجرتين</b><br><span id="bp2" style="color:#fff">450 🪙</span></button>
-            <button onclick="buyTreeBonus(3)"><b>3 شجرات</b><br><span id="bp3" style="color:#fff">1050 🪙</span></button>
+        <div class="gt-bonus-menu" id="gtBonusMenu">
+          <button onclick="gtBuyBonus('mini')"><b>ميني بونص</b><br><span id="gtCostMini">500</span></button>
+          <button onclick="gtBuyBonus('super')"><b>سوبر شجرة</b><br><span id="gtCostSuper">1,500</span></button>
+          <button onclick="gtBuyBonus('grand')"><b>جاكبوت ذهبي</b><br><span id="gtCostGrand">3,500</span></button>
+        </div>
+
+        <div class="gt-chips" id="gtChips">
+          <button class="gt-chip" data-bet="5" onclick="setGtBet(5,this)">5</button>
+          <button class="gt-chip active" data-bet="10" onclick="setGtBet(10,this)">10</button>
+          <button class="gt-chip" data-bet="25" onclick="setGtBet(25,this)">25</button>
+          <button class="gt-chip" data-bet="50" onclick="setGtBet(50,this)">50</button>
+          <button class="gt-chip" data-bet="100" onclick="setGtBet(100,this)">100</button>
+        </div>
+
+        <div class="gt-ctrl-wrap">
+          <div class="gt-ctrl-left">
+            <button class="gt-buy-btn" onclick="openGtBuyModal()">
+              <b>شراء</b>
+              <span>بونص</span>
+            </button>
+            <div class="gt-mini-pair">
+              <button class="gt-round-btn" id="gtX2Btn" onclick="gtToggleX2()" title="مضاعفة فرصة البونص">2x</button>
+              <button class="gt-round-btn" onclick="gtCycleBet()" title="تغيير الرهان">$</button>
+            </div>
           </div>
 
-          <div class="gt-chips">
-            <button class="gt-chip active" onclick="quickBet(3,this)">3</button>
-            <button class="gt-chip" onclick="quickBet(6,this)">6</button>
-            <button class="gt-chip" onclick="quickBet(10,this)">10</button>
-            <button class="gt-chip" onclick="quickBet(15,this)">15</button>
-            <button class="gt-chip" onclick="quickBet(30,this)">30</button>
-          </div>
+          <button class="gt-spin-btn" id="gtSpinBtn" onclick="spinTree()" aria-label="دوران"></button>
 
-          <div class="gt-ctrl-wrap">
-            <div class="gt-ctrl-left">
-              <button class="gt-buy-btn" onclick="openBuyBonusModal()">
-                <b>شراء</b><span>مكافأة</span>
-              </button>
-              <div class="gt-mini-pair">
-                <button class="gt-round-btn" id="gtAutoBtn" onclick="toggleGtAuto()" title="تدوير تلقائي">▷</button>
-                <button class="gt-round-btn" id="gtTurboBtn" onclick="toggleGtTurbo()" title="توربو">⚡</button>
-              </div>
-            </div>
-
-            <button class="gt-spin-btn" id="tBtn" onclick="spinTree(0)" aria-label="تدوير"></button>
-
-            <div class="gt-ctrl-right">
-              <button class="gt-round-btn" id="gtX2Btn" onclick="toggleGtX2()" title="مضاعفة">x2</button>
-              <button class="gt-round-btn" onclick="cycleGtBet()" title="تغيير الرهان">🪙</button>
-            </div>
+          <div class="gt-ctrl-right">
+            <button class="gt-round-btn" id="gtTurboBtn" onclick="gtToggleTurbo()" title="توربو">⚡</button>
+            <button class="gt-round-btn" id="gtAutoBtn" onclick="gtToggleAuto()" title="دوران تلقائي">A</button>
           </div>
         </div>
       </div>
 
-      <!-- Slim Bottom Status Bar -->
       <div class="gt-footer-bar">
-        <span id="gtClock">00:00:00</span>
-        <span class="gt-foot-bal"><b id="gtBalTxt">0</b> NPS :الرصيد</span>
+        <div class="gt-foot-bal">الرصيد: <b id="gtBalVal">1,000</b> | الرهان: <b id="gtBetVal">10</b></div>
         <div class="gt-foot-icons">
-          <button id="gtSndBtn" onclick="toggleSound()" title="الصوت">🔊</button>
-          <button onclick="openV('v-home')" title="القائمة الرئيسية">☰</button>
+          <button onclick="gtToggleSound()" id="gtSoundBtn" title="الصوت">🔊</button>
+          <button onclick="gtShowInfo()" title="قواعد اللعبة">ℹ️</button>
+          <button onclick="goHome()" title="خروج">✕</button>
         </div>
       </div>
+
+      <div class="gt-bigwin-overlay" id="gtBigWin" onclick="gtHideBigWin()">
+        <h2 id="gtBwTitle">BIG WIN!</h2>
+        <div class="bw-amt" id="gtBwAmt">0</div>
+        <div class="bw-sub" id="gtBwSub">اضغط للمتابعة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRASH VIEW -->
+  <section class="view game-shell" id="v-crash">
+    <button class="nav-back" onclick="goHome()">← العودة للألعاب</button>
+    <div class="game-box">
+      <h3>🚀 Aviator Crash</h3>
+      <canvas id="cCanvas" width="420" height="200"></canvas>
+      <div class="bet-bar">
+        <button onclick="chgBet(-10)">-</button>
+        <div>الرهان: <span id="betCrash">10</span></div>
+        <button onclick="chgBet(10)">+</button>
+      </div>
+      <button class="play-main" id="cBtn" style="background:#22c55e;color:#052e16" onclick="runCrash()">إقلاع 🚀</button>
+      <div class="status" id="cStat">اضغط إقلاع لبدء الجولة</div>
+    </div>
+  </section>
+
+  <!-- SLOT VIEW -->
+  <section class="view game-shell" id="v-slot">
+    <button class="nav-back" onclick="goHome()">← العودة للألعاب</button>
+    <div class="game-box">
+      <h3 id="slotTitle">🎰 Slot Machine</h3>
+      <div class="slot-5x3" id="slotGrid"></div>
+      <div class="bet-bar">
+        <button onclick="chgBet(-10)">-</button>
+        <div>الرهان: <span id="betSlot">10</span></div>
+        <button onclick="chgBet(10)">+</button>
+      </div>
+      <button class="play-main" id="slotBtn" style="background:linear-gradient(90deg,#facc15,#eab308);color:#1f1300" onclick="spinSlot()">دوران (Spin)</button>
+      <div class="status" id="slotStat">حظاً موفقاً!</div>
     </div>
   </section>
 
   <!-- MINES VIEW -->
-  <section id="v-mine" class="view game-shell">
-    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
+  <section class="view game-shell" id="v-mines">
+    <button class="nav-back" onclick="goHome()">← العودة للألعاب</button>
     <div class="game-box">
-      <h3>💣 مدفع الجواهر (5×5)</h3>
+      <h3>💎 Mines</h3>
       <div class="m-grid" id="mGrid"></div>
-      <div class="status" id="mStat">اكشف الجواهر واسحب أرباحك قبل القنبلة</div>
       <div class="bet-bar">
-        <button onclick="setBet(-1)">-</button>
-        <div>الرهان: <span class="bTxt">3</span> 🪙</div>
-        <button onclick="setBet(1)">+</button>
+        <button onclick="chgBet(-10)">-</button>
+        <div>الرهان: <span id="betMines">10</span></div>
+        <button onclick="chgBet(10)">+</button>
       </div>
-      <button class="play-main" id="mBtn" style="background:var(--cyan-bright);color:#041122" onclick="startMine()">ابدأ الجولة 💣</button>
+      <button class="play-main" id="mStartBtn" style="background:#10b981;color:#052e16" onclick="startMines()">بدء جولة جديدة</button>
+      <button class="play-main" id="mCashBtn" style="background:#f59e0b;color:#1f1300;display:none;margin-top:8px" onclick="cashMines()">سحب الأرباح</button>
+      <div class="status" id="mStat">اختر المربعات وتجنب الألغام</div>
     </div>
   </section>
 
-  <!-- ZEUS VIEW -->
-  <section id="v-zeus" class="view game-shell">
-    <button class="nav-back" onclick="openV('v-home')">🔙 الرئيسية</button>
-    <div class="game-box">
-      <h3 style="color:#38bdf8">⚡ صاعقة زيوس</h3>
-      <div class="slot-5x3" id="zGrid"></div>
-      <div class="status" id="zStat">اجمع صواعق زيوس لمضاعفة النقاط!</div>
-      <div class="bet-bar">
-        <button onclick="setBet(-1)">-</button>
-        <div>الرهان: <span class="bTxt">3</span> 🪙</div>
-        <button onclick="setBet(1)">+</button>
-      </div>
-      <button class="play-main" id="zBtn" style="background:#0284c7;color:#fff" onclick="spinZeus()">أطلق البرق ⚡</button>
-    </div>
-  </section>
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" aria-label="التنقل السفلي">
-    <button class="bnav-item" onclick="showToast('قسم المباريات المباشرة قريباً')">
-      <span class="bnav-ico"><span class="bnav-badge">219</span>📺</span>
-      <span>مباريات مباشرة</span>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-item active" data-nav="home" onclick="navBottom('home',this)">
+      <span class="bnav-ico">🏆</span>
+      <span>الرياضة</span>
     </button>
-    <button class="bnav-item" onclick="showToast('قسم المباريات القادمة قريباً')">
-      <span class="bnav-ico">⏱️</span>
-      <span>مباريات لم تبدأ</span>
+    <button class="bnav-item" data-nav="live" onclick="navBottom('live',this)">
+      <span class="bnav-ico">🔴</span>
+      <span>مباشر</span>
     </button>
-    <button class="bnav-item" onclick="showToast('قسيمة الرهان فارغة حالياً')">
-      <span class="bnav-ico"><span class="bnav-badge">0</span>🧾</span>
-      <span>قسيمة رهانك</span>
+    <button class="bnav-item" data-nav="promo" onclick="navBottom('promo',this)">
+      <span class="bnav-ico">🎁<i class="bnav-badge">100%</i></span>
+      <span>عروض ترويجية</span>
     </button>
-    <button class="bnav-item active" onclick="openV('v-home')">
-      <span class="bnav-ico">🎰</span>
+    <button class="bnav-item" data-nav="casino" onclick="navBottom('casino',this)">
+      <span class="bnav-ico">🎲</span>
       <span>كازينو</span>
     </button>
-    <button class="bnav-item" onclick="showToast('مكافآت الولاء متاحة عبر الإدارة')">
-      <span class="bnav-ico">🎁</span>
-      <span>العروض</span>
+    <button class="bnav-item" data-nav="menu" onclick="navBottom('menu',this)">
+      <span class="bnav-ico">☰</span>
+      <span>القائمة</span>
     </button>
   </nav>
 </div>
 
-<!-- SIDE DRAWER -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+<!-- DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
-    <div class="brand" style="direction:ltr">
-      <span class="brand-text" style="font-size:19px">Royal<b>Play</b></span>
-    </div>
-    <button class="modal-close" style="position:static" onclick="toggleDrawer(false)">✕</button>
+    <b style="color:var(--cyan-bright);font-size:17px">ichancy Menu</b>
+    <button class="modal-close" style="position:static" onclick="closeDrawer()">✕</button>
   </div>
-  <button class="drawer-link" onclick="toggleDrawer(false);openV('v-home')">🏠 الصفحة الرئيسية</button>
-  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-tree')">🌳 Golden Tree</button>
-  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-crash')">🚀 طيارة المضاعفات</button>
-  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-mine')">💣 مدفع الجواهر</button>
-  <button class="drawer-link" onclick="toggleDrawer(false);launchGame('v-zeus')">⚡ صاعقة زيوس</button>
-  <button class="drawer-link" onclick="toggleDrawer(false);openAuthModal('login')">🔐 تسجيل الدخول</button>
+  <button class="drawer-link" onclick="closeDrawer();goHome()">🏠 الصفحة الرئيسية</button>
+  <button class="drawer-link" onclick="closeDrawer();openGame('tree')">🌳 Golden Tree</button>
+  <button class="drawer-link" onclick="closeDrawer();openGame('crash')">🚀 Aviator Crash</button>
+  <button class="drawer-link" onclick="closeDrawer();openGame('mines')">💎 Mines</button>
+  <button class="drawer-link" onclick="closeDrawer();openAuth('wallet')">🪙 المحفظة والشحن</button>
+  <button class="drawer-link" onclick="closeDrawer();openAuth('promo')">🎁 أكواد المكافآت</button>
+  <button class="drawer-link" onclick="closeDrawer();openAuth('login')">🔐 تسجيل الدخول</button>
 </aside>
 
-<!-- AUTH MODAL -->
+<!-- AUTH / WALLET MODAL -->
 <div class="modal-backdrop" id="authModal">
   <div class="modal-card">
-    <button class="modal-close" onclick="closeAuthModal()">✕</button>
-    <div id="loginForm">
-      <h2>ichancy</h2>
-      <p>أدخل بيانات حسابك للوصول إلى الألعاب والرصيد المباشر</p>
-      <input type="text" id="loginUser" class="modal-input" placeholder="اسم المستخدم">
-      <input type="password" id="loginPass" class="modal-input" placeholder="كلمة المرور">
-      <button class="modal-submit" onclick="handleLogin()">تسجيل الدخول</button>
-      <p style="font-size:11px;margin:12px 0 0">الحصول على الحسابات يتم حصراً عبر الإدارة</p>
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <p id="authSub">أدخل بياناتك للمتابعة</p>
+    <div id="authFields">
+      <input class="modal-input" id="authUser" type="text" placeholder="اسم المستخدم أو البريد">
+      <input class="modal-input" id="authPass" type="password" placeholder="كلمة المرور">
     </div>
-    <div id="registerInfo" style="display:none">
-      <h2>إنشاء حساب جديد</h2>
-      <p>حسابات منصة <b>ichancy</b> تُصدر وتُشحن حصراً عبر الإدارة لضمان الأمان والمزامنة اللحظية للرصيد.</p>
-      <button class="modal-submit" onclick="openAuthModal('login')">لدي حساب بالفعل</button>
-    </div>
+    <button class="modal-submit" id="authSubmit" onclick="submitAuth()">دخول</button>
   </div>
 </div>
 
-
-<!-- GOLDEN TREE 6-SECOND LOADING SPLASH -->
-<div class="gt-splash" id="gtSplash" aria-hidden="true">
+<!-- GOLDEN TREE SPLASH -->
+<div class="gt-splash" id="gtSplash">
   <div class="gt-topbar">
-    <button class="gt-top-gift" onclick="showToast('العروض والهدايا عبر الإدارة')">🎁</button>
-    <div class="gt-top-brand">
-      <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-        <path d="M18.5 3L7 18h7l-1.5 11L25 14h-7l.5-11z" fill="#38bdf8"/>
+    <button class="gt-btn-deposit" onclick="openAuth('wallet')">إيداع</button>
+    <div class="gt-top-brand" onclick="gtSkipSplash()">
+      <svg viewBox="0 0 36 36" width="22" height="22">
+        <path d="M18 3 L31 28 H24 L18 16 L12 28 H5 Z" fill="#5cb6e5"/>
+        <circle cx="18" cy="29" r="3.2" fill="#38bdf8"/>
       </svg>
-      <span>Royal<b>Play</b></span>
+      <span>ich<b>a</b>ncy</span>
     </div>
-    <button class="gt-btn-deposit" onclick="showToast('الإيداع والشحن عبر الإدارة')">إيداع</button>
+    <button class="gt-top-gift" onclick="openAuth('promo')">🎁</button>
   </div>
-  <div class="gt-splash-stage">
-    <div class="gt-sp-float" style="top:14%;left:-18px;width:96px;height:96px"><img src="cherry.png.jpg" alt=""></div>
-    <div class="gt-sp-float" style="bottom:16%;right:-18px;width:105px;height:105px;animation-delay:-2s"><img src="cherry.png.jpg" alt=""></div>
-    <div class="gt-sp-float" style="top:46%;left:-28px;width:90px;height:90px;animation-delay:-3s"><img src="plum.png.jpg" alt=""></div>
-    <div class="gt-sp-float" style="top:18%;right:14px;width:72px;height:72px;animation-delay:-1s"><img src="bell.png.jpg" alt=""></div>
-    <div class="gt-sp-float" style="bottom:28%;left:8px;width:76px;height:76px;animation-delay:-4s"><img src="star.png.jpg" alt=""></div>
-    <div class="gt-sp-float" style="bottom:4%;right:12%;width:82px;height:82px;animation-delay:-2.5s"><img src="orange.pg.jpg" alt=""></div>
-
+  <div class="gt-splash-stage" onclick="gtSkipSplash()">
+    <div class="gt-sp-float" style="width:68px;height:68px;top:7%;left:8%;animation-delay:0s"><img src="./wild.pg.jpg" alt=""></div>
+    <div class="gt-sp-float" style="width:54px;height:54px;top:14%;right:10%;animation-delay:-1.4s"><img src="./lemon.pg.jpg" alt=""></div>
+    <div class="gt-sp-float" style="width:58px;height:58px;top:46%;left:5%;animation-delay:-2.8s"><img src="./orange.pg.jpg" alt=""></div>
+    <div class="gt-sp-float" style="width:62px;height:62px;bottom:24%;right:7%;animation-delay:-4.1s"><img src="./plum.pg.jpg" alt=""></div>
     <div class="gt-sp-rays">
-      <img class="gt-sp-tree" src="wild.pg.jpg" alt="Golden Tree" onerror="this.outerHTML='<div class=gt-sp-tree style=font-size:120px;display:grid;place-items:center>🌳</div>'">
+      <img class="gt-sp-tree" src="./wild.pg.jpg" alt="Golden Tree">
     </div>
-
-    <div class="gt-logo-wrap" style="margin:6px 0 0;position:relative;z-index:2">
-      <div class="gt-logo-box"><b>GOLDEN TREE</b></div>
-      <div class="gt-max-win">x20,000</div>
-    </div>
-
     <div class="gt-sp-bar-wrap">
-      <div class="gt-sp-bar-fill" id="gtSpFill"></div>
+      <div class="gt-sp-bar-fill" id="gtSplashFill"></div>
     </div>
   </div>
 </div>
 
-
-<!-- GOLDEN TREE INTRO SCREEN (x10 / x2 / x3 / x5 / x10) -->
-<div class="gt-intro" id="gtIntro" aria-hidden="true">
+<!-- GOLDEN TREE INTRO -->
+<div class="gt-intro" id="gtIntro">
   <div class="gt-topbar">
-    <button class="gt-top-gift" onclick="showToast('العروض والهدايا عبر الإدارة')">🎁</button>
-    <div class="gt-top-brand">
-      <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-        <path d="M18.5 3L7 18h7l-1.5 11L25 14h-7l.5-11z" fill="#38bdf8"/>
+    <button class="gt-btn-deposit" onclick="openAuth('wallet')">إيداع</button>
+    <div class="gt-top-brand" onclick="gtCloseIntro()">
+      <svg viewBox="0 0 36 36" width="22" height="22">
+        <path d="M18 3 L31 28 H24 L18 16 L12 28 H5 Z" fill="#5cb6e5"/>
+        <circle cx="18" cy="29" r="3.2" fill="#38bdf8"/>
       </svg>
-      <span>Royal<b>Play</b></span>
+      <span>ich<b>a</b>ncy</span>
     </div>
-    <button class="gt-btn-deposit" onclick="showToast('الإيداع والشحن عبر الإدارة')">إيداع</button>
+    <button class="gt-top-gift" onclick="openAuth('promo')">🎁</button>
   </div>
   <div class="gt-intro-stage">
-    <div class="gt-logo-wrap" style="margin:0 0 8px">
+    <div class="gt-logo-wrap" style="margin-top:0">
       <div class="gt-logo-box"><b>GOLDEN TREE</b></div>
-      <div class="gt-max-win">x20,000</div>
+      <div class="gt-max-win">5000X</div>
     </div>
-
     <div class="gt-intro-reels">
-      <div class="gt-intro-col"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"><span class="gt-intro-mult">x10</span></div>
-      <div class="gt-intro-col"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"><span class="gt-intro-mult">x2</span></div>
-      <div class="gt-intro-col"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"><span class="gt-intro-mult">x3</span></div>
-      <div class="gt-intro-col"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"><span class="gt-intro-mult">x5</span></div>
-      <div class="gt-intro-col"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"><span class="gt-intro-mult">x10</span></div>
+      <div class="gt-intro-col"><img src="./wild.pg.jpg" alt=""><div class="gt-intro-mult">X2</div></div>
+      <div class="gt-intro-col"><img src="./wild.pg.jpg" alt=""><div class="gt-intro-mult">X3</div></div>
+      <div class="gt-intro-col"><img src="./wild.pg.jpg" alt=""><div class="gt-intro-mult">X5</div></div>
+      <div class="gt-intro-col"><img src="./wild.pg.jpg" alt=""><div class="gt-intro-mult">X8</div></div>
+      <div class="gt-intro-col"><img src="./wild.pg.jpg" alt=""><div class="gt-intro-mult">X10</div></div>
     </div>
-
-    <button class="gt-play-btn" onclick="enterGoldenTreeFromIntro()">العب</button>
-
+    <button class="gt-play-btn" onclick="gtCloseIntro()">العب</button>
     <label class="gt-dont-show">
-      <input type="checkbox" id="gtDontShowChk">
+      <input type="checkbox" id="gtDontShowIntro">
       <span>عدم العرض مرة أخرى</span>
     </label>
   </div>
 </div>
 
-
-<!-- GOLDEN TREE BUY BONUS MODAL -->
-<div class="gt-bb-backdrop" id="gtBuyBonusModal" onclick="if(event.target===this)closeBuyBonusModal()">
+<!-- BUY BONUS MODAL -->
+<div class="gt-bb-backdrop" id="gtBuyModal" onclick="if(event.target===this)closeGtBuyModal()">
   <div class="gt-bb-card">
-    <button class="gt-bb-ico help" onclick="showToast('اختر عدد الشجرات لبدء 5 سبينات حرة')">?</button>
-    <button class="gt-bb-ico close" onclick="closeBuyBonusModal()">✕</button>
-    <div class="gt-bb-title">BUY BONUS</div>
-    <div class="gt-bb-max">x20,000</div>
-
+    <button class="gt-bb-ico help" onclick="gtShowInfo()" title="شرح البونص">?</button>
+    <button class="gt-bb-ico close" onclick="closeGtBuyModal()" title="إغلاق">×</button>
+    <div class="gt-bb-title">شراء البونص</div>
+    <div class="gt-bb-max">5000X</div>
     <div class="gt-bb-grid">
-      <div class="gt-bb-opt locked selected" id="bbOpt1" onclick="selectBonusOpt(1)">
-        <div class="gt-bb-art">
-          <div class="gt-bb-tile"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="gt-bb-foot">
-          <div class="gt-bb-price" id="bbPrice1">225 NPS</div>
-          <div class="gt-bb-sub">سبينات حرة 5</div>
-        </div>
+      <div class="gt-bb-opt selected" data-tier="mini" onclick="selectGtTier('mini')">
+        <div class="gt-bb-art"><div class="gt-bb-tile"><img src="./wild.pg.jpg" alt=""></div></div>
+        <div class="gt-bb-foot"><div class="gt-bb-price" id="gtBbPriceMini">500</div><div class="gt-bb-sub">شجرة واحدة مضمونة</div></div>
       </div>
-
-      <div class="gt-bb-opt locked" id="bbOpt2" onclick="selectBonusOpt(2)">
-        <div class="gt-bb-art">
-          <div class="gt-bb-pair">
-            <div class="gt-bb-tile"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-            <div class="gt-bb-tile"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-          </div>
-        </div>
-        <div class="gt-bb-foot">
-          <div class="gt-bb-price" id="bbPrice2">525 NPS</div>
-          <div class="gt-bb-sub">سبينات حرة 5</div>
-        </div>
+      <div class="gt-bb-opt" data-tier="super" onclick="selectGtTier('super')">
+        <div class="gt-bb-art"><div class="gt-bb-pair"><div class="gt-bb-tile"><img src="./wild.pg.jpg" alt=""></div><div class="gt-bb-tile"><img src="./wild.pg.jpg" alt=""></div></div></div>
+        <div class="gt-bb-foot"><div class="gt-bb-price" id="gtBbPriceSuper">1,500</div><div class="gt-bb-sub">شجرتان + مضاعفات</div></div>
       </div>
-
-      <div class="gt-bb-opt locked" id="bbOpt3" onclick="selectBonusOpt(3)">
-        <div class="gt-bb-art">
-          <div class="gt-bb-trio">
-            <div class="gt-bb-tile l"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-            <div class="gt-bb-tile c"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-            <div class="gt-bb-tile r"><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-          </div>
-        </div>
-        <div class="gt-bb-foot">
-          <div class="gt-bb-price" id="bbPrice3">1,500 NPS</div>
-          <div class="gt-bb-sub">سبينات حرة 5</div>
-        </div>
+      <div class="gt-bb-opt" data-tier="grand" onclick="selectGtTier('grand')">
+        <div class="gt-bb-art"><div class="gt-bb-trio"><div class="gt-bb-tile l"><img src="./wild.pg.jpg" alt=""></div><div class="gt-bb-tile c"><img src="./wild.pg.jpg" alt=""></div><div class="gt-bb-tile r"><img src="./wild.pg.jpg" alt=""></div></div></div>
+        <div class="gt-bb-foot"><div class="gt-bb-price" id="gtBbPriceGrand">3,500</div><div class="gt-bb-sub">3 أشجار + جاكبوت</div></div>
       </div>
-
-      <div class="gt-bb-opt locked" id="bbOpt4" onclick="selectBonusOpt(4)">
-        <div class="gt-bb-art">
-          <div class="gt-bb-myst">
-            <div><img src="wild.pg.jpg" alt="" onerror="this.style.display='none'"></div>
-            <div>?</div>
-            <div>?</div>
-            <div>?</div>
-          </div>
-        </div>
-        <div class="gt-bb-foot">
-          <div class="gt-bb-price" id="bbPrice4">450 NPS</div>
-          <div class="gt-bb-sub">سبينات حرة 5</div>
-        </div>
+      <div class="gt-bb-opt" data-tier="mystery" onclick="selectGtTier('mystery')">
+        <div class="gt-bb-art"><div class="gt-bb-myst"><div><img src="./wild.pg.jpg" alt=""></div><div>?</div><div>?</div><div>?</div></div></div>
+        <div class="gt-bb-foot"><div class="gt-bb-price" id="gtBbPriceMystery">2,200</div><div class="gt-bb-sub">بونص عشوائي غامض</div></div>
       </div>
     </div>
-
     <div class="gt-bb-betrow">
-      <button class="gt-bb-step minus-dim" id="bbMinusBtn" onclick="stepBonusBet(-1)">−</button>
-      <div class="gt-bb-betpill" id="bbBetPill">3 NPS</div>
-      <button class="gt-bb-step" onclick="stepBonusBet(1)">+</button>
+      <button class="gt-bb-step minus-dim" id="gtBbMinus" onclick="stepGtModalBet(-1)">-</button>
+      <div class="gt-bb-betpill" id="gtBbBetPill">الرهان: 10</div>
+      <button class="gt-bb-step" onclick="stepGtModalBet(1)">+</button>
+      <button class="gt-bb-buy" id="gtBbBuyBtn" onclick="confirmGtModalBuy()">شراء</button>
     </div>
-
-    <button class="gt-bb-buy disabled" id="bbBuyBtn" onclick="confirmBuyBonus()">شراء</button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ========== FIREBASE ==========
-var firebaseConfig = {
-  apiKey: "AIzaSyABlecb5XsDX_3EqAZI90AqDlF4wWuZDV0",
-  authDomain: "royal-play-9482.firebaseapp.com",
-  databaseURL: "https://royal-play-9482-default-rtdb.firebaseio.com",
-  projectId: "royal-play-9482",
-  storageBucket: "royal-play-9482.firebasestorage.app",
-  messagingSenderId: "823276077828",
-  appId: "1:823276077828:web:8ceb43bb68c4e30b274651",
-  measurementId: "G-BHVZJKJ9HH"
-};
-var db = null;
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-} catch(e) { console.warn('Firebase init skipped:', e); }
+// ========== STATE ==========
+var user = null;
+var pts = 1000;
+var bet = 10;
+var curCat = 'all';
+var curSub = 'all';
+var provIdx = 0;
+var providers = ['المزودون','PG Soft','Spribe','Pragmatic','Evolution','BGaming'];
+var favs = {};
+var authMode = 'login';
 
-// ========== GAMES CATALOG ==========
-var gamesCatalog = [
-  {
-    id:'v-tree', title:'GOLDEN TREE', cat:['all','slots'], sub:'casino',
-    live:2622, prov:'Pascal', provSub:'GAMING', mult:'x20000', art:'art-tree',
-    img:'wild.pg.jpg', special:'tree', playable:true
-  },
-  {
-    id:'v-crash', title:'WILD HUNT', subTitle:'3600 WAYS • طيارة المضاعفات', cat:['all','new'], sub:'casino',
-    live:456, excl:true, art:'art-hunt', emoji:'🤠', playable:true
-  },
-  {
-    id:'v-mine', title:'مدفع الجواهر', subTitle:'تحدي 5×5', cat:['all','slots'], sub:'games',
-    live:609, prov:'Pascal', provSub:'GAMING', mult:'x10000', art:'art-mine', img:'dollar.png.jpg', emoji:'💎', playable:true
-  },
-  {
-    id:'v-zeus', title:'صاعقة زيوس', subTitle:'مضاعف البرق', cat:['all','slots','new'], sub:'casino',
-    live:386, prov:'Pascal', provSub:'GAMING', art:'art-diamond', img:'star.png.jpg', emoji:'⚡', playable:true
-  },
-  {
-    id:'v-crash', title:'طيارة المضاعفات', subTitle:'حتى 50x', cat:['all','new'], sub:'live',
-    live:1124, prov:'Royal', provSub:'ORIGINALS', art:'art-crash', emoji:'🚀', playable:true
-  },
-{
-    id:'v-zeus', title:'Zeus Lightning', subTitle:'...',
-    cat:['all','slots'], sub:'casino',
-    live:294, excl:true, art:'art-zeus', img:'...'
-  },
-  {
-    id:'v-olympus', title:'Gates of Olympus 1000', subTitle:'6×5 • TUMBLE • x1000',
-    cat:['all','slots','new'], sub:'casino',
-    live:2150, prov:'Pragmatic Play', provSub:'ORIGINALS', mult:'x15000',
-    art:'art-mine', emoji:'⚡', playable:true
-  }
+var GAMES = [
+  {id:'tree',name:'Golden Tree',cat:'slots',sub:'popular new',prov:'PG Soft',badge:'excl',art:'tree',img:'./wild.pg.jpg',title:'GOLDEN TREE',subLabel:'5000X'},
+  {id:'crash',name:'Aviator Crash',cat:'crash',sub:'popular',prov:'Spribe',badge:'live',art:'crash',emoji:'✈️',title:'AVIATOR',subLabel:'LIVE'},
+  {id:'hunt',name:'Bonus Hunt',cat:'slots',sub:'new',prov:'Pragmatic',badge:'prov',mult:'5000X',art:'hunt',emoji:'👑',title:'BONUS HUNT'},
+  {id:'mines',name:'Mines',cat:'crash',sub:'popular',prov:'BGaming',badge:'live',art:'mine',emoji:'💎',title:'MINES'},
+  {id:'zeus',name:'Gates of Olympus',cat:'slots',sub:'popular',prov:'Pragmatic',badge:'prov',mult:'5000X',art:'zeus',emoji:'⚡',title:'OLYMPUS 1000'},
+  {id:'diamond',name:'Diamond Rush',cat:'slots',sub:'new',prov:'PG Soft',badge:'excl',art:'diamond',emoji:'💠',title:'DIAMOND RUSH'}
 ];
-var activeCat = 'all';
-function renderGames(){
-  var q = (document.getElementById('gameSearch').value || '').trim().toLowerCase();
-  var grid = document.getElementById('gamesGrid');
-  var list = gamesCatalog.filter(function(g){
-    var matchCat = activeCat === 'all' || g.cat.indexOf(activeCat) !== -1;
-    var matchQ = !q || g.title.toLowerCase().indexOf(q) !== -1 || (g.subTitle && g.subTitle.toLowerCase().indexOf(q) !== -1);
-    return matchCat && matchQ;
-  });
-  if(!list.length){
-    grid.innerHTML = '<div class="empty-state">لا توجد ألعاب مطابقة للبحث</div>';
-    return;
-  }
-  grid.innerHTML = list.map(function(g){
-    var topBadge = g.excl
-      ? '<span class="badge-excl">حصري</span>'
-      : '<span class="badge-prov">' + (g.prov||'Royal') + '<small>' + (g.provSub||'PLAY') + '</small></span>';
-    var multTag = g.mult ? '<span class="badge-mult">' + g.mult + '</span>' : '';
-    var artLayer = g.img
-      ? '<img class="card-real-img" src="' + g.img + '" alt="' + g.title + '" onerror="this.style.display=\'none\';if(this.nextElementSibling&&this.nextElementSibling.classList.contains(\'art-emoji\'))this.nextElementSibling.style.display=\'flex\';">' +
-        '<div class="art-emoji" style="display:none">' + (g.emoji||'🌳') + '</div>'
-      : '<div class="art-emoji">' + (g.emoji||'🎮') + '</div>';
-    var inner = g.special === 'tree'
-      ? artLayer + '<div class="card-scrim"></div><div class="art-tree-banner"><span>BUY BONUS</span><b>GOLDEN TREE</b></div>'
-      : artLayer + '<div class="card-scrim"></div><div class="card-title-wrap"><div class="card-title">' + g.title + '</div>' +
-        (g.subTitle ? '<div class="card-sub">' + g.subTitle + '</div>' : '') + '</div>';
-    return '<article class="game-card ' + g.art + '" onclick="launchGame(\'' + g.id + '\')">' +
-      '<span class="badge-live">' + g.live + '</span>' +
-      topBadge + multTag + inner + '</article>';
-  }).join('');
-}
 
-function filterCat(cat, el){
-  activeCat = cat;
-  document.querySelectorAll('.cat-item').forEach(function(b){b.classList.remove('active')});
-  if(el) el.classList.add('active');
-  renderGames();
-}
-function setSubTab(sub, el){
-  document.querySelectorAll('.subtab').forEach(function(b){b.classList.remove('active')});
-  if(el) el.classList.add('active');
-  renderGames();
-}
-
-// ========== UI HELPERS ==========
 function showToast(msg){
   var t = document.getElementById('toast');
-  t.innerText = msg; t.classList.add('show');
-  clearTimeout(window._toastT);
-  window._toastT = setTimeout(function(){t.classList.remove('show')}, 2200);
-}
-function toggleDrawer(open){
-  document.getElementById('drawer').classList.toggle('show', open);
-  document.getElementById('drawerBackdrop').classList.toggle('show', open);
-}
-function openAuthModal(mode){
-  document.getElementById('loginForm').style.display = mode === 'login' ? 'block' : 'none';
-  document.getElementById('registerInfo').style.display = mode === 'register' ? 'block' : 'none';
-  document.getElementById('authModal').classList.add('show');
-}
-function closeAuthModal(){
-  document.getElementById('authModal').classList.remove('show');
-}
-function openV(id){
-  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
-  document.getElementById(id).classList.add('active');
-  document.body.classList.toggle('gt-fullscreen', id === 'v-tree');
-  if(id === 'v-tree') startBgMusic(); else { stopBgMusic(); gtAutoOn = false; var ab=document.getElementById('gtAutoBtn'); if(ab) ab.classList.remove('on'); }
-  window.scrollTo(0,0);
-}
-var _gtSplashTimer = null;
-function openGoldenTreeWithSplash(){
-  var sp = document.getElementById('gtSplash');
-  var fill = document.getElementById('gtSpFill');
-  if(!sp || !fill){ openV('v-tree'); return; }
-  clearTimeout(_gtSplashTimer);
-  fill.style.transition = 'none';
-  fill.style.width = '0%';
-  sp.classList.add('show');
-  // Trigger reflow then smoothly animate to 100% in exactly 6 seconds
-  void fill.offsetWidth;
-  fill.style.transition = 'width 6s linear';
-  fill.style.width = '100%';
-  _gtSplashTimer = setTimeout(function(){
-    sp.classList.remove('show');
-    if(localStorage.getItem('gtHideIntro') === '1'){
-      openV('v-tree');
-    } else {
-      document.getElementById('gtIntro').classList.add('show');
-    }
-  }, 6000);
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2400);
 }
 
-function enterGoldenTreeFromIntro(){
-  var chk = document.getElementById('gtDontShowChk');
-  if(chk && chk.checked) localStorage.setItem('gtHideIntro', '1');
-  document.getElementById('gtIntro').classList.remove('show');
-  openV('v-tree');
-}
+function fmt(n){ return Number(n || 0).toLocaleString('en-US'); }
 
-function launchGame(id){
-  if(!currentUser){
-    openAuthModal('login');
-    showToast('سجّل الدخول للبدء باللعب');
-    return;
-  }
-  initAudio();
-  if(id === 'v-tree'){
-    openGoldenTreeWithSplash();
-    return;
-  }
-  openV(id);
-}
-
-// ========== AUDIO SYSTEM (ALL 6 REPO MP3 FILES) ==========
-var soundOn = localStorage.getItem('royalSound') !== 'off';
-var audioCtx = null;
-var sfxFiles = {
-  reel_stop: 'reel_stop.mp3',
-  dollar: 'dollar.mp3',
-  spin_bed: 'spin_bed.mp3',
-  tree_land: 'tree_land.mp3',
-  tree_expand: 'tree_expand.mp3',
-  big_win: 'big_win.mp3'
-};
-var sfxBuffers = {}, sfxLoading = {}, bgSource = null, bgActive = false;
-
-function initAudio(){
-  if(!audioCtx){
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if(AC) audioCtx = new AC();
-  }
-  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  preloadAllSfx();
-}
-function loadSfxBuffer(name){
-  if(sfxBuffers[name] || sfxLoading[name] || !audioCtx) return;
-  sfxLoading[name] = true;
-  fetch(sfxFiles[name])
-    .then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
-    .then(function(b){return audioCtx.decodeAudioData(b);})
-    .then(function(d){
-      sfxBuffers[name] = d;
-      sfxLoading[name] = false;
-      var tv = document.getElementById('v-tree');
-      if(name === 'spin_bed' && soundOn && tv && tv.classList.contains('active') && !bgActive){
-        startBgMusic();
-      }
-    })
-    .catch(function(){sfxLoading[name] = false;});
-}
-function preloadAllSfx(){
-  Object.keys(sfxFiles).forEach(loadSfxBuffer);
-}
-function playBuffer(name, vol){
-  if(!soundOn) return;
-  initAudio();
-  if(!audioCtx) return;
-  var buf = sfxBuffers[name];
-  if(!buf){
-    loadSfxBuffer(name);
-    try { var a = new Audio(sfxFiles[name]); a.volume = vol || 0.85; a.play().catch(function(){}); } catch(e){}
-    return;
-  }
-  var s = audioCtx.createBufferSource(), g = audioCtx.createGain();
-  s.buffer = buf; g.gain.value = vol || 0.85;
-  s.connect(g); g.connect(audioCtx.destination); s.start(0);
-}
-function startBgMusic(){
-  if(!soundOn || bgActive) return;
-  initAudio();
-  if(!audioCtx || !sfxBuffers.spin_bed){loadSfxBuffer('spin_bed');return;}
-  bgSource = audioCtx.createBufferSource();
-  var g = audioCtx.createGain();
-  bgSource.buffer = sfxBuffers.spin_bed; bgSource.loop = true; g.gain.value = 0.25;
-  bgSource.connect(g); g.connect(audioCtx.destination); bgSource.start(0); bgActive = true;
-}
-function stopBgMusic(){
-  if(bgSource){try{bgSource.stop()}catch(e){} bgSource = null;}
-  bgActive = false;
-}
-function toggleSound(){
-  soundOn = !soundOn;
-  localStorage.setItem('royalSound', soundOn ? 'on' : 'off');
-  var _ic = soundOn ? '🔊' : '🔇'; document.getElementById('sndBtn').innerText = _ic; var _gs = document.getElementById('gtSndBtn'); if(_gs) _gs.innerText = _ic;
-  if(soundOn){
-    initAudio();
-    var tv = document.getElementById('v-tree');
-    if(tv && tv.classList.contains('active')) startBgMusic();
-  } else {
-    stopBgMusic();
-  }
-}
-function sfx(name){
-  if(!soundOn) return;
-  if(name === 'reel_stop')   return playBuffer('reel_stop', 0.85);
-  if(name === 'dollar')      return playBuffer('dollar', 0.95);
-  if(name === 'tree_land')   return playBuffer('tree_land', 1.0);
-  if(name === 'tree_expand') return playBuffer('tree_expand', 0.95);
-  if(name === 'bigwin')      return playBuffer('big_win', 1.0);
-  if(name === 'win')         return playBuffer('dollar', 0.85);
-  if(name === 'bonus')       return playBuffer('tree_land', 0.9);
-  if(name === 'spin')        return playBuffer('reel_stop', 0.55);
-}
-
-// ========== AUTH & REAL-TIME SYNC ==========
-var liveGameCfg = { baseWinRate: 60, betPenalty: 2, volatility: 10 };
-if(db) db.ref('gameConfig').on('value', function(s){if(s.val()) liveGameCfg = s.val()});
-
-var currentUser = localStorage.getItem('royalActiveUser') || null;
-var pts = 0, lastRenderedPts = 0, gtBonusRunning = false;
-var betSteps = [3,6,10,15,30,60,100,150,200,300,500,600,800,900,1000,1500,2000];
-var betIdx = 0, bet = betSteps[0];
-var userPointsRef = null, userExistsRef = null;
-
-function round2(n){return Math.round(n*100)/100}
-function fmt(n){return n >= 1000 ? (n/1000)+'K' : n}
-
-function detachUserListeners(){
-  if(userPointsRef){userPointsRef.off(); userPointsRef=null;}
-  if(userExistsRef){userExistsRef.off(); userExistsRef=null;}
-}
-
-function setLoggedInUI(on){
-  document.getElementById('guestControls').classList.toggle('hide', on);
-  document.getElementById('userControls').classList.toggle('show', on);
-  var _ic = soundOn ? '🔊' : '🔇'; document.getElementById('sndBtn').innerText = _ic; var _gs = document.getElementById('gtSndBtn'); if(_gs) _gs.innerText = _ic;
+function upd(){
+  var bal = document.getElementById('balVal');
+  var gtBal = document.getElementById('gtBalVal');
+  var gtBet = document.getElementById('gtBetVal');
+  if(bal) bal.textContent = fmt(pts);
+  if(gtBal) gtBal.textContent = fmt(pts);
+  if(gtBet) gtBet.textContent = fmt(bet);
+  ['betCrash','betSlot','betMines'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.textContent = bet;
+  });
+  if(typeof updateGtBuyPrices === 'function') updateGtBuyPrices();
 }
 
 function syncUser(){
-  if(!currentUser || !db){setLoggedInUI(false); return;}
-  detachUserListeners();
-  userExistsRef = db.ref('royalUsers/' + currentUser);
-  userPointsRef = db.ref('royalUsers/' + currentUser + '/points');
-
-  userExistsRef.once('value').then(function(snap){
-    var found = snap.val();
-    if(!found){logoutUser(); return;}
-    pts = round2(Number(found.points) || 0);
-    lastRenderedPts = pts;
-    setLoggedInUI(true);
-    closeAuthModal();
-    upd(false);
-
-    userPointsRef.on('value', function(pSnap){
-      pts = round2(Number(pSnap.val()) || 0);
-      lastRenderedPts = pts;
-      upd(false);
-      if(pts < bet && !gtBonusRunning){
-        var validIdx = 0;
-        for(var i=0;i<betSteps.length;i++){
-          if(betSteps[i] <= Math.max(3, pts)) validIdx = i;
-        }
-        betIdx = validIdx;
-        bet = betSteps[betIdx];
-        upd(false);
-      }
-    });
-    userExistsRef.on('value', function(uSnap){
-      if(!uSnap.exists()){
-        showToast('تم إيقاف أو حذف الحساب من الإدارة');
-        logoutUser();
-      }
-    });
-  }).catch(function(){showToast('تعذر الاتصال بقاعدة البيانات')});
-}
-
-function handleLogin(){
-  var u = document.getElementById('loginUser').value.trim();
-  var p = document.getElementById('loginPass').value.trim();
-  if(!u || !p) return showToast('أدخل اسم المستخدم وكلمة المرور');
-  if(/[.#$\[\]\/'"\\]/.test(u)) return showToast('اسم المستخدم غير صالح');
-  if(!db) return showToast('قاعدة البيانات غير متاحة حالياً');
-
-  db.ref('royalUsers/' + u).once('value').then(function(snap){
-    var obj = snap.val();
-    if(!obj || String(obj.password) !== p) return showToast('بيانات الدخول غير صحيحة');
-    currentUser = u;
-    localStorage.setItem('royalActiveUser', u);
-    syncUser();
-  }).catch(function(){showToast('خطأ في الاتصال بالخادم')});
-}
-
-function logoutUser(){
-  detachUserListeners();
-  stopBgMusic();
-  localStorage.removeItem('royalActiveUser');
-  currentUser = null;
-  setLoggedInUI(false);
-  openV('v-home');
-}
-
-function upd(save){
-  pts = round2(pts);
-  var _bTxt = Number.isInteger(pts) ? pts : pts.toFixed(2).replace(/\.00$/,'').replace(/(\.[0-9])0$/,'$1');
-  document.getElementById('bal').innerText = _bTxt;
-  var _gb = document.getElementById('gtBalTxt'); if(_gb) _gb.innerText = _bTxt;
-  if(typeof refreshBuyBonusModal === 'function') refreshBuyBonusModal();
-  document.querySelectorAll('.bTxt').forEach(function(e){e.innerText = fmt(bet)});
-  document.getElementById('bp1').innerText = (bet*50) + ' 🪙';
-  document.getElementById('bp2').innerText = (bet*150) + ' 🪙';
-  document.getElementById('bp3').innerText = (bet*350) + ' 🪙';
-  if(save !== false && currentUser && userPointsRef){
-    var delta = round2(pts - lastRenderedPts);
-    if(delta !== 0){
-      userPointsRef.transaction(function(curr){
-        return round2(Math.max(0, (Number(curr)||0) + delta));
-      });
-    }
-  }
-  lastRenderedPts = pts;
-}
-
-function setBet(dir){
-  var next = betIdx + (dir > 0 ? 1 : -1);
-  if(next >= 0 && next < betSteps.length){
-    if(betSteps[next] <= Math.max(3, pts) || dir < 0){
-      betIdx = next; bet = betSteps[betIdx]; upd(false);
-    }
-  }
-}
-function quickBet(val, el){
-  bet = val;
-  document.querySelectorAll('.gt-chip').forEach(function(c){c.classList.remove('active')});
-  if(el) el.classList.add('active');
-  upd(false);
-}
-var playerSpinCounter = 0;
-
-function algoWin() {
-  var currentBal = Number(pts) || 0;
-
-  // 1. ميزة تعويض الرصيد المنخفض تلقائياً (Rescue)
-  if (liveGameCfg.rescueEnabled && currentBal <= Number(liveGameCfg.rescueTriggerBalance)) {
-    var target = Number(liveGameCfg.rescueTargetBalance) || 500;
-    var bonus = Math.max(0, target - currentBal);
-    playerSpinCounter = 0;
-
-    // إعادة الرصيد تلقائياً للهدف بعد انتهاء جولة اللعب
-    if (bonus > 0) {
-      setTimeout(function() {
-        if (Number(pts) < target) {
-          pts = target;
-          if (typeof upd === 'function') upd();
-        }
-      }, 1600);
-    }
-    return true;
-  }
-
-  // 2. ميزة الربح الحصري عند السبين رقم N (خسارة من 1 إلى N-1)
-  if (liveGameCfg.guaranteedWinEnabled) {
-    playerSpinCounter++;
-    var targetSpin = Math.max(1, Number(liveGameCfg.guaranteedWinEvery) || 5);
-
-    if (playerSpinCounter >= targetSpin) {
-      playerSpinCounter = 0; // إعادة تصفير العداد للدورة القادمة
-      return true;           // السبين رقم N = ربح مؤكد
-    }
-    return false;            // السبينات قبله = خسارة مؤكدة
-  }
-
-  // 3. النسبة العشوائية العادية في حال إيقاف الميزات أعلاه
-  var ch = (liveGameCfg.baseWinRate || 60) - ((bet / 100) * (liveGameCfg.betPenalty || 2)) + ((Math.random() * 2 - 1) * (liveGameCfg.volatility || 10));
-  return (Math.random() * 100) <= Math.max(10, Math.min(88, ch));
-}
-
-
-
-// ========== GAME 1: CRASH ==========
-var cRun=false, cInt, cMult=1, cTarget=1;
-var cvs=document.getElementById('cCanvas'), ctx=cvs.getContext('2d');
-function drawC(m, boom){
-  ctx.clearRect(0,0,400,200);
-  ctx.strokeStyle='#11294a'; ctx.lineWidth=1;
-  for(var i=0;i<400;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,200);ctx.stroke();}
-  var prog = Math.min(1,(m-1)/4);
-  var x = 30+prog*320, y = 170-Math.pow(prog,1.3)*130;
-  ctx.beginPath(); ctx.moveTo(30,170); ctx.quadraticCurveTo(x/2,170,x,y);
-  ctx.strokeStyle = boom ? '#ef4444' : '#38bdf8'; ctx.lineWidth=4; ctx.stroke();
-  ctx.font='28px Arial'; ctx.fillText(boom?'💥':'🚀', x-14, y+10);
-  ctx.fillStyle = boom ? '#ef4444' : '#facc15'; ctx.font='900 34px system-ui';
-  ctx.fillText(m.toFixed(2)+'x', 140, 60);
-}
-drawC(1,false);
-function runCrash(){
-  var btn=document.getElementById('cBtn'), st=document.getElementById('cStat');
-  if(!cRun){
-    if(pts<bet) return showToast('الرصيد غير كافٍ');
-    pts-=bet; upd(); cRun=true; cMult=1;
-    cTarget = algoWin() ? (1.4+Math.random()*4.2) : (1.03+Math.random()*0.35);
-    btn.innerText='سحب الأرباح 💰'; btn.style.background='#facc15';
-    st.innerText='الطيارة ترتفع...'; st.style.color='#38bdf8';
-    cInt=setInterval(function(){
-      cMult+=0.04+(cMult*0.01);
-      if(cMult>=cTarget){
-        clearInterval(cInt); cRun=false; drawC(cTarget,true);
-        st.innerText='انفجرت عند '+cTarget.toFixed(2)+'x'; st.style.color='#ef4444';
-        btn.innerText='إقلاع 🚀'; btn.style.background='#22c55e';
-      } else drawC(cMult,false);
-    },70);
+  var gc = document.getElementById('guestControls');
+  var uc = document.getElementById('userControls');
+  if(user){
+    if(gc) gc.classList.add('hide');
+    if(uc) uc.classList.add('show');
   } else {
-    clearInterval(cInt); cRun=false;
-    var win=Math.floor(bet*cMult); pts+=win; upd(); sfx('win');
-    st.innerText='ربحت '+win+' نقطة ('+cMult.toFixed(2)+'x)'; st.style.color='#22c55e';
-    btn.innerText='إقلاع 🚀'; btn.style.background='#22c55e';
+    if(gc) gc.classList.remove('hide');
+    if(uc) uc.classList.remove('show');
   }
+  upd();
 }
 
+function openDrawer(){
+  document.getElementById('drawerBackdrop').classList.add('show');
+  document.getElementById('drawer').classList.add('show');
+}
+function closeDrawer(){
+  document.getElementById('drawerBackdrop').classList.remove('show');
+  document.getElementById('drawer').classList.remove('show');
+}
+
+function openAuth(mode){
+  authMode = mode || 'login';
+  var m = document.getElementById('authModal');
+  var title = document.getElementById('authTitle');
+  var sub = document.getElementById('authSub');
+  var fields = document.getElementById('authFields');
+  var btn = document.getElementById('authSubmit');
+  if(mode === 'wallet'){
+    title.textContent = 'شحن المحفظة';
+    sub.textContent = 'أضف نقاط تجريبية للعب فوراً';
+    fields.innerHTML = '<input class="modal-input" id="walletAmt" type="number" value="1000" min="100">';
+    btn.textContent = 'إضافة الرصيد';
+  } else if(mode === 'promo'){
+    title.textContent = 'كود هدية';
+    sub.textContent = 'أدخل كود المكافأة (مثال: TREE100)';
+    fields.innerHTML = '<input class="modal-input" id="promoCode" type="text" placeholder="TREE100">';
+    btn.textContent = 'تفعيل الكود';
+  } else if(mode === 'register'){
+    title.textContent = 'إنشاء حساب';
+    sub.textContent = 'سجل حسابك وابدأ برصيد 1,000 نقطة';
+    fields.innerHTML = '<input class="modal-input" id="authUser" type="text" placeholder="اسم المستخدم"><input class="modal-input" id="authPass" type="password" placeholder="كلمة المرور">';
+    btn.textContent = 'تسجيل';
+  } else {
+    title.textContent = 'تسجيل الدخول';
+    sub.textContent = 'أدخل بياناتك للمتابعة';
+    fields.innerHTML = '<input class="modal-input" id="authUser" type="text" placeholder="اسم المستخدم أو البريد"><input class="modal-input" id="authPass" type="password" placeholder="كلمة المرور">';
+    btn.textContent = 'دخول';
+  }
+  m.classList.add('show');
+}
+function closeAuth(){ document.getElementById('authModal').classList.remove('show'); }
+function submitAuth(){
+  if(authMode === 'wallet'){
+    var v = parseInt(document.getElementById('walletAmt').value, 10) || 0;
+    pts += Math.max(0, v);
+    upd();
+    closeAuth();
+    showToast('تمت إضافة ' + fmt(v) + ' نقطة');
+    return;
+  }
+  if(authMode === 'promo'){
+    var code = (document.getElementById('promoCode').value || '').trim().toUpperCase();
+    if(!code) return showToast('أدخل الكود أولاً');
+    pts += 500;
+    upd();
+    closeAuth();
+    showToast('تم تفعيل الكود +500 نقطة');
+    return;
+  }
+  var u = (document.getElementById('authUser').value || '').trim() || 'Player';
+  user = u;
+  syncUser();
+  closeAuth();
+  showToast('مرحباً ' + u);
+}
+function logout(){
+  user = null;
+  syncUser();
+  showToast('تم تسجيل الخروج');
+}
+
+function setCat(cat, el){
+  curCat = cat;
+  document.querySelectorAll('.cat-item').forEach(function(b){ b.classList.remove('active'); });
+  if(el) el.classList.add('active');
+  renderGames();
+}
+function setSub(sub, el){
+  curSub = sub;
+  document.querySelectorAll('.subtab').forEach(function(b){ b.classList.remove('active'); });
+  if(el) el.classList.add('active');
+  renderGames();
+}
+function cycleProvider(){
+  provIdx = (provIdx + 1) % providers.length;
+  document.getElementById('providerLabel').textContent = providers[provIdx];
+  renderGames();
+}
+
+function renderGames(){
+  var grid = document.getElementById('gamesGrid');
+  if(!grid) return;
+  var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  var prov = providers[provIdx];
+  var list = GAMES.filter(function(g){
+    if(curCat !== 'all' && g.cat !== curCat) return false;
+    if(curSub === 'fav' && !favs[g.id]) return false;
+    if(curSub !== 'all' && curSub !== 'fav' && g.sub.indexOf(curSub) === -1) return false;
+    if(prov !== 'المزودون' && g.prov !== prov) return false;
+    if(q && g.name.toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state">لا توجد ألعاب مطابقة للفلتر الحالي</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(g){
+    var badgeHtml = '';
+    if(g.badge === 'live') badgeHtml = '<div class="badge-live">LIVE</div>';
+    else if(g.badge === 'excl') badgeHtml = '<div class="badge-excl">حصري</div>';
+    else if(g.badge === 'prov') badgeHtml = '<div class="badge-prov">' + g.prov + '<small>PROVIDER</small></div>';
+    var multHtml = g.mult ? '<div class="badge-mult">' + g.mult + '</div>' : '';
+
+    if(g.art === 'tree'){
+      return '<div class="game-card art-tree" onclick="openGame(\'tree\')">' +
+        badgeHtml +
+        '<img class="card-real-img" src="' + g.img + '" alt="' + g.name + '" onerror="this.style.display=\'none\'">' +
+        '<div class="art-tree-banner"><span>GOLDEN</span><b>TREE</b></div>' +
+      '</div>';
+    }
+
+    return '<div class="game-card art-' + g.art + '" onclick="openGame(\'' + g.id + '\')">' +
+      badgeHtml + multHtml +
+      '<div class="art-emoji">' + (g.emoji || '🎰') + '</div>' +
+      '<div class="card-scrim"></div>' +
+      '<div class="card-title-wrap"><div class="card-title">' + g.title + '</div>' +
+      (g.subLabel ? '<div class="card-sub">' + g.subLabel + '</div>' : '') + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  var target = document.getElementById(id);
+  if(target) target.classList.add('active');
+  document.body.classList.toggle('gt-fullscreen', id === 'v-tree');
+  window.scrollTo(0, 0);
+}
+
+function goHome(){
+  if(typeof gtAuto !== 'undefined') gtAuto = false;
+  showView('v-home');
+}
+
+function navBottom(key, el){
+  document.querySelectorAll('.bnav-item').forEach(function(b){ b.classList.remove('active'); });
+  if(el) el.classList.add('active');
+  if(key === 'home' || key === 'casino') goHome();
+  else if(key === 'live'){ curCat = 'live'; renderGames(); showView('v-home'); }
+  else if(key === 'promo') openAuth('promo');
+  else if(key === 'menu') openDrawer();
+}
+
+function openGame(id){
+  if(id === 'tree'){
+    showView('v-tree');
+    if(typeof bootTreeGame === 'function') bootTreeGame();
+    if(typeof gtMaybeShowSplash === 'function') gtMaybeShowSplash();
+    return;
+  }
+  if(id === 'crash'){ showView('v-crash'); drawC(1, false); return; }
+  if(id === 'mines'){ showView('v-mines'); initMinesBoard(); return; }
+  showView('v-slot');
+  var title = document.getElementById('slotTitle');
+  if(title) title.textContent = '🎰 ' + id.toUpperCase();
+  initSlotBoard();
+}
+
+function chgBet(d){
+  bet = Math.max(5, Math.min(500, bet + d));
+  upd();
+}
+
+// SLOT 5x3
+var SLOT_SYMS = ['🍒','🍋','🍊','🍇','🔔','💎','👑'];
+function initSlotBoard(){
+  var g = document.getElementById('slotGrid');
+  if(!g) return;
+  var html = '';
+  for(var i = 0; i < 15; i++){
+    html += '<div class="s-cell">' + SLOT_SYMS[i % SLOT_SYMS.length] + '</div>';
+  }
+  g.innerHTML = html;
+}
+function spinSlot(){
+  if(pts < bet) return showToast('الرصيد غير كافٍ');
+  pts -= bet; upd();
+  var cells = document.querySelectorAll('#slotGrid .s-cell');
+  var ticks = 0;
+  var iv = setInterval(function(){
+    cells.forEach(function(c){
+      c.classList.remove('win');
+      c.textContent = SLOT_SYMS[Math.floor(Math.random() * SLOT_SYMS.length)];
+    });
+    ticks++;
+    if(ticks >= 10){
+      clearInterval(iv);
+      var first = cells[0] ? cells[0].textContent : '';
+      var match = 0;
+      for(var i = 0; i < 5; i++){
+        if(cells[i] && cells[i].textContent === first) match++;
+      }
+      var st = document.getElementById('slotStat');
+      if(match >= 3){
+        var win = bet * match * 2;
+        pts += win; upd();
+        for(var j = 0; j < match; j++) cells[j].classList.add('win');
+        st.textContent = 'ربحت ' + win + ' نقطة!';
+        st.style.color = '#22c55e';
+      } else {
+        st.textContent = 'حاول مرة أخرى';
+        st.style.color = '#9fb2c9';
+      }
+    }
+  }, 70);
+}
+
+// MINES
+var mineBombs = [], mineOpened = 0, mineActive = false, mineMult = 1;
+function initMinesBoard(){
+  var g = document.getElementById('mGrid');
+  if(!g) return;
+  var html = '';
+  for(var i = 0; i < 25; i++){
+    html += '<button class="m-tile" data-i="' + i + '" onclick="pickMine(' + i + ',this)">?</button>';
+  }
+  g.innerHTML = html;
+  mineActive = false;
+  document.getElementById('mCashBtn').style.display = 'none';
+}
+function startMines(){
+  if(pts < bet) return showToast('الرصيد غير كافٍ');
+  pts -= bet; upd();
+  initMinesBoard();
+  mineBombs = [];
+  while(mineBombs.length < 4){
+    var r = Math.floor(Math.random() * 25);
+    if(mineBombs.indexOf(r) === -1) mineBombs.push(r);
+  }
+  mineOpened = 0; mineMult = 1; mineActive = true;
+  document.getElementById('mCashBtn').style.display = 'block';
+  document.getElementById('mStat').textContent = 'الجولة بدأت — اختر مربعاً';
+}
+function pickMine(idx, el){
+  if(!mineActive || el.dataset.done) return;
+  el.dataset.done = '1';
+  if(mineBombs.indexOf(idx) !== -1){
+    el.classList.add('bomb'); el.textContent = '💣';
+    mineActive = false;
+    document.getElementById('mCashBtn').style.display = 'none';
+    document.getElementById('mStat').textContent = 'انفجر لغم! خسرت الرهان';
+  } else {
+    el.classList.add('gem'); el.textContent = '💎';
+    mineOpened++;
+    mineMult = +(mineMult * 1.25).toFixed(2);
+    document.getElementById('mStat').textContent = 'المضاعف الحالي: ' + mineMult + 'x';
+  }
+}
+function cashMines(){
+  if(!mineActive) return;
+  var win = Math.floor(bet * mineMult);
+  pts += win; upd();
+  mineActive = false;
+  document.getElementById('mCashBtn').style.display = 'none';
+  document.getElementById('mStat').textContent = 'تم سحب ' + win + ' نقطة!';
+}
+
+// CRASH
+var cRun = false, cMult = 1, cTarget = 1, cInt = null;
+function drawC(m, boom){
+  var cv = document.getElementById('cCanvas');
+  if(!cv) return;
+  var ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#050f1e';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = boom ? '#ef4444' : '#38bdf8';
+  ctx.font = 'bold 42px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(m.toFixed(2) + 'x', cv.width / 2, cv.height / 2 + 14);
+}
+drawC(1, false);
+function runCrash(){
+  var btn = document.getElementById('cBtn');
+  var st = document.getElementById('cStat');
+  if(!cRun){
+    if(pts < bet) return showToast('الرصيد غير كافٍ');
+    pts -= bet; upd(); cRun = true; cMult = 1;
+    cTarget = Math.random() < 0.55 ? (1.4 + Math.random() * 3.8) : (1.03 + Math.random() * 0.35);
+    btn.textContent = 'سحب الأرباح 💰'; btn.style.background = '#facc15';
+    st.textContent = 'الطيارة ترتفع...'; st.style.color = '#38bdf8';
+    cInt = setInterval(function(){
+      cMult += 0.04 + (cMult * 0.01);
+      if(cMult >= cTarget){
+        clearInterval(cInt); cRun = false; drawC(cTarget, true);
+        st.textContent = 'انفجرت عند ' + cTarget.toFixed(2) + 'x'; st.style.color = '#ef4444';
+        btn.textContent = 'إقلاع 🚀'; btn.style.background = '#22c55e';
+      } else drawC(cMult, false);
+    }, 70);
+  } else {
+    clearInterval(cInt); cRun = false;
+    var win = Math.floor(bet * cMult); pts += win; upd();
+    st.textContent = 'ربحت ' + win + ' نقطة (' + cMult.toFixed(2) + 'x)'; st.style.color = '#22c55e';
+    btn.textContent = 'إقلاع 🚀'; btn.style.background = '#22c55e';
+  }
+}
 
 // INIT
 renderGames();
 syncUser();
 </script>
-  <!-- سكربتات الموقع الموجودة أصلاً -->
-  <script src="olympus-1000.js"></script>
-  <script src="./tree-game.js"></script>
+<script src="olympus-1000.js"></script>
+<script src="./tree-game.js"></script>
 </body>
 </html>
