@@ -931,6 +931,68 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
       <div class="games-grid" id="gamesGrid"></div>
     </section>
   </main>
+  <!-- TREE VIEW -->
+  <section class="view game-shell" id="v-tree">
+    <div class="gt-screen" id="gtScreen">
+      <div class="gt-topbar">
+        <button class="gt-btn-deposit" onclick="openAuth('wallet')">إيداع</button>
+        <div class="gt-top-brand" onclick="goHome()"><span>ich<b>a</b>ncy</span></div>
+        <button class="gt-top-gift" onclick="goHome()">✕</button>
+      </div>
+      <div class="gt-jackpots">
+        <div class="gt-jp-pill"><i>🌳</i><span id="gtJpMini">MINI</span></div>
+        <div class="gt-jp-pill"><i>🌿</i><span id="gtJpSuper">SUPER</span></div>
+        <div class="gt-jp-pill"><i>👑</i><span id="gtJpGrand">GRAND</span></div>
+        <div class="gt-jp-pill"><i>✨</i><span id="gtJpMyst">MYSTERY</span></div>
+      </div>
+      <div class="gt-stage">
+        <div class="gt-corner-wheel" onclick="gtSpinWheel()">
+          <div class="gt-wheel-disc">🎡</div>
+          <div class="gt-wheel-timer" id="gtWheelTimer">01:00:00</div>
+        </div>
+        <button class="gt-corner-bell" id="gtSoundBtn" onclick="gtToggleSound()">🔊</button>
+        <div class="gt-logo-wrap">
+          <div class="gt-logo-box"><b>GOLDEN TREE</b></div>
+          <div class="gt-max-win">5000X</div>
+        </div>
+        <div class="gt-grid" id="tGrid"></div>
+        <div class="gt-stat" id="tStat">جاهز للدوران</div>
+        <div class="gt-chips" id="gtChips">
+          <button class="gt-chip" data-bet="5" onclick="setGtBet(5,this)">5</button>
+          <button class="gt-chip active" data-bet="10" onclick="setGtBet(10,this)">10</button>
+          <button class="gt-chip" data-bet="25" onclick="setGtBet(25,this)">25</button>
+          <button class="gt-chip" data-bet="50" onclick="setGtBet(50,this)">50</button>
+          <button class="gt-chip" data-bet="100" onclick="setGtBet(100,this)">100</button>
+        </div>
+        <div class="gt-ctrl-wrap">
+          <div class="gt-ctrl-left">
+            <button class="gt-buy-btn" onclick="openGtBuyModal()"><b>بونص</b><span id="gtCostMini">500</span></button>
+            <div class="gt-mini-pair">
+              <button class="gt-round-btn" id="gtX2Btn" onclick="gtToggleX2()">2x</button>
+              <button class="gt-round-btn" id="gtTurboBtn" onclick="gtToggleTurbo()">⚡</button>
+            </div>
+          </div>
+          <button class="gt-spin-btn" id="gtSpinBtn" onclick="spinTree()"></button>
+          <div class="gt-ctrl-right">
+            <button class="gt-round-btn" id="gtAutoBtn" onclick="gtToggleAuto()">🔁</button>
+            <button class="gt-round-btn" onclick="gtCycleBet()">$</button>
+          </div>
+        </div>
+      </div>
+      <div class="gt-footer-bar">
+        <div class="gt-foot-bal">🪙 <b id="gtBalVal">1,000</b> | الرهان: <b id="gtBetVal">10</b></div>
+        <div class="gt-foot-icons">
+          <button onclick="gtShowInfo()">ℹ️</button>
+          <button onclick="goHome()">✕</button>
+        </div>
+      </div>
+      <div class="gt-bigwin-overlay" id="gtBigWin" onclick="gtHideBigWin()">
+        <h2 id="gtBwTitle">BIG WIN!</h2>
+        <div class="bw-amt" id="gtBwAmt">+0</div>
+        <div class="bw-sub" id="gtBwSub">اضغط للمتابعة</div>
+      </div>
+    </div>
+  </section>
   <!-- CRASH VIEW -->
   <section class="view game-shell" id="v-crash">
     <button class="nav-back" onclick="goHome()">← العودة للألعاب</button>
