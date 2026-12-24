@@ -2,15 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ichancy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Royal Play</title>
 <style>
-  html, body, button, a, .game-card {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-  }
 :root{
   --bg:#061224;
   --bg-deep:#040d1a;
@@ -199,7 +193,7 @@ a{color:inherit;text-decoration:none}
   flex-direction:column;
 }
 .hoodie-top::before{
-  content:"ichancy";
+  content:"ROYAL PLAY";
   font-size:12px;font-weight:900;letter-spacing:1.2px;
   color:#dce8f5;
   text-shadow:0 1px 6px rgba(0,0,0,.8);
@@ -1149,7 +1143,7 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
             </defs>
           </svg>
         </span>
-        <span class="brand-text">ichancy<b></b></span>
+        <span class="brand-text">Royal<b>Play</b></span>
       </div>
     </div>
 
@@ -1206,7 +1200,7 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
       </div>
     </div>
 
-    <div class="providers-bar" onclick="showToast('مقدمي الخدمة: ichancy • Pascal Gaming • Spribe')">
+    <div class="providers-bar" onclick="showToast('مقدمي الخدمة: Royal Play • Pascal Gaming • Spribe')">
       <span>جميع مقدمي الخدمة (68)</span>
       <span class="prov-arrow">‹</span>
     </div>
@@ -1413,7 +1407,7 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
   <div class="modal-card">
     <button class="modal-close" onclick="closeAuthModal()">✕</button>
     <div id="loginForm">
-      <h2>ichancy</h2>
+      <h2>Royal Play</h2>
       <p>أدخل بيانات حسابك للوصول إلى الألعاب والرصيد المباشر</p>
       <input type="text" id="loginUser" class="modal-input" placeholder="اسم المستخدم">
       <input type="password" id="loginPass" class="modal-input" placeholder="كلمة المرور">
@@ -1422,7 +1416,7 @@ body.gt-fullscreen .app{background:#0f0120;min-height:100vh}
     </div>
     <div id="registerInfo" style="display:none">
       <h2>إنشاء حساب جديد</h2>
-      <p>حسابات منصة <b>ichancy</b> تُصدر وتُشحن حصراً عبر الإدارة لضمان الأمان والمزامنة اللحظية للرصيد.</p>
+      <p>حسابات منصة <b>Royal Play</b> تُصدر وتُشحن حصراً عبر الإدارة لضمان الأمان والمزامنة اللحظية للرصيد.</p>
       <button class="modal-submit" onclick="openAuthModal('login')">لدي حساب بالفعل</button>
     </div>
   </div>
@@ -1617,19 +1611,13 @@ var gamesCatalog = [
     id:'v-crash', title:'طيارة المضاعفات', subTitle:'حتى 50x', cat:['all','new'], sub:'live',
     live:1124, prov:'Royal', provSub:'ORIGINALS', art:'art-crash', emoji:'🚀', playable:true
   },
-{
-    id:'v-zeus', title:'Zeus Lightning', subTitle:'...',
-    cat:['all','slots'], sub:'casino',
-    live:294, excl:true, art:'art-zeus', img:'...'
-  },
   {
-    id:'v-olympus', title:'Gates of Olympus 1000', subTitle:'6×5 • TUMBLE • x1000',
-    cat:['all','slots','new'], sub:'casino',
-    live:2150, prov:'Pragmatic Play', provSub:'ORIGINALS', mult:'x15000',
-    art:'art-mine', emoji:'⚡', playable:true
+    id:'v-zeus', title:'Zeus Lightning', subTitle:'VIP SLOT', cat:['all','slots'], sub:'tv',
+    live:294, excl:true, art:'art-zeus', img:'7.png.jpg', emoji:'👑', playable:true
   }
 ];
 var activeCat = 'all';
+
 function renderGames(){
   var q = (document.getElementById('gameSearch').value || '').trim().toLowerCase();
   var grid = document.getElementById('gamesGrid');
@@ -2038,14 +2026,670 @@ function runCrash(){
   }
 }
 
+// ========== GAME 2: GOLDEN TREE (ALL 10 REAL IMAGES + EXPANDING WILD + MP3) ==========
+// مطابقة حرفياً لأسماء الملفات الموجودة في مستودع GitHub
+var gtSymbols = [
+  { id:'cherry', img:'cherry.png.jpg', fb:'🍒', mult:1.2, weight:22 },
+  { id:'lemon',  img:'lemon.pg.jpg',   fb:'🍋', mult:1.5, weight:20 },
+  { id:'orange', img:'orange.pg.jpg',  fb:'🍊', mult:1.8, weight:18 },
+  { id:'plum',   img:'plum.png.jpg',   fb:'🍇', mult:2.2, weight:15 },
+  { id:'grape',  img:'grape.png.jpg',  fb:'🍇', mult:3.0, weight:13 },
+  { id:'bell',   img:'bell.png.jpg',   fb:'🔔', mult:4.5, weight:9  },
+  { id:'star',   img:'star.png.jpg',   fb:'⭐', mult:6.0, weight:7  },
+  { id:'seven',  img:'7.png.jpg',      fb:'7️⃣', mult:10.0, weight:4 },
+  { id:'dollar', img:'dollar.png.jpg', fb:'💵', mult:8.0,  weight:3 },
+  { id:'wild',   img:'wild.pg.jpg',    fb:'🌳', mult:12.0, weight:2 }
+];
+var gtById = {};
+gtSymbols.forEach(function(s){ gtById[s.id] = s; });
+
+function pickGtSym(allowWild){
+  var pool = allowWild ? gtSymbols : gtSymbols.filter(function(s){ return s.id !== 'wild'; });
+  var total = pool.reduce(function(a,b){ return a + b.weight; }, 0);
+  var r = Math.random() * total;
+  for(var i=0;i<pool.length;i++){
+    r -= pool[i].weight;
+    if(r <= 0) return pool[i];
+  }
+  return pool[0];
+}
+
+function cellHTML(sym){
+  return '<img src="' + sym.img + '" alt="' + sym.id + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">' +
+         '<span class="gt-fallback">' + sym.fb + '</span>';
+}
+
+var gtMatrix = [];
+function initTreeReels(){
+  var grid = document.getElementById('tGrid');
+  grid.innerHTML = '';
+  gtMatrix = [];
+  for(var c=0;c<5;c++){
+    var reel = document.createElement('div');
+    reel.className = 'gt-reel';
+    reel.id = 'gtReel' + c;
+    gtMatrix[c] = [];
+    for(var r=0;r<3;r++){
+      var sym = pickGtSym(c >= 1 && c <= 3);
+      gtMatrix[c][r] = sym;
+      var cell = document.createElement('div');
+      cell.className = 'gt-cell' + (sym.id === 'wild' ? ' is-wild' : '');
+      cell.id = 'gtC_' + c + '_' + r;
+      cell.innerHTML = cellHTML(sym);
+      reel.appendChild(cell);
+    }
+    grid.appendChild(reel);
+  }
+}
+initTreeReels();
+
+function setGtCell(c, r, sym, extraClass){
+  gtMatrix[c][r] = sym;
+  var el = document.getElementById('gtC_' + c + '_' + r);
+  if(!el) return;
+  el.className = 'gt-cell' + (sym.id === 'wild' ? ' is-wild' : '') + (extraClass ? ' ' + extraClass : '');
+  el.innerHTML = cellHTML(sym);
+}
+
+function closeBigWin(){
+  document.getElementById('gtBigWin').classList.remove('show');
+}
+function showBigWin(amt, label){
+  document.getElementById('bwTitle').innerText = label || 'BIG WIN!';
+  document.getElementById('bwAmt').innerText = '+' + amt + ' 🪙';
+  document.getElementById('gtBigWin').classList.add('show');
+  sfx('bigwin');
+  setTimeout(closeBigWin, 3200);
+}
+
+function paylines5x3(){
+  // 5 classic paylines (row indices per column 0..4)
+  return [
+    [1,1,1,1,1],
+    [0,0,0,0,0],
+    [2,2,2,2,2],
+    [0,1,2,1,0],
+    [2,1,0,1,2]
+  ];
+}
+
+function spinTree(bonusTrees){
+  if(gtBonusRunning) return;
+  if(!bonusTrees && pts < bet) return showToast('الرصيد غير كافٍ');
+  if(!bonusTrees){ pts -= bet; upd(); }
+
+  gtBonusRunning = true;
+  closeBigWin();
+  var btn = document.getElementById('tBtn');
+  var st = document.getElementById('tStat');
+  var box = document.getElementById('gtBox');
+  btn.disabled = true;
+  st.innerText = bonusTrees ? '🌳 تفعيل مكافأة ' + bonusTrees + ' شجرة!' : 'جاري الدوران...';
+
+  // Clear old highlights
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      var ce = document.getElementById('gtC_' + c + '_' + r);
+      if(ce) ce.classList.remove('win','tree-land','tree-expand');
+    }
+    document.getElementById('gtReel' + c).classList.add('spinning');
+  }
+
+  // Decide outcome matrix
+  var shouldWin = algoWin() || bonusTrees > 0;
+  var finalGrid = [];
+  for(var c=0;c<5;c++){
+    finalGrid[c] = [];
+    for(var r=0;r<3;r++){
+      finalGrid[c][r] = pickGtSym(c >= 1 && c <= 3 && !bonusTrees);
+    }
+  }
+
+  // Guarantee winning combo on center payline when algoWin
+  if(shouldWin && !bonusTrees){
+    var winSym = gtSymbols[Math.floor(Math.random() * 8)];
+    var len = Math.random() < 0.3 ? 4 : 3;
+    for(var c=0;c<len;c++) finalGrid[c][1] = winSym;
+    if(Math.random() < 0.35) finalGrid[2][1] = gtById.wild;
+    if(Math.random() < 0.30) finalGrid[4][0] = gtById.dollar;
+  }
+
+  // Bonus Buy: place 1, 2, or 3 Golden Tree Wilds on reels 1..3
+  var treeCols = [];
+  if(bonusTrees > 0){
+    var candidates = [1, 2, 3];
+    if(bonusTrees === 1) treeCols = [2];
+    else if(bonusTrees === 2) treeCols = [1, 3];
+    else treeCols = [1, 2, 3];
+    var bonusSym = gtSymbols[5 + Math.floor(Math.random() * 3)]; // bell/star/seven
+    finalGrid[0][0] = bonusSym; finalGrid[0][1] = bonusSym; finalGrid[0][2] = bonusSym;
+    finalGrid[4][1] = gtById.dollar;
+    treeCols.forEach(function(col){
+      finalGrid[col][1] = gtById.wild;
+    });
+  }
+
+  // Staggered reel stops with real reel_stop.mp3 + tree_land.mp3
+  var stopOrder = [0, 1, 2, 3, 4];
+  stopOrder.forEach(function(col, idx){
+    setTimeout(function(){
+      var reel = document.getElementById('gtReel' + col);
+      reel.classList.remove('spinning');
+      reel.classList.add('stop-bounce');
+      setTimeout(function(){ reel.classList.remove('stop-bounce'); }, 240);
+
+      var hasTree = false;
+      for(var r=0;r<3;r++){
+        var s = finalGrid[col][r];
+        setGtCell(col, r, s, s.id === 'wild' ? 'tree-land' : '');
+        if(s.id === 'wild') hasTree = true;
+      }
+      sfx(hasTree ? 'tree_land' : 'reel_stop');
+
+      // Expand Golden Tree vertically across full column
+      if(hasTree && (bonusTrees > 0 || shouldWin)){
+        setTimeout(function(){
+          for(var rr=0;rr<3;rr++){
+            setGtCell(col, rr, gtById.wild, 'tree-expand');
+          }
+          sfx('tree_expand');
+        }, 170);
+      }
+
+      // Final reel evaluation
+      if(col === 4){
+        setTimeout(function(){
+          evaluateGoldenTree(bonusTrees, treeCols.length, box, st, btn);
+        }, treeCols.length ? 420 : 220);
+      }
+    }, gtTurboOn ? (90 + idx * 65) : (280 + idx * 210));
+  });
+}
+
+function evaluateGoldenTree(bonusTrees, expandedCount, box, st, btn){
+  var winCells = {};
+  var totalMult = 0;
+  var dollarCount = 0;
+
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      if(gtMatrix[c][r].id === 'dollar') dollarCount++;
+    }
+  }
+
+  paylines5x3().forEach(function(line){
+    var target = null;
+    for(var c=0;c<5;c++){
+      var sym = gtMatrix[c][line[c]];
+      if(sym.id !== 'wild' && sym.id !== 'dollar'){
+        target = sym; break;
+      }
+    }
+    if(!target) target = gtById.wild;
+    var count = 0;
+    for(var c=0;c<5;c++){
+      var s = gtMatrix[c][line[c]];
+      if(s.id === target.id || s.id === 'wild') count++;
+      else break;
+    }
+    if(count >= 3){
+      var lineFactor = count === 3 ? 1 : (count === 4 ? 2.4 : 5);
+      totalMult += target.mult * lineFactor * 0.55;
+      for(var k=0;k<count;k++){
+        winCells[k + '_' + line[k]] = true;
+      }
+    }
+  });
+
+  if(dollarCount > 0 && totalMult > 0){
+    totalMult += dollarCount * 1.5;
+    sfx('dollar');
+  }
+  if(bonusTrees > 0){
+    totalMult = Math.max(totalMult, bonusTrees === 1 ? (18 + Math.random()*25) : bonusTrees === 2 ? (45 + Math.random()*65) : (110 + Math.random()*140));
+  }
+
+  var winAmt = Math.round(bet * totalMult);
+  Object.keys(winCells).forEach(function(key){
+    var el = document.getElementById('gtC_' + key);
+    if(el) el.classList.add('win');
+  });
+
+  if(winAmt > 0){
+    pts += winAmt; upd();
+    if(winAmt >= bet * 10 || bonusTrees > 0){
+      box.classList.add('shake');
+      setTimeout(function(){ box.classList.remove('shake'); }, 400);
+      showBigWin(winAmt, bonusTrees ? 'MEGA BONUS WIN!' : 'BIG WIN!');
+      st.innerText = '🔥 ربح ضخم: +' + winAmt + ' نقطة!';
+    } else {
+      sfx(dollarCount ? 'dollar' : 'win');
+      st.innerText = '🎉 ربحت +' + winAmt + ' نقطة!';
+    }
+  } else {
+    st.innerText = 'حظاً أوفر في الدوران القادم';
+  }
+
+  gtBonusRunning = false;
+  btn.disabled = false;
+  if(gtAutoOn && document.body.classList.contains('gt-fullscreen')){
+    if(pts >= bet) setTimeout(function(){ if(gtAutoOn && !gtBonusRunning) spinTree(0); }, gtTurboOn ? 350 : 850);
+    else { gtAutoOn = false; var _ab=document.getElementById('gtAutoBtn'); if(_ab)_ab.classList.remove('on'); }
+  }
+}
+
+var gtFreeSpinsLeft = 0;
+var gtFreeSpinTrees = 0;
+var gtBonusTotalWin = 0;
+
+function spinTree(bonusTrees, isFreeSpin){
+  if(gtBonusRunning && !isFreeSpin) return;
+  if(!isFreeSpin && !bonusTrees && pts < bet) return showToast('الرصيد غير كافٍ');
+
+  if(bonusTrees > 0 && !isFreeSpin){
+    // بدء جولة بونص جديدة: 5 سبينات حرة متتالية
+    gtFreeSpinsLeft = 5;
+    gtFreeSpinTrees = bonusTrees;
+    gtBonusTotalWin = 0;
+    isFreeSpin = true;
+  }
+
+  var activeBonusTrees = isFreeSpin ? gtFreeSpinTrees : 0;
+  var spinNumber = isFreeSpin ? (6 - gtFreeSpinsLeft) : 0;
+
+  if(!isFreeSpin){
+    pts -= bet;
+    upd();
+  }
+
+  gtBonusRunning = true;
+  closeBigWin();
+  var btn = document.getElementById('tBtn');
+  var st = document.getElementById('tStat');
+  var box = document.getElementById('gtBox');
+  btn.disabled = true;
+  st.innerText = isFreeSpin
+    ? '🌳 سبين حر ' + spinNumber + ' / 5 (' + activeBonusTrees + ' شجرة)'
+    : 'جاري الدوران...';
+
+  // Clear old highlights
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      var ce = document.getElementById('gtC_' + c + '_' + r);
+      if(ce) ce.classList.remove('win','tree-land','tree-expand');
+    }
+    document.getElementById('gtReel' + c).classList.add('spinning');
+  }
+
+  // Decide outcome matrix (ممنوع ظهور أكثر من شجرة في نفس العمود)
+  var shouldWin = algoWin() || activeBonusTrees > 0;
+  var finalGrid = [];
+  var colHasWild = [false, false, false, false, false];
+  for(var c=0;c<5;c++){
+    finalGrid[c] = [];
+    for(var r=0;r<3;r++){
+      var allowW = (c >= 1 && c <= 3 && !activeBonusTrees && !colHasWild[c]);
+      var sym = pickGtSym(allowW);
+      if(sym.id === 'wild') colHasWild[c] = true;
+      finalGrid[c][r] = sym;
+    }
+  }
+
+  // Guarantee winning combo on center payline when algoWin (بدون النجمة أو الدولار مع الشجرة)
+  if(shouldWin && !activeBonusTrees){
+    var safeWinSyms = gtSymbols.filter(function(s){
+      return s.id !== 'wild' && s.id !== 'dollar' && s.id !== 'star';
+    });
+    var winSym = safeWinSyms[Math.floor(Math.random() * safeWinSyms.length)];
+    var len = Math.random() < 0.3 ? 4 : 3;
+    for(var c=0;c<len;c++) finalGrid[c][1] = winSym;
+    if(Math.random() < 0.35 && !colHasWild[2]){
+      finalGrid[2][0] = finalGrid[2][0].id === 'wild' ? winSym : finalGrid[2][0];
+      finalGrid[2][2] = finalGrid[2][2].id === 'wild' ? winSym : finalGrid[2][2];
+      finalGrid[2][1] = gtById.wild;
+      colHasWild[2] = true;
+    }
+    if(Math.random() < 0.30) finalGrid[4][0] = gtById.dollar;
+  }
+
+  // Bonus Buy: ضع 1 أو 2 أو 3 شجرات بشكل أفقي فقط (في الصف الأوسط r=1 ضمن أعمدة مختلفة)
+  var treeCols = [];
+  if(activeBonusTrees > 0){
+    if(activeBonusTrees === 1) treeCols = [2];
+    else if(activeBonusTrees === 2) treeCols = [1, 3];
+    else treeCols = [1, 2, 3];
+
+    // تأكد أن الشجر لا يتكرر عمودياً أبداً (فقط أفقي في الصف الأوسط r=1)
+    var bonusSymPool = [gtById.grape, gtById.bell, gtById.seven];
+    var bonusSym = bonusSymPool[Math.floor(Math.random() * bonusSymPool.length)];
+    if(Math.random() < 0.85){
+      finalGrid[0][1] = bonusSym;
+    }
+    if(Math.random() < 0.45){
+      finalGrid[4][1] = bonusSym;
+    }
+    treeCols.forEach(function(col){
+      finalGrid[col][1] = gtById.wild; // أفقي فقط على الصف 1
+    });
+  }
+
+  // Staggered reel stops with real reel_stop.mp3 + tree_land.mp3
+  var stopOrder = [0, 1, 2, 3, 4];
+  stopOrder.forEach(function(col, idx){
+    setTimeout(function(){
+      var reel = document.getElementById('gtReel' + col);
+      reel.classList.remove('spinning');
+      reel.classList.add('stop-bounce');
+      setTimeout(function(){ reel.classList.remove('stop-bounce'); }, 240);
+
+      var hasTree = false;
+      for(var r=0;r<3;r++){
+        var s = finalGrid[col][r];
+        setGtCell(col, r, s, s.id === 'wild' ? 'tree-land' : '');
+        if(s.id === 'wild') hasTree = true;
+      }
+      sfx(hasTree ? 'tree_land' : 'reel_stop');
+
+      // الشجرة تبقى أفقية فقط ولا تتمدد عمودياً أبداً
+
+      // Final reel evaluation
+      if(col === 4){
+        setTimeout(function(){
+          evaluateGoldenTree(activeBonusTrees, treeCols.length, box, st, btn, isFreeSpin);
+        }, treeCols.length ? 300 : 220);
+      }
+    }, gtTurboOn ? (90 + idx * 65) : (260 + idx * 190));
+  });
+}
+
+function evaluateGoldenTree(bonusTrees, expandedCount, box, st, btn, isFreeSpin){
+  var winCells = {};
+  var totalMult = 0;
+  var dollarCount = 0;
+  var starCount = 0;
+
+  for(var c=0;c<5;c++){
+    for(var r=0;r<3;r++){
+      if(gtMatrix[c][r].id === 'dollar') dollarCount++;
+      if(gtMatrix[c][r].id === 'star') starCount++;
+    }
+  }
+
+  // الشجرة (wild) لا تمسك خط ربح لا مع الدولار (dollar) ولا مع النجمة (star)
+  paylines5x3().forEach(function(line){
+    var target = null;
+    for(var c=0;c<5;c++){
+      var sym = gtMatrix[c][line[c]];
+      if(sym.id !== 'wild'){
+        target = sym; break;
+      }
+    }
+    if(!target) return;
+
+    var isNoWildSym = (target.id === 'dollar' || target.id === 'star');
+    var count = 0;
+    for(var c=0;c<5;c++){
+      var s = gtMatrix[c][line[c]];
+      if(s.id === target.id || (!isNoWildSym && s.id === 'wild')) count++;
+      else break;
+    }
+    if(count >= 3){
+      var lineFactor = count === 3 ? 1 : (count === 4 ? 2.4 : 5);
+      totalMult += target.mult * lineFactor * 0.55;
+      for(var k=0;k<count;k++){
+        winCells[k + '_' + line[k]] = true;
+      }
+    }
+  });
+
+  if(dollarCount > 0 && totalMult > 0){
+    sfx('dollar');
+  }
+
+  var winAmt = Math.round(bet * totalMult);
+  Object.keys(winCells).forEach(function(key){
+    var el = document.getElementById('gtC_' + key);
+    if(el) el.classList.add('win');
+  });
+
+  if(winAmt > 0){
+    pts += winAmt;
+    upd();
+    if(isFreeSpin) gtBonusTotalWin += winAmt;
+  }
+
+  if(isFreeSpin){
+    gtFreeSpinsLeft--;
+    if(gtFreeSpinsLeft > 0){
+      st.innerText = (winAmt > 0 ? '🎉 +' + winAmt + ' | ' : '') +
+        'مجموع البونص: ' + gtBonusTotalWin + ' | متبقي ' + gtFreeSpinsLeft + ' سبين';
+      setTimeout(function(){
+        spinTree(0, true);
+      }, gtTurboOn ? 550 : 950);
+      return;
+    } else {
+      // نهاية الـ 5 سبينات الحرة
+      if(gtBonusTotalWin > 0){
+        box.classList.add('shake');
+        setTimeout(function(){ box.classList.remove('shake'); }, 400);
+        showBigWin(gtBonusTotalWin, 'BONUS WIN (5 SPINS)');
+        st.innerText = '🔥 انتهى البونص! مجموع الربح: +' + gtBonusTotalWin + ' نقطة';
+      } else {
+        st.innerText = 'انتهى البونص (5 سبينات حرة)';
+      }
+      gtFreeSpinTrees = 0;
+      gtBonusRunning = false;
+      btn.disabled = false;
+      return;
+    }
+  }
+
+  if(winAmt > 0){
+    if(winAmt >= bet * 10){
+      box.classList.add('shake');
+      setTimeout(function(){ box.classList.remove('shake'); }, 400);
+      showBigWin(winAmt, 'BIG WIN!');
+      st.innerText = '🔥 ربح ضخم: +' + winAmt + ' نقطة!';
+    } else {
+      sfx(dollarCount ? 'dollar' : 'win');
+      st.innerText = '🎉 ربحت +' + winAmt + ' نقطة!';
+    }
+  } else {
+    st.innerText = 'حظاً أوفر في الدوران القادم';
+  }
+
+  gtBonusRunning = false;
+  btn.disabled = false;
+  if(gtAutoOn && document.body.classList.contains('gt-fullscreen')){
+    if(pts >= bet) setTimeout(function(){ if(gtAutoOn && !gtBonusRunning) spinTree(0); }, gtTurboOn ? 350 : 850);
+    else { gtAutoOn = false; var _ab=document.getElementById('gtAutoBtn'); if(_ab)_ab.classList.remove('on'); }
+  }
+}
+
+function buyTreeBonus(trees){
+  if(gtBonusRunning) return;
+  var cost = bet * (trees===1?50:trees===2?150:350);
+  if(pts < cost) return showToast('رصيدك غير كافٍ لشراء المكافأة');
+  pts -= cost; upd();
+  document.getElementById('gtBonusMenu').classList.remove('show');
+  sfx('tree_land');
+  spinTree(trees, false);
+}
+// ========== GAME 3: MINES ==========
+var mActive=false, mBombs=[], mFound=0;
+function buildMineGrid(){
+  var g=document.getElementById('mGrid'); g.innerHTML='';
+  for(var i=0;i<25;i++){
+    var t=document.createElement('button');
+    t.className='m-tile'; t.innerText='❓';
+    t.onclick=(function(idx,el){return function(){clickMine(idx,el)}})(i,t);
+    g.appendChild(t);
+  }
+}
+buildMineGrid();
+function startMine(){
+  var btn=document.getElementById('mBtn'), st=document.getElementById('mStat');
+  if(!mActive){
+    if(pts<bet) return showToast('الرصيد غير كافٍ');
+    pts-=bet; upd(); mActive=true; mFound=0; mBombs=[];
+    while(mBombs.length<5){var r=Math.floor(Math.random()*25); if(mBombs.indexOf(r)===-1)mBombs.push(r);}
+    buildMineGrid();
+    btn.innerText='سحب الأرباح 💰'; btn.style.background='#facc15';
+    st.innerText='اختر الجواهر وتجنب القنابل'; st.style.color='#38bdf8';
+  } else {
+    var win=Math.round(bet*(1+mFound*0.35));
+    pts+=win; upd(); sfx('win'); mActive=false;
+    btn.innerText='ابدأ الجولة 💣'; btn.style.background='#38bdf8';
+    st.innerText='سحبت '+win+' نقطة!'; st.style.color='#22c55e';
+  }
+}
+function clickMine(idx, el){
+  if(!mActive || el.classList.contains('gem')) return;
+  if(mBombs.indexOf(idx)!==-1){
+    el.classList.add('bomb'); el.innerText='💥'; mActive=false;
+    document.getElementById('mBtn').innerText='ابدأ الجولة 💣';
+    document.getElementById('mBtn').style.background='#38bdf8';
+    document.getElementById('mStat').innerText='انفجرت قنبلة! خسرت الرهان';
+    document.getElementById('mStat').style.color='#ef4444';
+  } else {
+    el.classList.add('gem'); el.innerText='💎'; mFound++; sfx('win');
+    document.getElementById('mStat').innerText='جواهر: '+mFound+' (المضاعف '+(1+mFound*0.35).toFixed(2)+'x)';
+  }
+}
+
+// ========== GAME 4: ZEUS ==========
+var zSyms=['⚡','👑','🏛️','💎','🛡️','🔥'];
+function buildZeus(){
+  var g=document.getElementById('zGrid'); g.innerHTML='';
+  for(var i=0;i<15;i++){
+    var d=document.createElement('div'); d.className='s-cell';
+    d.innerText=zSyms[Math.floor(Math.random()*zSyms.length)]; g.appendChild(d);
+  }
+}
+buildZeus();
+function spinZeus(){
+  if(pts<bet) return showToast('الرصيد غير كافٍ');
+  pts-=bet; upd();
+  var st=document.getElementById('zStat'); st.innerText='جاري إطلاق البرق...';
+  setTimeout(function(){
+    buildZeus();
+    if(algoWin()){
+      var win=Math.round(bet*(1.8+Math.random()*5)); pts+=win; upd(); sfx('win');
+      st.innerText='⚡ صاعقة رابحة: '+win+' نقطة!'; st.style.color='#22c55e';
+    } else {
+      st.innerText='حاول مرة أخرى'; st.style.color='#cbd5e1';
+    }
+  },360);
+}
+
+// Golden Tree clone controls (Auto / Turbo / x2 / Clock / Jackpots)
+var gtTurboOn = false, gtAutoOn = false, gtX2On = false;
+function toggleGtTurbo(){
+  gtTurboOn = !gtTurboOn;
+  document.getElementById('gtTurboBtn').classList.toggle('on', gtTurboOn);
+  showToast(gtTurboOn ? 'تم تفعيل وضع التوربو ⚡' : 'تم إيقاف وضع التوربو');
+}
+function toggleGtX2(){
+  gtX2On = !gtX2On;
+  document.getElementById('gtX2Btn').classList.toggle('on', gtX2On);
+  showToast(gtX2On ? 'تم تفعيل ميزة x2' : 'تم إيقاف ميزة x2');
+}
+function toggleGtAuto(){
+  gtAutoOn = !gtAutoOn;
+  document.getElementById('gtAutoBtn').classList.toggle('on', gtAutoOn);
+  if(gtAutoOn && !gtBonusRunning) spinTree(0);
+}
+function cycleGtBet(){
+  var next = (betIdx + 1) % 5;
+  betIdx = next; bet = betSteps[betIdx];
+  document.querySelectorAll('.gt-chip').forEach(function(c, i){ c.classList.toggle('active', i === next); });
+  upd(false);
+}
+function updateGtClock(){
+  var d = new Date();
+  var h = String(d.getHours()).padStart(2,'0');
+  var m = String(d.getMinutes()).padStart(2,'0');
+  var s = String(d.getSeconds()).padStart(2,'0');
+  var el = document.getElementById('gtClock');
+  if(el) el.innerText = h + ':' + m + ':' + s;
+}
+setInterval(updateGtClock, 1000);
+updateGtClock();
+
+// Gentle live jackpot ticker
+var _jp = [3920.88, 67660.29, 273432.98, 65591517.07];
+setInterval(function(){
+  if(!document.body.classList.contains('gt-fullscreen')) return;
+  _jp[0] += Math.random()*0.07; _jp[1] += Math.random()*0.18;
+  _jp[2] += Math.random()*0.42; _jp[3] += Math.random()*1.6;
+  for(var i=0;i<4;i++){
+    var el = document.getElementById('jp' + (i+1));
+    if(el) el.innerText = _jp[i].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+}, 2400);
+
+// ========== BUY BONUS MODAL LOGIC (IMG_5157) ==========
+var _bbSelected = 1;
+var _bbMults = { 1:75, 2:175, 3:500, 4:150 }; // 3 NPS => 225, 525, 1500, 450 NPS
+
+function refreshBuyBonusModal(){
+  var pill = document.getElementById('bbBetPill');
+  if(pill) pill.innerText = bet.toLocaleString('en-US') + ' NPS';
+  var minus = document.getElementById('bbMinusBtn');
+  if(minus) minus.classList.toggle('minus-dim', betIdx <= 0);
+
+  [1,2,3,4].forEach(function(k){
+    var cost = bet * _bbMults[k];
+    var pEl = document.getElementById('bbPrice' + k);
+    if(pEl) pEl.innerText = cost.toLocaleString('en-US') + ' NPS';
+    var card = document.getElementById('bbOpt' + k);
+    if(!card) return;
+    var ok = pts >= cost;
+    card.classList.toggle('affordable', ok);
+    card.classList.toggle('locked', !ok);
+    card.classList.toggle('selected', _bbSelected === k);
+  });
+
+  var selCost = bet * _bbMults[_bbSelected];
+  var buyBtn = document.getElementById('bbBuyBtn');
+  if(buyBtn) buyBtn.classList.toggle('disabled', pts < selCost);
+}
+function openBuyBonusModal(){
+  refreshBuyBonusModal();
+  document.getElementById('gtBuyBonusModal').classList.add('show');
+}
+function closeBuyBonusModal(){
+  document.getElementById('gtBuyBonusModal').classList.remove('show');
+}
+function selectBonusOpt(k){
+  _bbSelected = k;
+  refreshBuyBonusModal();
+}
+function stepBonusBet(dir){
+  var next = betIdx + dir;
+  if(next >= 0 && next < betSteps.length){
+    betIdx = next; bet = betSteps[betIdx];
+    document.querySelectorAll('.gt-chip').forEach(function(c,i){ c.classList.toggle('active', i === betIdx); });
+    upd(false);
+    refreshBuyBonusModal();
+  }
+}
+function confirmBuyBonus(){
+  var cost = bet * _bbMults[_bbSelected];
+  if(pts < cost){
+    showToast('الرصيد غير كافٍ لشراء هذا البونص');
+    return;
+  }
+  pts -= cost; upd();
+  closeBuyBonusModal();
+  sfx('tree_land');
+  var trees = _bbSelected === 4 ? (1 + Math.floor(Math.random()*3)) : _bbSelected;
+  spinTree(trees);
+}
 
 // INIT
 renderGames();
 syncUser();
 </script>
-    <!-- ... بقية سكربتات الموقع الموجودة أصلاً ... -->
-  <script src="olympus-1000.js"></script>
-    <script src="./tree-game.js"></script>
-</body>
 </body>
 </html>
